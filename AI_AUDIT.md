@@ -1,12 +1,12 @@
 # AI_AUDIT - Team AI Verification Log
 
-**CS 4379H Cryptography, Fall 2026**
+**CS 4371, Computer System Security, Fall 2026**
 
 **Team name / number:** 8
 
 **Paper:** *IoT-AD: A Framework to Detect Anomalies Among Interconnected IoT Devices*
 
-**AI assistant(s) used (name and version, e.g., "ChatGPT (GPT-5), Claude (Sonnet 5)"):**
+**AI assistant(s) used (name and version, e.g., "ChatGPT (GPT-5), Claude (Sonnet 5)"):**  GPT- 5.6 Sol
 
 
 ## How to Use This Log
