@@ -1,0 +1,284 @@
+{
+  "python": "3.10.6 (v3.10.6:9c7b4bd164, Aug  1 2022, 17:13:48) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "platform": "macOS-15.4.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "source_commit": "482ed7f600287c487cd7685e5843bc7696c8d566",
+  "versions": {
+    "numpy": "1.23.5",
+    "scipy": "1.10.1",
+    "pandas": "1.5.3",
+    "scikit-learn": "1.2.2",
+    "matplotlib": "3.7.5",
+    "seaborn": "0.12.2",
+    "networkx": "3.1",
+    "psutil": "5.9.8",
+    "scapy": "2.6.1"
+  },
+  "checks": [
+    {
+      "name": "import_numpy",
+      "status": "PASS",
+      "detail": "1.23.5"
+    },
+    {
+      "name": "import_scipy",
+      "status": "PASS",
+      "detail": "1.10.1"
+    },
+    {
+      "name": "import_pandas",
+      "status": "PASS",
+      "detail": "1.5.3"
+    },
+    {
+      "name": "import_sklearn",
+      "status": "PASS",
+      "detail": "1.2.2"
+    },
+    {
+      "name": "import_matplotlib",
+      "status": "PASS",
+      "detail": "3.7.5"
+    },
+    {
+      "name": "import_seaborn",
+      "status": "PASS",
+      "detail": "0.12.2"
+    },
+    {
+      "name": "import_networkx",
+      "status": "PASS",
+      "detail": "3.1"
+    },
+    {
+      "name": "import_psutil",
+      "status": "PASS",
+      "detail": "5.9.8"
+    },
+    {
+      "name": "import_scapy.all",
+      "status": "PASS",
+      "detail": "imported"
+    },
+    {
+      "name": "import_tkinter",
+      "status": "PASS",
+      "detail": "8.6"
+    },
+    {
+      "name": "syntax_CPUusage.py",
+      "status": "PASS",
+      "detail": "AST parse only"
+    },
+    {
+      "name": "syntax_DeviceProfileTrain.py",
+      "status": "PASS",
+      "detail": "AST parse only"
+    },
+    {
+      "name": "syntax_DeviceStateData.py",
+      "status": "PASS",
+      "detail": "AST parse only"
+    },
+    {
+      "name": "syntax_Rollback.py",
+      "status": "PASS",
+      "detail": "AST parse only"
+    },
+    {
+      "name": "syntax_complexmodel.py",
+      "status": "PASS",
+      "detail": "AST parse only"
+    },
+    {
+      "name": "syntax_preprocess.py",
+      "status": "PASS",
+      "detail": "AST parse only"
+    },
+    {
+      "name": "syntax_trainandtest.py",
+      "status": "PASS",
+      "detail": "AST parse only"
+    },
+    {
+      "name": "syntax_traindeviceinteraction.py",
+      "status": "PASS",
+      "detail": "AST parse only"
+    },
+    {
+      "name": "syntax_validation.py",
+      "status": "PASS",
+      "detail": "AST parse only"
+    },
+    {
+      "name": "pip-check",
+      "status": "PASS",
+      "detail": {
+        "returncode": 0,
+        "log": "pip-check.log",
+        "expected_error": null
+      }
+    },
+    {
+      "name": "tshark-version",
+      "status": "PASS",
+      "detail": {
+        "returncode": 0,
+        "log": "tshark-version.log",
+        "expected_error": null
+      }
+    },
+    {
+      "name": "tshark-real-capture",
+      "status": "PASS",
+      "detail": {
+        "returncode": 0,
+        "log": "tshark-real-capture.log",
+        "expected_error": null
+      }
+    },
+    {
+      "name": "real-capture-row-count",
+      "status": "PASS",
+      "detail": 809
+    },
+    {
+      "name": "scapy-real-capture-roundtrip",
+      "status": "PASS",
+      "detail": "Five real packets read/written; bytes and timestamps compared"
+    },
+    {
+      "name": "upstream-preprocess-unmodified",
+      "status": "CONFIRMED_BLOCKER",
+      "detail": {
+        "returncode": 1,
+        "log": "upstream-preprocess-unmodified.log",
+        "expected_error": "FileNotFoundError"
+      }
+    },
+    {
+      "name": "missing-input-trainandtest",
+      "status": "CONFIRMED_BLOCKER",
+      "detail": {
+        "returncode": 1,
+        "log": "missing-input-trainandtest.log",
+        "expected_error": "FileNotFoundError"
+      }
+    },
+    {
+      "name": "missing-input-validation",
+      "status": "CONFIRMED_BLOCKER",
+      "detail": {
+        "returncode": 1,
+        "log": "missing-input-validation.log",
+        "expected_error": "FileNotFoundError"
+      }
+    },
+    {
+      "name": "missing-input-traindeviceinteraction",
+      "status": "CONFIRMED_BLOCKER",
+      "detail": {
+        "returncode": 1,
+        "log": "missing-input-traindeviceinteraction.log",
+        "expected_error": "FileNotFoundError"
+      }
+    },
+    {
+      "name": "missing-input-Rollback",
+      "status": "CONFIRMED_BLOCKER",
+      "detail": {
+        "returncode": 1,
+        "log": "missing-input-Rollback.log",
+        "expected_error": "FileNotFoundError"
+      }
+    },
+    {
+      "name": "synthetic-trainandtest",
+      "status": "PASS",
+      "detail": {
+        "returncode": 0,
+        "log": "synthetic-trainandtest.log",
+        "expected_error": null
+      }
+    },
+    {
+      "name": "synthetic-validation",
+      "status": "PASS",
+      "detail": {
+        "returncode": 0,
+        "log": "synthetic-validation.log",
+        "expected_error": null
+      }
+    },
+    {
+      "name": "synthetic-traindeviceinteraction",
+      "status": "PASS",
+      "detail": {
+        "returncode": 0,
+        "log": "synthetic-traindeviceinteraction.log",
+        "expected_error": null
+      }
+    },
+    {
+      "name": "synthetic-Rollback",
+      "status": "PASS",
+      "detail": {
+        "returncode": 0,
+        "log": "synthetic-Rollback.log",
+        "expected_error": null
+      }
+    },
+    {
+      "name": "synthetic-CPUusage",
+      "status": "PASS",
+      "detail": {
+        "returncode": 0,
+        "log": "synthetic-CPUusage.log",
+        "expected_error": null
+      }
+    },
+    {
+      "name": "timing-invariance-trainandtest.py",
+      "status": "PASS",
+      "detail": [
+        "DestinationPort",
+        "Length",
+        "FlagValue"
+      ]
+    },
+    {
+      "name": "timing-invariance-validation.py",
+      "status": "PASS",
+      "detail": [
+        "DestinationPort",
+        "Length",
+        "FlagValue"
+      ]
+    },
+    {
+      "name": "timing-invariance-DeviceProfileTrain.py",
+      "status": "PASS",
+      "detail": [
+        "DestinationPort",
+        "Length",
+        "FlagValue"
+      ]
+    },
+    {
+      "name": "DeviceProfileTrain-end-to-end",
+      "status": "NOT_RUN",
+      "detail": "Interactive file picker and missing train.csv; syntax/imports only"
+    },
+    {
+      "name": "DeviceStateData-live-hardware",
+      "status": "NOT_RUN",
+      "detail": "No network discovery, device reads, or device commands executed"
+    },
+    {
+      "name": "complexmodel-end-to-end",
+      "status": "NOT_RUN",
+      "detail": "Separate neural environment probe; missing MonIoT/MonIoT.csv"
+    }
+  ],
+  "scope": "Dependency smoke checks; synthetic scores are not research results."
+}

@@ -1,0 +1,92 @@
+{
+  "python": "3.10.6 (v3.10.6:9c7b4bd164, Aug  1 2022, 17:13:48) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "platform": "macOS-15.4.1-arm64-arm-64bit",
+  "versions": {
+    "tensorflow-macos": "2.12.0",
+    "keras": "2.12.0",
+    "numpy": "1.23.5",
+    "scikit-learn": "1.2.2",
+    "jax": "0.4.23",
+    "jaxlib": "0.4.23"
+  },
+  "checks": [
+    {
+      "name": "from keras.models import Sequential",
+      "status": "PASS"
+    },
+    {
+      "name": "from keras.layers import Dense",
+      "status": "PASS"
+    },
+    {
+      "name": "from keras.wrappers.scikit_learn import KerasClassifier",
+      "status": "PASS"
+    },
+    {
+      "name": "from keras.layers import Input, Dense, Conv1D, Conv1DTranspose, MaxPooling1D, UpSampling1D, Flatten, BatchNormalization",
+      "status": "PASS"
+    },
+    {
+      "name": "from keras.models import Model",
+      "status": "PASS"
+    },
+    {
+      "name": "from keras import backend as K",
+      "status": "PASS"
+    },
+    {
+      "name": "from keras.models import Sequential, Model",
+      "status": "PASS"
+    },
+    {
+      "name": "from keras.layers.core import Flatten, Dense, Dropout",
+      "status": "PASS"
+    },
+    {
+      "name": "from keras.layers.convolutional import *",
+      "status": "PASS"
+    },
+    {
+      "name": "from keras.layers import *",
+      "status": "PASS"
+    },
+    {
+      "name": "from keras.activations import *",
+      "status": "PASS"
+    },
+    {
+      "name": "import tensorflow as tf",
+      "status": "PASS"
+    },
+    {
+      "name": "from keras import backend as k",
+      "status": "PASS"
+    },
+    {
+      "name": "from keras.datasets import mnist",
+      "status": "PASS"
+    },
+    {
+      "name": "from keras.optimizers import Adam",
+      "status": "PASS"
+    },
+    {
+      "name": "from tensorflow.keras import layers",
+      "status": "PASS"
+    },
+    {
+      "name": "from tensorflow import keras",
+      "status": "PASS"
+    },
+    {
+      "name": "from keras.metrics.metrics import FalsePositives",
+      "status": "FAIL",
+      "error": "ModuleNotFoundError(\"No module named 'keras.metrics.metrics'\")"
+    },
+    {
+      "name": "legacy-wrapper-synthetic-fit-predict",
+      "status": "PASS",
+      "detail": "16 synthetic rows, 1 epoch; no accuracy claim"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{'name': 'from keras.models import Sequential', 'status': 'PASS'}
+{'name': 'from keras.layers import Dense', 'status': 'PASS'}
+{'name': 'from keras.wrappers.scikit_learn import KerasClassifier', 'status': 'PASS'}
+{'name': 'from keras.layers import Input, Dense, Conv1D, Conv1DTranspose, MaxPooling1D, UpSampling1D, Flatten, BatchNormalization', 'status': 'PASS'}
+{'name': 'from keras.models import Model', 'status': 'PASS'}
+{'name': 'from keras import backend as K', 'status': 'PASS'}
+{'name': 'from keras.models import Sequential, Model', 'status': 'PASS'}
+{'name': 'from keras.layers.core import Flatten, Dense, Dropout', 'status': 'PASS'}
+{'name': 'from keras.layers.convolutional import *', 'status': 'PASS'}
+{'name': 'from keras.layers import *', 'status': 'PASS'}
+{'name': 'from keras.activations import *', 'status': 'PASS'}
+{'name': 'import tensorflow as tf', 'status': 'PASS'}
+{'name': 'from keras import backend as k', 'status': 'PASS'}
+{'name': 'from keras.datasets import mnist', 'status': 'PASS'}
+{'name': 'from keras.optimizers import Adam', 'status': 'PASS'}
+{'name': 'from tensorflow.keras import layers', 'status': 'PASS'}
+{'name': 'from tensorflow import keras', 'status': 'PASS'}
+{'name': 'from keras.metrics.metrics import FalsePositives', 'status': 'FAIL', 'error': 'ModuleNotFoundError("No module named \'keras.metrics.metrics\'")'}
+/Users/rojanregmi/Documents/ChatGPT/4371/iot-ad-setup/scripts/verify_neural.py:58: DeprecationWarning: KerasClassifier is deprecated, use Sci-Keras (https://github.com/adriangb/scikeras) instead. See https://www.adriangb.com/scikeras/stable/migration.html for help migrating.
+  wrapper = KerasClassifier(build_fn=build_model, epochs=1, batch_size=4, verbose=0)
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 0s 33ms/step
+{'name': 'legacy-wrapper-synthetic-fit-predict', 'status': 'PASS', 'detail': '16 synthetic rows, 1 epoch; no accuracy claim'}

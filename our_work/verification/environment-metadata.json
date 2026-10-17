@@ -1,0 +1,31 @@
+{
+  "legacy": {
+    "pip_check_exit_code": 0,
+    "pip_check_stdout": "No broken requirements found.\n",
+    "pip_check_stderr": "WARNING: The directory '/Users/rojanregmi/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n"
+  },
+  "neural": {
+    "pip_check_exit_code": 0,
+    "pip_check_stdout": "No broken requirements found.\n",
+    "pip_check_stderr": "WARNING: The directory '/Users/rojanregmi/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n"
+  },
+  "hardware": {
+    "pip_check_exit_code": 0,
+    "pip_check_stdout": "No broken requirements found.\n",
+    "pip_check_stderr": "WARNING: The directory '/Users/rojanregmi/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n"
+  },
+  "source_python_sha256": {
+    "traindeviceinteraction.py": "d4cf4e429c314f595895b1b3f1640e636525bc4cd60eae2987c691821c613072",
+    "trainandtest.py": "da4e565c69462b0a2466bfe40884d3c6b2f589a34ee2fea36d7dce4daf38b779",
+    "CPUusage.py": "d9818d8eab2051a6138b02026fedd36124b78b984d841a6d8a0f48eb10fbc7ca",
+    "preprocess.py": "f9e893a17ff34cc2aeb25bc2d7f91801e4eda5b94e74dbde35eb3c1f999976e3",
+    "Rollback.py": "27dc9410b08d8c8397f654c0dde3fa9cf830f9b2523eaa349416d1d440cfb57d",
+    "DeviceProfileTrain.py": "71d54f1a59b0e4eda453e970ccba08ba877526b05d24ecb807a86a9a086a6b1e",
+    "DeviceStateData.py": "e7c3a19fbab7e5fb7096a8ddd5c958cfdb1f7595ae3ecbb959563c7cf062810b",
+    "complexmodel.py": "f09ed1d3bc6fca6bfd01b538e3b08482e5231bfbdec5d07603e6925faf05f3fb",
+    "validation.py": "dacc71fcf447fe3c441e04aee4792c3ecbae012568c073f3b269166bc167c385"
+  },
+  "source_git_status": "",
+  "source_commit": "482ed7f600287c487cd7685e5843bc7696c8d566",
+  "verification_date": "2026-10-17"
+}

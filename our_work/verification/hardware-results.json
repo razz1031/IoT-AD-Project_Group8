@@ -1,0 +1,36 @@
+{
+  "python": "3.10.6 (v3.10.6:9c7b4bd164, Aug  1 2022, 17:13:48) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "checks": [
+    {
+      "name": "pywemo",
+      "version": "2.1.2",
+      "status": "PASS",
+      "api_names": {
+        "discover_devices": true
+      }
+    },
+    {
+      "name": "python-kasa",
+      "version": "0.5.3",
+      "status": "PASS",
+      "api_names": {
+        "SmartBulb": true,
+        "SmartPlug": true
+      }
+    },
+    {
+      "name": "tinytuya",
+      "version": "1.12.0",
+      "status": "PASS",
+      "api_names": {
+        "OutletDevice": true
+      }
+    },
+    {
+      "name": "lightgovee",
+      "status": "CONFIRMED_BLOCKER",
+      "error": "ModuleNotFoundError(\"No module named 'lightgovee'\")"
+    }
+  ],
+  "scope": "Imports and API names only; no device communication or compatibility claim."
+}

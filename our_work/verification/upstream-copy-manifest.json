@@ -1,0 +1,288 @@
+{
+  "upstream_repository": "https://github.com/Hasniuj-Zahan/IoT-anomaly-detector",
+  "upstream_commit": "482ed7f600287c487cd7685e5843bc7696c8d566",
+  "copy_date": "2026-10-17",
+  "files": [
+    {
+      "upstream_path": "CPUusage.py",
+      "working_copy_path": "original/CPUusage.py",
+      "bytes": 80,
+      "sha256": "d9818d8eab2051a6138b02026fedd36124b78b984d841a6d8a0f48eb10fbc7ca"
+    },
+    {
+      "upstream_path": "Dataset/10action1.pcap",
+      "working_copy_path": "original/Dataset/10action1.pcap",
+      "bytes": 201641,
+      "sha256": "e1c7b6c997eec37837226b167493809d89ef60ce604a5dc1788974dcc75980d7"
+    },
+    {
+      "upstream_path": "Dataset/10action10.pcap",
+      "working_copy_path": "original/Dataset/10action10.pcap",
+      "bytes": 2227319,
+      "sha256": "5e19b22a6a45115874c28e08258faf37a4f8e73a775cb9c3731e4877a25dad25"
+    },
+    {
+      "upstream_path": "Dataset/10action2.pcap",
+      "working_copy_path": "original/Dataset/10action2.pcap",
+      "bytes": 224056,
+      "sha256": "13e6acff7ac9c091cca2026ba3385189d7d64d1a27135f4b20db88ebb59d6f69"
+    },
+    {
+      "upstream_path": "Dataset/10action3.pcap",
+      "working_copy_path": "original/Dataset/10action3.pcap",
+      "bytes": 154175,
+      "sha256": "6369e540b7e4775a477440cab52734318b771e1d40f29ac87293a183e4a9fbd6"
+    },
+    {
+      "upstream_path": "Dataset/10action4.pcap",
+      "working_copy_path": "original/Dataset/10action4.pcap",
+      "bytes": 186062,
+      "sha256": "31d2f6cb0d5c07842f0a4927c0b3466ad64d984f18ca2a1b481c907326881d23"
+    },
+    {
+      "upstream_path": "Dataset/10action5.pcap",
+      "working_copy_path": "original/Dataset/10action5.pcap",
+      "bytes": 253648,
+      "sha256": "7170b047df59602f71c672e45db2882bc26c2f5f782d09cb7de4499f24a0d044"
+    },
+    {
+      "upstream_path": "Dataset/10action6.pcap",
+      "working_copy_path": "original/Dataset/10action6.pcap",
+      "bytes": 153865,
+      "sha256": "2d0e8255f4a560fdcb0b935195938e1d6a622fa1cbd7c86f47567f9cd4c6f367"
+    },
+    {
+      "upstream_path": "Dataset/10action7.pcap",
+      "working_copy_path": "original/Dataset/10action7.pcap",
+      "bytes": 11137028,
+      "sha256": "c55fe2d26c1f2615c985d1966fae94dff5029991012dfe892e44a58a00577ede"
+    },
+    {
+      "upstream_path": "Dataset/10action8.pcap",
+      "working_copy_path": "original/Dataset/10action8.pcap",
+      "bytes": 4168363,
+      "sha256": "5ce4c2fcb16c1f9aa8952fa8819807faefeb7f288dc472ea65204064b5406348"
+    },
+    {
+      "upstream_path": "Dataset/10action9.pcap",
+      "working_copy_path": "original/Dataset/10action9.pcap",
+      "bytes": 755736,
+      "sha256": "c75ba547d67c8b939afa7c83beb50790adfb6241f32c40ace503d8f4491edd62"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/Govee.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/Govee.pcap",
+      "bytes": 70370,
+      "sha256": "ecb36bb057443f27ad522c286582e1f08f4660abf45f22612288c883b4f57bed"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/Multiplug.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/Multiplug.pcap",
+      "bytes": 109224,
+      "sha256": "1befc34b52e188d3ef686ed5a275d5143ef0115af67596aa26dc7751184b72b8"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/PlugTkn.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/PlugTkn.pcap",
+      "bytes": 27123,
+      "sha256": "2d4fac52d18104a3b3b31b48adafff6b38f14b3373b0f84aaeea4c3866f013f1"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/PlugWM.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/PlugWM.pcap",
+      "bytes": 1183541,
+      "sha256": "84946aacb1cd4c2c21d675923bffc505a4083d4d12a8bb272db0e29a3952e153"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/amazonplug.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/amazonplug.pcap",
+      "bytes": 3577042,
+      "sha256": "9c69dd55279e111e1e0a3b6eb9c62ee5be0001ea0ccab5f5af556a0b9f94fb8a"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/anomaly.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/anomaly.pcap",
+      "bytes": 36196133,
+      "sha256": "faee4cab74730b76ccdbbf39226a299016244457be9792598fb4e640de8e597c"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/bulb1.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/bulb1.pcap",
+      "bytes": 270625,
+      "sha256": "cc8d7af4fc2826315d7163cf02263c958418448969005aac0de498aa0813f9dd"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/echo.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/echo.pcap",
+      "bytes": 7475252,
+      "sha256": "79bb2e5ca26aace2dd0ab00af5ff9075fccc889a16d2702de6d2b812bbd75f59"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/ecobee.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/ecobee.pcap",
+      "bytes": 33456,
+      "sha256": "af8872a1c6a5855189d4ae9b2d404c0baa1fc2e2c8bca380657a2a72f466ad3d"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/hueon.pklg",
+      "working_copy_path": "original/Dataset/Profile trace/hueon.pklg",
+      "bytes": 12640,
+      "sha256": "8b27698b3a5fcdeb99b3deb933c38a28ffd65fff9f750591417880011bf9f559"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/kasa-smartbulb.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/kasa-smartbulb.pcap",
+      "bytes": 21396,
+      "sha256": "2cb9d1662be91f54b17159a2f2ae720a066089a8c3171f27e4598ba9f41c0473"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/kettleon.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/kettleon.pcap",
+      "bytes": 443018,
+      "sha256": "63dcb571b542cfe8bfa184ce202eb5412da6a935066e7fb17840e09913ed7e3a"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/lighttrace1.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/lighttrace1.pcap",
+      "bytes": 14002,
+      "sha256": "5b0e125e9d5ced1c218f1f62c87b525d38b0e05920e7ff7cd81e54e4be4940a5"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/on and off.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/on and off.pcap",
+      "bytes": 9738,
+      "sha256": "17478f3d41b091668a0970f7e609403d09923ba5ec2eeb07ff72d3f46048e2d8"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/onkettle.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/onkettle.pcap",
+      "bytes": 2016816,
+      "sha256": "bd7f30fe336e1099573fe86a49b0425539eeeeea263d821b303acee3579b640f"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/sensor2.pklg",
+      "working_copy_path": "original/Dataset/Profile trace/sensor2.pklg",
+      "bytes": 74049,
+      "sha256": "1172bd6d631f8ea66ad96cf5af194c11ea6c06e9f2889d90442c97bc28f6a418"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/statemachine.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/statemachine.pcap",
+      "bytes": 50253849,
+      "sha256": "8bf187dc6f3db67d8f234079aa5f3e655f9e3df0650073981b9592fb7a4688b1"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/switchonteckin.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/switchonteckin.pcap",
+      "bytes": 10569,
+      "sha256": "373212ff2e4caeaa64416828fdb6a40f81d5b163858234697524ec13b63490fb"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/teckin.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/teckin.pcap",
+      "bytes": 117746,
+      "sha256": "563f367ef211e05d268a0d1110c643ed76058cd18a7171fd20b5d44dba6b69e6"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/testecobee.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/testecobee.pcap",
+      "bytes": 7412986,
+      "sha256": "bdf9e7981f2184476f1b79e6dc98e87ad1a1194ecb210ae305ea37db98689656"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/toggling.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/toggling.pcap",
+      "bytes": 69632,
+      "sha256": "bf3bff4519b6f2e66cde51f8ef894c25c077ba1779d39df2bc31acc336eeeb64"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/toggole.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/toggole.pcap",
+      "bytes": 666165,
+      "sha256": "36a86fd0fd554abd8897b5bf77b73f691d6c51a61dfdd833a24ce4576f1ecb78"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/toggoling.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/toggoling.pcap",
+      "bytes": 73728,
+      "sha256": "c056edb6f930870270a1313b8be5518e233fcb94cd39a833734aa0d524389244"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/tplink-plug.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/tplink-plug.pcap",
+      "bytes": 542424,
+      "sha256": "9f4469ded97451b7afc754cd63c88dbedb684ebd5d935abfd3a91abbc2605eab"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/tplink-smartbulb.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/tplink-smartbulb.pcap",
+      "bytes": 7873,
+      "sha256": "32e5ca491db233fa694492df2ccf043e92655fb0efb0475d02082d314b2879a4"
+    },
+    {
+      "upstream_path": "Dataset/Profile trace/tplinkplugoffon.pcap",
+      "working_copy_path": "original/Dataset/Profile trace/tplinkplugoffon.pcap",
+      "bytes": 428071,
+      "sha256": "4215cb1c37d6c1e42fa264ed9451c6411da27ef90837fc5b1d02578167baeeea"
+    },
+    {
+      "upstream_path": "DeviceProfileTrain.py",
+      "working_copy_path": "original/DeviceProfileTrain.py",
+      "bytes": 5270,
+      "sha256": "71d54f1a59b0e4eda453e970ccba08ba877526b05d24ecb807a86a9a086a6b1e"
+    },
+    {
+      "upstream_path": "DeviceStateData.py",
+      "working_copy_path": "original/DeviceStateData.py",
+      "bytes": 3992,
+      "sha256": "e7c3a19fbab7e5fb7096a8ddd5c958cfdb1f7595ae3ecbb959563c7cf062810b"
+    },
+    {
+      "upstream_path": "README.md",
+      "working_copy_path": "original/README.md",
+      "bytes": 2171,
+      "sha256": "da223bf8445bc04c8ebd5744b9c847df0dfe574c6f2f3feba9e36361a9688cee"
+    },
+    {
+      "upstream_path": "Rollback.py",
+      "working_copy_path": "original/Rollback.py",
+      "bytes": 2146,
+      "sha256": "27dc9410b08d8c8397f654c0dde3fa9cf830f9b2523eaa349416d1d440cfb57d"
+    },
+    {
+      "upstream_path": "complexmodel.py",
+      "working_copy_path": "original/complexmodel.py",
+      "bytes": 8433,
+      "sha256": "f09ed1d3bc6fca6bfd01b538e3b08482e5231bfbdec5d07603e6925faf05f3fb"
+    },
+    {
+      "upstream_path": "preprocess.py",
+      "working_copy_path": "original/preprocess.py",
+      "bytes": 1792,
+      "sha256": "f9e893a17ff34cc2aeb25bc2d7f91801e4eda5b94e74dbde35eb3c1f999976e3"
+    },
+    {
+      "upstream_path": "trainandtest.py",
+      "working_copy_path": "original/trainandtest.py",
+      "bytes": 6225,
+      "sha256": "da4e565c69462b0a2466bfe40884d3c6b2f589a34ee2fea36d7dce4daf38b779"
+    },
+    {
+      "upstream_path": "traindeviceinteraction.py",
+      "working_copy_path": "original/traindeviceinteraction.py",
+      "bytes": 4023,
+      "sha256": "d4cf4e429c314f595895b1b3f1640e636525bc4cd60eae2987c691821c613072"
+    },
+    {
+      "upstream_path": "validation.py",
+      "working_copy_path": "original/validation.py",
+      "bytes": 3052,
+      "sha256": "dacc71fcf447fe3c441e04aee4792c3ecbae012568c073f3b269166bc167c385"
+    }
+  ],
+  "layout": {
+    "baseline_directory": "original",
+    "team_work_directory": "our_work",
+    "organized_date": "2026-10-17"
+  }
+}

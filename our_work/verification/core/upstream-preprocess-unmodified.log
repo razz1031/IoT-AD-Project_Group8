@@ -1,0 +1,6 @@
+
+STDERR:
+Traceback (most recent call last):
+  File "/Users/rojanregmi/Desktop/Security/4371/IoT-anomaly-detector/preprocess.py", line 15, in <module>
+    with open(file1, newline='') as f:
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Asus\\PycharmProjects\\WemoPlug\\10action1.csv'

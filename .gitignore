@@ -1,0 +1,6 @@
+.venv/
+.venv-neural/
+.venv-hardware/
+__pycache__/
+*.pyc
+our_work/verification/local-*/

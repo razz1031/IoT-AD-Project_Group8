@@ -1,0 +1,21 @@
+   Current Temp (F)  AC  Fan  Label
+0                65   0    0      0
+1                65   0    0      0
+2                65   0    0      0
+3                65   0    0      0
+4                65   0    0      0
+   Current Temp (F)  AC  Fan  Label
+0                65   0    0      0
+1                65   0    0      0
+2                65   0    0      0
+3                65   0    0      0
+4                65   0    0      0
+(80, 4)
+KNeighbors
+Accuracy of Decision Tree classifier on training set: 1.00
+Accuracy of Decision Tree classifier on testing set: 1.00
+---0.010008096694946289econds ---
+
+STDERR:
+/Users/rojanregmi/Desktop/Security/4371/IoT-anomaly-detector/traindeviceinteraction.py:133: UserWarning: Matplotlib is currently using agg, which is a non-GUI backend, so cannot show the figure.
+  plt.show()
