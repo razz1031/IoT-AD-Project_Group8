@@ -6,6 +6,7 @@ unaltered authors' implementation and data are in `../original/`.
 | Location | What it contains |
 | --- | --- |
 | [RESEARCH_PROGRESS.md](RESEARCH_PROGRESS.md) | Current milestone, evidence, decisions, session history, and exact next step |
+| [SCAPY_RESEARCH_OPTIONS.md](SCAPY_RESEARCH_OPTIONS.md) | Agreed original-versus-disturbed traffic experiment using one fixed detector; timing-detector extension deferred |
 | [../requirements.txt](../requirements.txt) | The only installation file for the current offline experiment |
 | [DEPENDENCY_COMPATIBILITY.md](DEPENDENCY_COMPATIBILITY.md) | Tested versions, optional dependency history, and all six archived requirement snapshots |
 | `scripts/verify_environment.py` | Core compatibility and fixture checks |
@@ -15,6 +16,11 @@ unaltered authors' implementation and data are in `../original/`.
 
 The verification scripts are our tools. They are not the authors' application
 code and do not implement our proposed traffic-disturbance experiment yet.
+
+Our main task is to modify copies of recordings with Scapy and compare original
+and disturbed inputs through the same trained IoT-AD detector. An algorithm
+improvement is optional later. No physical hardware or extra research-system
+benchmarks are required for this agreed experiment.
 
 Put future traffic modification and research experiment code here. Keep
 `../original/` unchanged so we can compare our work with the baseline. Run setup

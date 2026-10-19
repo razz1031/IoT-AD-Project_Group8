@@ -7,6 +7,23 @@ and deliberately disturbed network captures. The current milestone is a tested
 dependency setup and verification tools. The research baseline, disturbance
 generator, and scientific comparison are still to be implemented.
 
+## Research goal and agreed scope
+
+**How do controlled traffic delays and disturbances affect the released IoT-AD
+implementation's anomaly detection performance?**
+
+Run original and Scapy-modified copies of the same held-out recordings through
+one fixed trained IoT-AD detector and feature pipeline. Validate packet edits
+using small controlled samples, automated checks, and Wireshark. Compare paired
+predictions and metrics supported by trustworthy labels. Hardware is not required.
+See the [Scapy experiment plan](our_work/SCAPY_RESEARCH_OPTIONS.md).
+
+Adding a timing detector or improving the algorithm is a deferred optional
+follow-up, not the proposal's main task. Results may show an effect, no effect,
+or deterioration. Other papers are background references rather than additional
+systems to benchmark. The course's separate scholarly lineage requirement still
+needs verified earlier/later citation relationships.
+
 ## Start here
 
 | Reader or task | Read this |
@@ -71,14 +88,16 @@ IoT-AD-Project_Group8/
   our_work/                    Our additions and future research work
     README.md                  Guide to our files
     RESEARCH_PROGRESS.md        Live research state and session history
+    SCAPY_RESEARCH_OPTIONS.md    Agreed experiment, controls, optional follow-up
     DEPENDENCY_COMPATIBILITY.md
     scripts/                   Our compatibility check scripts
     verification/              Saved results, logs, and source hashes
 ```
 
-The original Python files and complete dataset are in `original/`, preserving
-all paths relative to the authors' repository. Keep this directory as the
-baseline. Put our traffic modification scripts and experiments in `our_work/`
+The original source and complete dataset were copied locally into `original/`,
+preserving the authors' paths. `DeviceStateData.py` contains hardcoded device
+keys and remains untracked/excluded from Git, so a fresh clone omits it. The
+manifest describes the 46-file local import. Keep this directory as the baseline. Put our traffic modification scripts and experiments in `our_work/`
 when we build them. No new detection algorithm or traffic modifier exists yet.
 The separate `IoT-anomaly-detector` checkout remains unchanged.
 
@@ -93,8 +112,8 @@ For the existing local project:
 cd /Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8
 ```
 
-After these additions have been committed and pushed, a fresh copy will need
-only the team repository:
+The setup was committed as `8c90a4f`; its push was verified earlier. A fresh copy
+uses the team repository:
 
 ```bash
 git clone https://github.com/razz1031/IoT-AD-Project_Group8.git
@@ -102,7 +121,8 @@ cd IoT-AD-Project_Group8
 ```
 
 No Git history was copied from the authors' checkout. The team repository keeps
-its existing history. No commit or push has been made for this organization task.
+its existing history. The October 18 scope/documentation updates are local and
+not committed or pushed; see the current research progress log.
 
 ## Install the core Python dependencies
 
@@ -119,8 +139,8 @@ python -c "import tkinter; print(tkinter.TkVersion)"
 `requirements.txt` is the single installation file for our current offline
 PCAP experiment. It includes the exact direct and supporting versions from the
 tested core environment. It is a pip freeze snapshot, not a hash-verified or
-cross-platform lock. Scapy is an additional capture inspection tool for our
-project; it is not imported by the upstream scripts.
+cross-platform lock. Scapy is used for capture inspection and is the planned tool
+for modifying copies of recordings; it is not imported by the upstream scripts.
 
 The previous core, neural, and hardware dependency files have been removed as
 installation files. Their complete contents are preserved in the

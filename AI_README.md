@@ -3,8 +3,8 @@
 Use this guide to understand the project before making changes. The live research
 state belongs in [our_work/RESEARCH_PROGRESS.md](our_work/RESEARCH_PROGRESS.md);
 this file records stable scope, decisions, and working rules. Last initialized:
-October 17, 2026. Recheck current files and Git rather than assuming this dated
-snapshot is still current.
+October 17, 2026; proposal scope clarified October 18, 2026. Recheck current files
+and Git rather than assuming this dated snapshot is still current.
 
 ## Read first
 
@@ -33,14 +33,29 @@ of editing a similarly named project.
 
 Paper: **IoT-AD: A Framework to Detect Anomalies Among Interconnected IoT Devices**.
 
-The team's provided proposal investigates how delayed or otherwise disturbed
-recorded network traffic affects the released detector. The intended experiment
-is to establish a baseline, modify copies of PCAP captures, validate the changes,
-and compare predictions and justified metrics using the same trained detector.
+The user's pasted proposal defines the main research question:
+**How do controlled traffic delays and disturbances affect the released IoT-AD
+implementation's anomaly detection performance?**
+
+Establish a working baseline on original recordings, use Scapy to modify copies,
+validate edits on small controlled samples and in Wireshark, then run both input
+conditions through the same trained detector and preprocessing. The experimental
+comparison changes the traffic, not the detection algorithm. No effect or worse
+results can be valid findings; beating the original paper is not required.
+
+The earlier AI suggestion to make a new timing detector the main goal expanded
+beyond this proposal. Treat it as a deferred optional extension, not an adopted
+requirement. The [Scapy experiment plan](our_work/SCAPY_RESEARCH_OPTIONS.md)
+records the corrected scope and retains the earlier idea as optional history.
+
+Other papers provide background; the current experiment does not benchmark their
+systems. Separately verify the course's requested citation lineage: earlier
+foundational work and newer work acknowledging/building on IoT-AD. The newer
+papers previously suggested have not been verified to meet that relationship.
 
 - Use the existing implementation and recordings as the starting point.
 - Physical devices and a new live network are not required for the proposed scope.
-- A possible improvement is a later hypothesis to evaluate, not a promised outcome.
+- A detector improvement is optional after the proposed traffic study, not its main goal.
 - Do not replace this scope with a complete smart-home controller, federated learning,
   or neural-network rewrite unless the user changes the project direction.
 - The proposal/rubric were supplied in chat, not checked into this repository.
@@ -64,6 +79,8 @@ and compare predictions and justified metrics using the same trained detector.
 - Upstream origin commit: `482ed7f600287c487cd7685e5843bc7696c8d566`.
   [The manifest](our_work/verification/upstream-copy-manifest.json) records all 46
   original file paths and hashes. The team's Git HEAD is a different history.
+  The local `DeviceStateData.py` remains untracked/excluded because it contains
+  device keys; a Git clone does not contain that file.
 - Core compatibility was checked on Python 3.10.6, macOS 15.4.1, Apple M1, Tk 8.6,
   and TShark 4.6.9. Other platforms and interpreter versions remain unverified.
 - The recorded 32 successful checks include imports, syntax, real capture

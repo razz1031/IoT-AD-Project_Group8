@@ -1,6 +1,6 @@
 # IoT AD research progress
 
-Last updated: October 17, 2026.
+Last updated: October 18, 2026.
 
 Maintain the current snapshot below and append substantive work to the history.
 This is the canonical record of research progress, separate from the course
@@ -11,17 +11,22 @@ This is the canonical record of research progress, separate from the course
 | Item | Current observed state |
 | --- | --- |
 | Project | Group 8, CS 4371 Computer System Security, Fall 2026 |
-| Research scope | Compare original and controlled disturbed PCAP traffic using a consistent detector |
+| Research scope | Proposal: compare original and Scapy-modified held-out traffic through the same fixed trained IoT-AD detector; detector improvement is optional later |
 | Current milestone | Setup, source preservation, and compatibility checks complete; real-data baseline pending |
 | Upstream origin | `482ed7f600287c487cd7685e5843bc7696c8d566` |
-| Team Git HEAD observed | `799178d` on `main`; verify again at the next session |
-| Work commit | Not committed; setup, copied source, and handoff changes are local |
+| Team Git HEAD observed | `8c90a4f` on `main`; local `origin/main` matches; verify again at the next session |
+| Work commit | Setup/docs committed as `8c90a4f` (push verified in the preceding session); October 18 research notes are not committed |
 | Active dependencies | Root [requirements.txt](../requirements.txt), 22 tested core pins |
-| Hardware | Not required for the proposed offline experiment |
+| Hardware | Not required for the agreed recorded-traffic experiment; no physical-device validation is claimed |
 | Project environment | No project `.venv` was present at handoff; earlier tests used temporary isolated environments |
 | TShark availability | Version 4.6.9 was tested from a temporary image, then unmounted; no `tshark` command found at handoff |
 | Published metrics | Not reproduced |
 | Human verification | No teammate verification or execution-flow teach-back recorded yet |
+
+The local baseline copy includes `original/DeviceStateData.py`, but that file is
+untracked and was excluded from the push because it contains hardcoded device
+keys. A GitHub clone therefore omits it. The 46-file hash manifest describes the
+local imported source, not a claim that all 46 files are committed.
 
 ## Evidence and what it establishes
 
@@ -44,15 +49,21 @@ and dependency-file cleanup.
 
 | Milestone | Status | Evidence needed to complete it |
 | --- | --- | --- |
-| Preserve source, organize project, document dependencies | Complete locally | Manifest, compatibility evidence, README; not committed |
+| Preserve source, organize project, document dependencies | Setup committed as `8c90a4f` | Manifest and checks; `original/DeviceStateData.py` remains local/untracked because it contains device keys |
 | Establish data/label provenance and feature extraction | Not started as a research pipeline | Traceable labels and a small real-data preview |
 | Train and evaluate one real-data baseline | Not started | Defined task, held-out captures, reproducible model and justified metrics |
 | Implement one controlled PCAP disturbance | Not started | Before/after packet checks, explicit settings and seeds |
 | Compare clean and disturbed held-out captures | Not started | Same model/examples; saved measurements and interpretation |
-| Evaluate an improvement, if adopted | Not selected | A stated hypothesis and fair comparison; improvement not assumed |
+| Evaluate an improvement, if adopted | Deferred; outside the main proposal experiment | Consider only after the fixed-detector traffic study and a team scope decision |
 | Final demo and submission package | Pending | Reproduction commands, required demo data, verified references, completed AI audit |
 
 ## Exact next step
+
+Follow the [Scapy experiment plan](SCAPY_RESEARCH_OPTIONS.md). The main comparison
+is original versus disturbed recordings through the same trained IoT-AD detector.
+The earlier recommendation to make a new timing detector the main task is
+superseded by the user's pasted proposal. Do not add timing features or change the
+model between conditions to force a difference; report invariance when verified.
 
 Explain and inspect `original/preprocess.py` and the labeling logic in
 `original/DeviceProfileTrain.py` before adding a new implementation. Select one
@@ -85,6 +96,25 @@ validation expects a differently named random-forest model.
 
 ## Decisions and corrections
 
+- Latest October 18 clarification, grounded in the user's pasted Task 3 proposal:
+  investigate how traffic disturbances affect existing IoT-AD. Compare original
+  and modified PCAP copies through the same fixed trained detector and pipeline.
+- Correction: the AI expanded scope by presenting a new timing detector as the
+  main goal. That suggestion is deferred and optional after the proposed study.
+  Improvement is not guaranteed or required; verified no-effect/worse results count.
+- The selected reference is IoT-AD. Other papers are background, not extra systems
+  to benchmark. Verify scholarly lineage separately; related/newer does not prove
+  a paper cites and builds on IoT-AD.
+- Verify Scapy edits on controlled samples and in Wireshark; verify the selected
+  baseline before interpreting disturbed results. Human AI verification remains
+  pending until actually performed and recorded.
+
+- October 18 scope clarification: after discussing physical devices, the user
+  clarified the goal is a research study with a possible improvement; offline
+  Scapy experiments fit that goal. Hardware remains optional.
+- Timing perturbation and robustness are already studied in newer work. Do not
+  claim general novelty based on the age of IoT-AD or on using Scapy.
+
 - Work in this team repository; leave the separate authors' checkout unchanged.
   Preserve `original/`; put our new work in `our_work/`.
 - Use one root `requirements.txt`. Keep optional/historical environments in the
@@ -102,6 +132,9 @@ validation expects a differently named random-forest model.
   success. Normal delayed traffic does not automatically become an attack label.
 
 ## Session history
+
+Earlier entries preserve proposals as discussed at the time. The current snapshot
+and latest scope correction supersede earlier next-step recommendations.
 
 ### October 17 2026 setup and source review
 
@@ -133,6 +166,45 @@ validation expects a differently named random-forest model.
 - No application logic changed; no new research result or human verification claimed.
 - Commit: **not committed**.
 - Next: follow the exact next step above; start with data/label inspection.
+
+### October 18 2026 Scapy improvement review
+
+- Reviewed the accepted IoT-AD preprint, current preprocessing/training/validation
+  source, Scapy documentation, and 2025/2026 robustness/timing preprints.
+- Added [Scapy research options](SCAPY_RESEARCH_OPTIONS.md), with source evidence,
+  a candidate timing detector, controls, synthetic-label limits, and a fair test plan.
+- Confirmed selectors in `trainandtest.py:67` and `validation.py:54` omit time;
+  `preprocess.py:10` exports timestamps. No experiment was run this session.
+- Proposed improvement remains unadopted and untested. Literature search is focused,
+  not exhaustive; preprint findings are not team-reproduced results.
+- Updated this snapshot to distinguish the committed setup from new local notes
+  and the deliberately excluded device collection script.
+- Checks: Git status/log and source reads; note links, Markdown structure, source
+  selector assertions, and `git diff --check`. No application tests or model fitting.
+- Learner understanding: Scapy discussed; no execution-flow teach-back assessed.
+- Commit: research notes **not committed**; current HEAD `8c90a4f`.
+- Next: inspect one capture and its label provenance, explain a small Scapy preview,
+  and establish independent recordings before implementing the candidate detector.
+
+### October 18 2026 alignment with the actual Task 3 proposal
+
+- User pasted the proposal: modify PCAP traffic using a Python script, compare
+  original/disturbed data through the same IoT-AD process, and verify using small
+  samples and Wireshark. Scapy is the selected implementation tool for that script.
+- Corrected the earlier AI scope expansion: adding a timing detector is optional
+  later, not the main goal. Other systems are not experimental comparators.
+- Updated README.md, AGENTS.md, AI_README.md, our_work/README.md, this log,
+  SCAPY_RESEARCH_OPTIONS.md, and AI_AUDIT.md. Preserved earlier dated history;
+  recorded scope drift as an overclaim without inventing human verification.
+- Checks: documentation links/fences/whitespace and current-scope assertions;
+  scoped `git diff --check` and diff review. No application tests or experiments
+  were run, and no original source, data, dependencies, or models were changed.
+- Learner understanding: proposal clarified directly by the user; no execution-flow
+  teach-back performed.
+- Commit: **not committed**; current HEAD `8c90a4f`. No push performed.
+- Exact next step: inspect one capture and the existing preprocessing/label logic,
+  establish a consistent baseline task/model path, then build the small Scapy
+  control and one defined disturbance. Do not implement a new detector yet.
 
 ## Template for future substantive entries
 

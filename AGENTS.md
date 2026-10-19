@@ -8,8 +8,14 @@ takes priority over dated notes. Use [README.md](README.md) for setup commands.
 
 ## Scope and boundaries
 
-- The approved experiment compares original recorded PCAP traffic with controlled
-  disturbances using a consistent detector. Physical IoT hardware is not required.
+- The proposal's main experiment compares original and Scapy-modified PCAP copies
+  through the same trained IoT-AD detector and preprocessing. Change the traffic,
+  keeping the model fixed across the paired tests. Physical hardware is not required.
+- Do not make adding timing features or improving the detector the main task.
+  A timing detector is an optional follow-up only after baseline findings and a
+  team decision. No effect or worse results are valid when honestly verified.
+- Other research is background, not extra systems to benchmark. The course's
+  separate scholarly lineage requirement needs real verified citation relationships.
 - Preserve `original/` as the authors' baseline. Put our adaptations and experiments
   in `our_work/`, retaining recognizable source filenames when adapting a script.
 - Keep one active dependency file: root `requirements.txt`. Record optional or

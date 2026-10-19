@@ -34,8 +34,8 @@ One log per team, kept in the root of your GitHub repository and updated as you 
 
 | # | Date | Role | What the AI claimed or produced (short quote or summary) | Category | Verified? (yes / no / partially) | How you checked it (source, test, experiment) | Team member |
 |---|---|---|---|---|---|---|---|
-| 1 | | | | | | | |
-| 2 | | | | | | | |
+| 1 | 2026-10-18 | Reproducibility Checker | Released packet selectors omit timing; documented a proposed Scapy timing experiment and related research without claiming improvement or novelty. | OK (source observation only) | partially | Agent inspected trainandtest.py:67, validation.py:54, preprocessing, IoT-AD Section IV-B, official Scapy docs, and linked preprints in our_work/SCAPY_RESEARCH_OPTIONS.md. Proposed improvement untested; human verification pending. | Pending human review |
+| 2 | 2026-10-18 | Reproducibility Checker | AI presented adding a timing detector as the main research goal, expanding beyond the team proposal. Corrected project notes: compare original and Scapy-disturbed traffic through the same fixed IoT-AD detector; detector changes are optional later. | OC | partially | User identified the scope mismatch by pasting the actual Task 3 proposal; agent aligned the documentation to that text. No experiment run; formal team verification of the updated files remains pending. | Pending human review |
 | 3 | | | | | | | |
 | 4 | | | | | | | |
 | 5 | | | | | | | |
