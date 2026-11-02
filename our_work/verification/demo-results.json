@@ -1,0 +1,210 @@
+{
+  "reference": "original/Dataset/Profile trace/Govee.pcap",
+  "prototype": "single-reference packet-event signature comparison",
+  "summary": {
+    "clean_reference_matched": true,
+    "disturbances_flagged": 5,
+    "disturbances_total": 5,
+    "all_expected_behavior_observed": true
+  },
+  "limitations": [
+    "One exact PCAP is used as the normal reference.",
+    "This prototype does not determine whether a change is malicious.",
+    "This is not the authors' full IoT-AD detector or a published-accuracy reproduction.",
+    "The generated changes are known synthetic disturbances, not ground-truth attacks."
+  ],
+  "results": [
+    {
+      "case": "clean-reference",
+      "input": "original/Dataset/Profile trace/Govee.pcap",
+      "expected_alert": null,
+      "expected_behavior_observed": true,
+      "flagged": false,
+      "alerts": [],
+      "details": {
+        "packet_count": {
+          "reference": 207,
+          "observed": 207,
+          "delta": 0
+        },
+        "timing": {
+          "changed_gap_count": 0,
+          "gap_count": 206,
+          "maximum_gap_change_ms": 0.0,
+          "event_duration_change_ms": 0.0,
+          "tolerance_ms": 10.0
+        }
+      },
+      "scope": "single-reference offline signature comparison; not a maliciousness verdict or full IoT-AD reproduction"
+    },
+    {
+      "case": "delay",
+      "input": "our_work/outputs/pcap_disturbances/Govee.delay.pcap",
+      "expected_alert": "inter_packet_timing_changed",
+      "expected_behavior_observed": true,
+      "flagged": true,
+      "alerts": [
+        "inter_packet_timing_changed"
+      ],
+      "details": {
+        "packet_count": {
+          "reference": 207,
+          "observed": 207,
+          "delta": 0
+        },
+        "timing": {
+          "changed_gap_count": 206,
+          "gap_count": 206,
+          "maximum_gap_change_ms": 100.000143,
+          "event_duration_change_ms": 20599.999905,
+          "tolerance_ms": 10.0
+        }
+      },
+      "scope": "single-reference offline signature comparison; not a maliciousness verdict or full IoT-AD reproduction"
+    },
+    {
+      "case": "length",
+      "input": "our_work/outputs/pcap_disturbances/Govee.length.pcap",
+      "expected_alert": "packet_length_pattern_changed",
+      "expected_behavior_observed": true,
+      "flagged": true,
+      "alerts": [
+        "packet_length_pattern_changed"
+      ],
+      "details": {
+        "packet_count": {
+          "reference": 207,
+          "observed": 207,
+          "delta": 0
+        },
+        "packet_length_changes": {
+          "count": 205,
+          "examples_one_based": [
+            [
+              1,
+              127,
+              128
+            ],
+            [
+              2,
+              54,
+              55
+            ],
+            [
+              3,
+              54,
+              55
+            ],
+            [
+              4,
+              54,
+              55
+            ],
+            [
+              5,
+              55,
+              56
+            ],
+            [
+              6,
+              66,
+              67
+            ],
+            [
+              7,
+              93,
+              94
+            ],
+            [
+              8,
+              78,
+              79
+            ],
+            [
+              9,
+              54,
+              55
+            ],
+            [
+              10,
+              54,
+              55
+            ]
+          ]
+        }
+      },
+      "scope": "single-reference offline signature comparison; not a maliciousness verdict or full IoT-AD reproduction"
+    },
+    {
+      "case": "drop",
+      "input": "our_work/outputs/pcap_disturbances/Govee.drop.pcap",
+      "expected_alert": "packets_removed_or_missing",
+      "expected_behavior_observed": true,
+      "flagged": true,
+      "alerts": [
+        "packets_removed_or_missing"
+      ],
+      "details": {
+        "packet_count": {
+          "reference": 207,
+          "observed": 187,
+          "delta": -20
+        },
+        "removed_packet_count": 20
+      },
+      "scope": "single-reference offline signature comparison; not a maliciousness verdict or full IoT-AD reproduction"
+    },
+    {
+      "case": "duplicate",
+      "input": "our_work/outputs/pcap_disturbances/Govee.duplicate.pcap",
+      "expected_alert": "packets_duplicated_or_replayed",
+      "expected_behavior_observed": true,
+      "flagged": true,
+      "alerts": [
+        "packets_duplicated_or_replayed"
+      ],
+      "details": {
+        "packet_count": {
+          "reference": 207,
+          "observed": 227,
+          "delta": 20
+        },
+        "extra_packet_count": 20
+      },
+      "scope": "single-reference offline signature comparison; not a maliciousness verdict or full IoT-AD reproduction"
+    },
+    {
+      "case": "tcp-flags",
+      "input": "our_work/outputs/pcap_disturbances/Govee.tcp-flags.pcap",
+      "expected_alert": "tcp_flag_pattern_changed",
+      "expected_behavior_observed": true,
+      "flagged": true,
+      "alerts": [
+        "tcp_flag_pattern_changed"
+      ],
+      "details": {
+        "packet_count": {
+          "reference": 207,
+          "observed": 207,
+          "delta": 0
+        },
+        "tcp_flag_changes": {
+          "count": 162,
+          "examples_one_based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      },
+      "scope": "single-reference offline signature comparison; not a maliciousness verdict or full IoT-AD reproduction"
+    }
+  ]
+}

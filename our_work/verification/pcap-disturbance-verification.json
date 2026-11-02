@@ -1,0 +1,31 @@
+{
+  "source": "original/Dataset/Profile trace/Govee.pcap",
+  "scope": "paired-PCAP disturbance verification only; not IoT-AD anomaly detection",
+  "results": {
+    "delay": {
+      "passed": true,
+      "detail": "packets=207, added=100 ms per gap, max timestamp error=0.00000019s",
+      "output": "our_work/outputs/pcap_disturbances/Govee.delay.pcap"
+    },
+    "length": {
+      "passed": true,
+      "detail": "packets=207, packets lengthened by 1 byte=205, unchanged=2",
+      "output": "our_work/outputs/pcap_disturbances/Govee.length.pcap"
+    },
+    "drop": {
+      "passed": true,
+      "detail": "packets=207 -> 187, removed=20, expected every 10th packet",
+      "output": "our_work/outputs/pcap_disturbances/Govee.drop.pcap"
+    },
+    "duplicate": {
+      "passed": true,
+      "detail": "packets=207 -> 227, expected duplicate insertions=20",
+      "output": "our_work/outputs/pcap_disturbances/Govee.duplicate.pcap"
+    },
+    "tcp-flags": {
+      "passed": true,
+      "detail": "packets=207, TCP packets checked=162, flags changed=162, target flags=R, non-TCP unchanged=True",
+      "output": "our_work/outputs/pcap_disturbances/Govee.tcp-flags.pcap"
+    }
+  }
+}

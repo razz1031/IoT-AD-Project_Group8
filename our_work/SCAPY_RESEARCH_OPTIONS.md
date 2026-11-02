@@ -2,8 +2,8 @@
 
 Scope confirmed October 18, 2026 from the team's proposal pasted by the user.
 This plan supersedes this note's earlier recommendation to make a new timing
-detector the main project. No disturbance generator or research comparison has
-been implemented yet.
+detector the main project. The offline disturbance generator has since been run
+on one small PCAP; the detector comparison has not been run.
 
 ## Main goal
 
@@ -35,6 +35,23 @@ references, not extra experimental baselines.
 
 ## What the code currently establishes
 
+### Paper design versus released packet scripts
+
+The accepted paper describes grouping packet exchanges into device events and
+comparing each event's packet set with previously learned signatures. Its event
+features include ports, packet lengths, TCP flags, event duration, and packet
+direction. It evaluates Random Forest, kNN, Decision Tree, and Autoencoder models
+and reports detection and resource measures. The paper discusses multiple data
+sources, including MUD, Mon(IoT)r, PingPong, and an authors' 12-device testbed.
+This is the paper's described framework; it does not mean every part is present
+as a ready-to-run artifact in this repository.
+
+The inspected local packet scripts use only `DestinationPort`, `Length`, and
+`FlagValue`. That is a narrower packet-classification path than the full
+event-signature design described in the paper. The team's current experiment
+must state which path it actually manages to run and must not call a narrow
+baseline a full reproduction.
+
 - `original/preprocess.py:10` exports packet timestamps.
 - `original/trainandtest.py:67` and `original/validation.py:54` select only
   `DestinationPort`, `Length`, and `FlagValue`. If packet bytes, order, and the
@@ -46,17 +63,17 @@ references, not extra experimental baselines.
 - Prepared inputs and trustworthy label provenance still need establishing.
   A capture name or device-class label is not automatically an anomaly label.
 
-## First implementation steps
+## Baseline and comparison steps still remaining
 
 1. Explain the existing preprocessing and label creation. Inspect one small
    recording and identify supported labels and independent capture/session groups.
-2. Adapt only the integration needed to run the selected released baseline in
+2. Adapt only the integration needed to run the smallest honest baseline in
    `our_work/`, preserving `original/`. Check small inputs with known expected
    behavior; record mismatches instead of assuming published scores will recur.
-3. Add a Scapy round-trip control, then one explicitly defined timing disturbance.
-   Inspect before/after packets in Wireshark and with automated field checks.
-4. Freeze the trained model, preprocessing, feature ordering, and any thresholds.
-   Run original and modified held-out recordings through the same path.
+3. Inspect the existing Scapy outputs in Wireshark and retain automated checks
+   and manifests as evidence that the intended offline edits occurred.
+4. Freeze the model, preprocessing, feature order, and thresholds. Run original
+   and modified held-out recordings through exactly the same processing path.
 5. Save commands, predictions, supported metrics, transformation settings, and
    limitations so another teammate can reproduce the demonstration.
 
@@ -75,6 +92,88 @@ Packet omissions or duplicates are possible later tests, after the baseline and
 timing check. Explain what each transformation changes in the selected detector's
 inputs. Removing packets from a file represents missing observations; it does not
 simulate a live TCP session's retransmissions or device responses.
+
+### Implemented and smoke-tested tool (October 31, 2026)
+
+`our_work/scripts/pcap_modifier.py` now provides five independent options and an
+`--test all` mode. Every option starts from the same input capture and writes a
+new PCAP plus a JSON manifest. The transformations are incremental timing delay,
+payload-byte append, every-Nth packet removal, every-Nth packet duplication, and
+TCP-flag setting. The tool never edits `original/` and refuses to overwrite
+outputs without `--overwrite`.
+
+Expected feature relationship from the inspected released scripts:
+
+- Length and TCP-flag changes directly affect selected packet features.
+- Timestamp delay is not included in the scripts' selected three features, so
+  unchanged predictions are plausible and useful to report.
+- Drop/duplicate changes record count and packet sequence. Whether those affect
+  the detector depends on how its preprocessing groups packets; inspect the full
+  pipeline before interpreting a result.
+- The script doesn't label modified packets as attacks and does not change the
+  destination port. Six unit tests passed. Running `--test all` on
+  `original/Dataset/Profile trace/Govee.pcap` (207 packets) wrote five separate
+  variants: delay 207, length 207 (205 changed, 2 skipped), drop 187, duplicate
+  227, and TCP flags 207 (162 changed, 45 non-TCP skipped). Output manifests,
+  hashes, counts, and the intended timestamp/length/flag changes were checked.
+  Scapy emitted macOS `/dev/bpf0` MAC-resolution warnings in the synthetic tests;
+  the offline outputs and tests still completed. A Wireshark review has not been
+  recorded, and none of these checks runs the detector.
+
+The team chose not to use MUD annotations for the initial smoke test. The
+metadata files were briefly added for possible later study, then removed at the
+user's request because they are not needed for the Govee demo and the matching
+raw PCAP is absent. Reacquire them only if the team chooses MUD as a dataset. The
+207-packet Govee capture is a tool check, not a trusted labeled research dataset.
+No anomaly accuracy, false-alarm rate, or attack-detection result can be inferred
+from it.
+
+### Paired-PCAP disturbance verification (November 1, 2026)
+
+`our_work/scripts/verify_disturbances.py` compares each generated Govee output
+with its source and checks the expected change. All five checks passed; the saved
+report is `our_work/verification/pcap-disturbance-verification.json`:
+
+| Change checked | Observed result |
+| --- | --- |
+| Delay | All 206 inter-packet gaps increased by 100 ms (maximum timestamp error 0.00000019 s) |
+| Length | 205 packets grew by 1 byte; 2 were unchanged |
+| Drop | 207 to 187 packets; the expected 20 every-tenth packets were removed |
+| Duplicate | 207 to 227 packets; the expected 20 packets were duplicated |
+| TCP flags | All 162 TCP packets have `R`; 45 non-TCP packets are unchanged |
+
+This is a paired-file check against changes that our script intentionally
+inserted. It is **not** IoT-AD making anomaly predictions, and it does not show
+that the changes are attacks or that the published detector catches them.
+
+### Separate reference-signature detector prototype (November 1, 2026)
+
+At the user's request, `our_work/scripts/baseline_signature_detector.py` was
+added as a small, separate detector prototype. It compares each PCAP to one clean
+reference and reports changed packet count/order, lengths, TCP flags, direction,
+and inter-packet timing. It is an exact-reference checker inspired by IoT-AD's
+event-signature idea; it is not the authors' trained ML model, full
+event-identification pipeline, device-interaction validation, or rollback
+system. A capture is treated as one trace because the supplied sample has no
+event-boundary labels.
+
+On the 207-packet Govee reference, it reported MATCH for the original and raised
+the expected alert for each derivative: timing, packet length, missing packets,
+duplicate/replayed packets, and TCP flags. Results are saved in
+`our_work/verification/demo-results.json`. The one-command runner regenerated
+the variants and report. All nine unit tests passed, including the demo flow,
+clean-reference behavior, and five-disturbance detector tests.
+This proves the prototype recognizes deliberate edits in these paired files.
+It does not measure generalization, false alarms on ordinary variation, or
+anomaly-detection accuracy; there is only one reference capture and the edits
+are known in advance.
+
+The previously downloaded MUD metadata contained attack-window CSVs and
+packet/flow records, but it has been removed from this project. The corresponding
+raw daily PCAPs are also absent. Earlier size checks found full captures of about
+3.53 GB and 1.29 GB; do not download them unless the team selects MUD and first
+identifies a manageable labeled segment. The metadata alone cannot supply the
+packet bytes required for the five Scapy edits.
 
 ## Evaluation and honest conclusions
 
@@ -128,6 +227,11 @@ correction.
 
 ## Next manageable deliverable
 
-Inspect one real capture and the original preprocessing/labeling code, explain
-the data flow, and establish a trustworthy baseline task. Then build the small
-Scapy control and disturbance steps. Adding a timing detector is deferred.
+Decide and document a reproducible baseline that the available repository data
+and labels can support. The original preprocessing and label path, and its
+training/prediction model mismatch, remain to be resolved. Then implement or
+adapt the smallest honest baseline under `our_work/` and pass original and
+disturbed data through that same frozen model. Reacquire MUD metadata only if the
+team selects MUD and identifies a manageable matching PCAP. The five PCAP
+changes are verified, but IoT-AD has not yet detected them. Keep the original
+source unchanged. Adding a timing detector remains deferred.

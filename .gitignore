@@ -4,3 +4,5 @@
 __pycache__/
 *.pyc
 our_work/verification/local-*/
+our_work/outputs/pcap_disturbances/
+original/DeviceStateData.py

@@ -2,9 +2,9 @@
 
 Use this guide to understand the project before making changes. The live research
 state belongs in [our_work/RESEARCH_PROGRESS.md](our_work/RESEARCH_PROGRESS.md);
-this file records stable scope, decisions, and working rules. Last initialized:
-October 17, 2026; proposal scope clarified October 18, 2026. Recheck current files
-and Git rather than assuming this dated snapshot is still current.
+this file records stable scope, decisions, and working rules. Last reviewed:
+November 1, 2026. Recheck current files and Git rather than assuming this snapshot
+is still current.
 
 ## Read first
 
@@ -85,16 +85,34 @@ papers previously suggested have not been verified to meet that relationship.
   and TShark 4.6.9. Other platforms and interpreter versions remain unverified.
 - The recorded 32 successful checks include imports, syntax, real capture
   extraction, and synthetic fixtures. They are not 32 research experiments.
-- No real-data baseline, disturbance generator, or paired scientific comparison
-  has been completed. Check the progress log before repeating this dated statement.
+- The Scapy modifier's six tests have passed, and five variants were
+  generated from a small 207-packet Govee capture. This is a smoke test only;
+  check the progress log for the separate prototype result and current state.
+- A paired-file verifier now confirms the intended five changes and saves a
+  report. Do not call it IoT-AD anomaly detection; it compares known modified
+  files with their source.
+- Two tests cover a separate single-reference signature detector prototype,
+  and one integration test covers the one-command demo. The prototype flags the
+  five known changes in this Govee trace. It is not the authors' trained detector,
+  has not been calibrated on multiple normal traces, and has no accuracy or
+  false-alarm result. Do not claim full IoT-AD reproduction.
+- The previously downloaded MUD annotation and attack-description metadata were
+  removed because the current Govee demo does not use them and the matching raw
+  PCAP is absent. Reacquire them only if the team chooses to run a MUD-based
+  experiment; the official daily captures can be very large.
 - `pptp.csv`, `devicestate0.csv`, and the expected saved model are generated inputs
   that are not supplied. Their absence does not prove a missing core algorithm.
 - The active original `trainandtest.py` trains kNN, while `validation.py` expects
   `RandomForest_profilespingpong.pkl`. Decide and document a consistent model path.
-- Three inspected packet-model scripts select only `DestinationPort`, `Length`,
-  and `FlagValue`. Timestamp-only edits leave those selected inputs unchanged.
-  The paper itself describes event duration and direction; timing is not a new
-  concept introduced by our work.
+- The paper describes event-level signatures using packet fields plus event
+  duration and direction, and evaluates four model families. The inspected local
+  packet scripts select only `DestinationPort`, `Length`, and `FlagValue`.
+  Timestamp-only edits leave those three selected inputs unchanged. Distinguish
+  the paper's full design from the narrower released scripts; do not call a
+  packet-only run a full reproduction.
+- The current five PCAP edits are controlled perturbations, not labeled attacks.
+  The Govee smoke-test capture has no verified anomaly labels in this project.
+  The user chose not to use the downloaded MUD annotation files for this stage.
 - `lightgovee` is unresolved in live device collection. It does not block the
   recorded-PCAP path. Do not add a fake implementation and call it a real device test.
 - The optional Keras 2.12 probe can fit a tiny synthetic model. The upstream import
