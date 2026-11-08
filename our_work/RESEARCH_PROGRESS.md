@@ -10,8 +10,9 @@ This is the canonical record of research progress, separate from the course
 
 The experiment and demo are ready in the local Group 8 checkout. We ran the
 same fitted classifier on clean and edited captures, saved the results, and
-repeated the run. The latest changes are **not committed or pushed**. Local
-`main` is at `7e0bef3` and matches the local `origin/main` tracking ref.
+repeated the run. The research files are in commit `77a9774` on local `main`,
+which matches the local `origin/main` tracking ref. The latest audit credit is
+a local documentation update.
 
 - **Why we adapted the model:** The release did not include the prepared
   training CSV or fitted validation model. We reused three inputs and the
@@ -37,8 +38,12 @@ repeated the run. The latest changes are **not committed or pushed**. Local
   the edited files, the repo rerun matched the saved JSON, and all 10 automated
   tests passed. The separate Govee check recognized five known edits against one
   exact reference.
-- **What is open:** A teammate still needs to repeat the checks and log their
-  review. Confirm the one-page proposal and Quanta submission status, rehearse
+- **Human verification:** Rojan Regmi checked the proposal scope, verified the
+  Scapy modifier with six tests and five capture variants, reviewed the notebook
+  output, and checked the combined captures in Wireshark. The combined prediction
+  results still need a human rerun. [AI audit](../AI_AUDIT.md#log)
+- **What is open:** Record the remaining verification. Confirm the one-page
+  proposal and Quanta submission status, rehearse
   the demo, and submit the reviewed work. The authors' fitted model and the
   full published results have not been reproduced.
 
@@ -84,9 +89,10 @@ and dependency-file cleanup.
 
 ## Exact next step
 
-A teammate should rerun the [final demo](FINAL_REPORT.md), compare the JSON,
-inspect an example packet in Wireshark, and fill in their actual checks in
-the [AI audit](../AI_AUDIT.md). Confirm the proposal adaptation and the two
+A teammate should rerun the final demo and compare the predictions with the
+saved JSON. Rojan has already confirmed the combined-edit Wireshark check.
+Record the remaining checks in the audit. [Final demo](FINAL_REPORT.md) ·
+[AI audit](../AI_AUDIT.md) Confirm the proposal adaptation and the two
 citation relationships, then rehearse Tasks 4–6 and review the submission
 checklist. An exact reproduction remains blocked by the missing author model
 and input CSV; the unadapted Windows-path preprocessor should remain untouched.
@@ -526,3 +532,25 @@ never mark a teammate's verification complete without that person's actual check
   teammate review instructions. Checked the report against the saved results.
 - The edits are local and uncommitted. Next, rerun the demo and record teammate
   verification.
+
+
+### 2026-11-07 · Credited the checks Rojan performed
+
+- Updated audit entries 2 and 3 from the recorded proposal review and modifier
+  run. Entry 2 still records the AI claim as incorrect. Entry 3 records the six
+  passing tests and the five capture variants Rojan generated.
+- Checked the audit rows against the session history and verified the Markdown
+  and Git whitespace. The audit update is uncommitted.
+- Next, record who personally verified the remaining demo and research results
+  and what they observed.
+
+
+### 2026-11-07 · Recorded Rojan’s notebook and Wireshark checks
+
+- Rojan confirmed that he reviewed the notebook output and completed the
+  combined-edit capture check in Wireshark. Recorded both in the audit and
+  marked the visual check complete in the report.
+- The combined prediction comparison remains pending for human sign-off.
+  The recorded evidence still credits Codex for the automated checks.
+- The documentation update is uncommitted. Next, rerun the demo and compare
+  its predictions against the saved results.

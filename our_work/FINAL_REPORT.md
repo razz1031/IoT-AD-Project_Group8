@@ -145,8 +145,9 @@ In Wireshark, compare frame 1 of `our_work/data/iot23/21-1.pcap` with the padded
 copy. Its frame length should go from 102 to 103 bytes. The first gap should go
 from 4.981 to 104.981 ms in the delay copy. To see the gap, use **View → Time
 Display Format → Seconds Since Previous Captured Packet**. For the combined
-edit, inspect frames 12 and 50 in `21-1.length-and-tcp-flags.pcap`. TShark already
-confirmed these values. Teammate verification is pending.
+edit, inspect frames 12 and 50 in `21-1.length-and-tcp-flags.pcap`. TShark
+confirmed the field changes, and Rojan Regmi confirmed the combined-edit
+Wireshark check on November 7. [AI audit](../AI_AUDIT.md#log)
 
 ## Task 5 · What the results mean
 
@@ -177,8 +178,10 @@ A test now checks the frame length after saving and reopening a capture.
 
 ## Team completion checklist
 
-- [ ] Rerun the demo, compare the saved results, and check the example packets
-  in Wireshark. Record who checked each result and when. [AI audit](../AI_AUDIT.md)
+- [x] Review the notebook output and check the combined capture in Wireshark.
+  Rojan Regmi confirmed both on November 7. [AI audit](../AI_AUDIT.md#log)
+- [ ] Rerun the demo, compare the predictions with the saved results, and record
+  who verified them. [AI audit](../AI_AUDIT.md)
 - [ ] Read and verify the two citation relationships. The later preprint uses
   the original IoT-AD traces for a new privacy experiment. [Research references](../README.md#research-references)
 - [ ] Confirm submission of the separate one-page proposal PDF and the
