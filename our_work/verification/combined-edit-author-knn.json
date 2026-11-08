@@ -1,0 +1,328 @@
+{
+  "design": {
+    "model": "Released trainandtest.py kNN (k=5), new fit",
+    "features": [
+      "DestinationPort",
+      "Length",
+      "FlagValue"
+    ],
+    "flag_encoding": "Six released TCP flag codes, distinct numeric codes for other flags",
+    "train_captures": [
+      "20-1",
+      "4-1"
+    ],
+    "test_captures": [
+      "21-1",
+      "7-3"
+    ],
+    "scikit_learn": "1.2.2",
+    "delay_ms_per_gap": 100.0,
+    "appended_hex": "00",
+    "drop_or_duplicate_every": 10,
+    "replacement_tcp_flags": "R",
+    "split_seed": 8,
+    "training_rows_before_split": 1001,
+    "fitted_rows": 750
+  },
+  "inputs": {
+    "20-1": {
+      "source_sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9",
+      "excerpt_sha256": "02f33c13247fbfd72fe5e428a6fff806b95d9e81fe8cb916f978ac8ba11c1b76",
+      "label_basis": "Zeek flow match",
+      "class_counts": {
+        "benign": 1,
+        "malicious": 500
+      },
+      "matched_flows": 3
+    },
+    "4-1": {
+      "source_sha256": "f770897e6cc3fa45857aee25ef7d3ab39dba39127b5bb813e0e0d48d3b905347",
+      "excerpt_sha256": "a5f8d2f47f9200a15232a5b4954e530c0fba9383d472994de5c6f3b6746cf6cb",
+      "label_basis": "Zeek flow match",
+      "class_counts": {
+        "benign": 500
+      },
+      "matched_flows": 84
+    },
+    "21-1": {
+      "source_sha256": "40b6928cedcda03fe5ded8a9994ec007a6d784028f37cbc00bbe3a26a7893023",
+      "excerpt_sha256": "6b3366bc922023a62acf590b74fff3c320dd1fbc5ef14ee224d4dbe24346ad44",
+      "label_basis": "Zeek flow match",
+      "class_counts": {
+        "benign": 9,
+        "malicious": 500
+      },
+      "matched_flows": 4
+    },
+    "7-3": {
+      "source_sha256": "a31800a81b634bf834027ccd11c7d0e0f55d06abce3176c5238b703620d12860",
+      "excerpt_sha256": "ea3e1cef91f528d31bb28c6a33e7acc685057f5c76b83048d8a0baa958a95a09",
+      "label_basis": "publisher benign capture",
+      "class_counts": {
+        "benign": 500
+      },
+      "matched_flows": 0
+    }
+  },
+  "clean": {
+    "packets": 1009,
+    "tn": 96,
+    "fp": 413,
+    "fn": 233,
+    "tp": 267,
+    "accuracy": 0.3597621407333994,
+    "false_positive_rate": 0.8113948919449901,
+    "malicious_recall": 0.534,
+    "malicious_f1": 0.45254237288135596
+  },
+  "clean_by_capture": {
+    "21-1": {
+      "packets": 509,
+      "tn": 9,
+      "fp": 0,
+      "fn": 233,
+      "tp": 267,
+      "accuracy": 0.5422396856581533,
+      "false_positive_rate": 0.0,
+      "malicious_recall": 0.534,
+      "malicious_f1": 0.6962190352020861
+    },
+    "7-3": {
+      "packets": 500,
+      "tn": 87,
+      "fp": 413,
+      "fn": 0,
+      "tp": 0,
+      "accuracy": 0.174,
+      "false_positive_rate": 0.826,
+      "malicious_recall": null,
+      "malicious_f1": 0.0
+    }
+  },
+  "conditions": {
+    "delay": {
+      "raw_packets": 1009,
+      "unique_packets_scored": 1009,
+      "feature_changes": 0,
+      "prediction_changes": 0,
+      "paired_clean": {
+        "packets": 1009,
+        "tn": 96,
+        "fp": 413,
+        "fn": 233,
+        "tp": 267,
+        "accuracy": 0.3597621407333994,
+        "false_positive_rate": 0.8113948919449901,
+        "malicious_recall": 0.534,
+        "malicious_f1": 0.45254237288135596
+      },
+      "disturbed": {
+        "packets": 1009,
+        "tn": 96,
+        "fp": 413,
+        "fn": 233,
+        "tp": 267,
+        "accuracy": 0.3597621407333994,
+        "false_positive_rate": 0.8113948919449901,
+        "malicious_recall": 0.534,
+        "malicious_f1": 0.45254237288135596
+      }
+    },
+    "length": {
+      "raw_packets": 1009,
+      "unique_packets_scored": 1009,
+      "feature_changes": 1009,
+      "prediction_changes": 320,
+      "paired_clean": {
+        "packets": 1009,
+        "tn": 96,
+        "fp": 413,
+        "fn": 233,
+        "tp": 267,
+        "accuracy": 0.3597621407333994,
+        "false_positive_rate": 0.8113948919449901,
+        "malicious_recall": 0.534,
+        "malicious_f1": 0.45254237288135596
+      },
+      "disturbed": {
+        "packets": 1009,
+        "tn": 9,
+        "fp": 500,
+        "fn": 0,
+        "tp": 500,
+        "accuracy": 0.5044598612487612,
+        "false_positive_rate": 0.9823182711198428,
+        "malicious_recall": 1.0,
+        "malicious_f1": 0.6666666666666666
+      }
+    },
+    "drop": {
+      "raw_packets": 909,
+      "unique_packets_scored": 909,
+      "feature_changes": 0,
+      "prediction_changes": 0,
+      "paired_clean": {
+        "packets": 909,
+        "tn": 86,
+        "fp": 373,
+        "fn": 211,
+        "tp": 239,
+        "accuracy": 0.35753575357535755,
+        "false_positive_rate": 0.8126361655773421,
+        "malicious_recall": 0.5311111111111111,
+        "malicious_f1": 0.4500941619585687
+      },
+      "disturbed": {
+        "packets": 909,
+        "tn": 86,
+        "fp": 373,
+        "fn": 211,
+        "tp": 239,
+        "accuracy": 0.35753575357535755,
+        "false_positive_rate": 0.8126361655773421,
+        "malicious_recall": 0.5311111111111111,
+        "malicious_f1": 0.4500941619585687
+      }
+    },
+    "duplicate": {
+      "raw_packets": 1109,
+      "unique_packets_scored": 1009,
+      "feature_changes": 0,
+      "prediction_changes": 0,
+      "paired_clean": {
+        "packets": 1009,
+        "tn": 96,
+        "fp": 413,
+        "fn": 233,
+        "tp": 267,
+        "accuracy": 0.3597621407333994,
+        "false_positive_rate": 0.8113948919449901,
+        "malicious_recall": 0.534,
+        "malicious_f1": 0.45254237288135596
+      },
+      "disturbed": {
+        "packets": 1009,
+        "tn": 96,
+        "fp": 413,
+        "fn": 233,
+        "tp": 267,
+        "accuracy": 0.3597621407333994,
+        "false_positive_rate": 0.8113948919449901,
+        "malicious_recall": 0.534,
+        "malicious_f1": 0.45254237288135596
+      }
+    },
+    "tcp-flags": {
+      "raw_packets": 1009,
+      "unique_packets_scored": 1009,
+      "feature_changes": 1009,
+      "prediction_changes": 0,
+      "paired_clean": {
+        "packets": 1009,
+        "tn": 96,
+        "fp": 413,
+        "fn": 233,
+        "tp": 267,
+        "accuracy": 0.3597621407333994,
+        "false_positive_rate": 0.8113948919449901,
+        "malicious_recall": 0.534,
+        "malicious_f1": 0.45254237288135596
+      },
+      "disturbed": {
+        "packets": 1009,
+        "tn": 96,
+        "fp": 413,
+        "fn": 233,
+        "tp": 267,
+        "accuracy": 0.3597621407333994,
+        "false_positive_rate": 0.8113948919449901,
+        "malicious_recall": 0.534,
+        "malicious_f1": 0.45254237288135596
+      }
+    },
+    "length-and-tcp-flags": {
+      "raw_packets": 1009,
+      "unique_packets_scored": 1009,
+      "feature_changes": 1009,
+      "prediction_changes": 320,
+      "paired_clean": {
+        "packets": 1009,
+        "tn": 96,
+        "fp": 413,
+        "fn": 233,
+        "tp": 267,
+        "accuracy": 0.3597621407333994,
+        "false_positive_rate": 0.8113948919449901,
+        "malicious_recall": 0.534,
+        "malicious_f1": 0.45254237288135596
+      },
+      "disturbed": {
+        "packets": 1009,
+        "tn": 9,
+        "fp": 500,
+        "fn": 0,
+        "tp": 500,
+        "accuracy": 0.5044598612487612,
+        "false_positive_rate": 0.9823182711198428,
+        "malicious_recall": 1.0,
+        "malicious_f1": 0.6666666666666666
+      },
+      "comparison_to_single_edits": {
+        "different_from_padding_only": 0,
+        "different_from_rst_only": 320,
+        "changed_only_when_combined": 0,
+        "reverted_to_clean_when_combined": 0
+      }
+    }
+  },
+  "unlabeled_reference": {
+    "file": "10action1.pcap",
+    "source_sha256": "e1c7b6c997eec37837226b167493809d89ef60ce604a5dc1788974dcc75980d7",
+    "raw_clean_packets": 809,
+    "complete_clean_rows": 557,
+    "conditions": {
+      "delay": {
+        "raw_packets": 809,
+        "unique_packets_scored": 557,
+        "feature_changes": 0,
+        "prediction_changes": 0
+      },
+      "length": {
+        "raw_packets": 809,
+        "unique_packets_scored": 557,
+        "feature_changes": 557,
+        "prediction_changes": 0
+      },
+      "drop": {
+        "raw_packets": 729,
+        "unique_packets_scored": 504,
+        "feature_changes": 0,
+        "prediction_changes": 0
+      },
+      "duplicate": {
+        "raw_packets": 889,
+        "unique_packets_scored": 557,
+        "feature_changes": 0,
+        "prediction_changes": 0
+      },
+      "tcp-flags": {
+        "raw_packets": 809,
+        "unique_packets_scored": 557,
+        "feature_changes": 557,
+        "prediction_changes": 37
+      },
+      "length-and-tcp-flags": {
+        "raw_packets": 809,
+        "unique_packets_scored": 557,
+        "feature_changes": 557,
+        "prediction_changes": 37,
+        "comparison_to_single_edits": {
+          "different_from_padding_only": 37,
+          "different_from_rst_only": 0,
+          "changed_only_when_combined": 0,
+          "reverted_to_clean_when_combined": 0
+        }
+      }
+    }
+  }
+}

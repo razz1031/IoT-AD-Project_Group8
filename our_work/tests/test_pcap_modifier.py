@@ -54,6 +54,19 @@ class PcapModifierTests(unittest.TestCase):
         self.assertEqual(reparsed[IP].len, len(bytes(reparsed[IP])))
         self.assertIsNotNone(reparsed[TCP].chksum)
 
+    def test_payload_append_updates_pcap_wire_length(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            source_path = Path(temporary) / "source.pcap"
+            target_path = Path(temporary) / "padded.pcap"
+            wrpcap(str(source_path), sample_packets())
+            source = rdpcap(str(source_path))
+            changed, _, _ = append_payload_bytes(source, b"\x00")
+            wrpcap(str(target_path), changed)
+            self.assertEqual(
+                [packet.wirelen for packet in rdpcap(str(target_path))],
+                [packet.wirelen + 1 for packet in source],
+            )
+
     def test_remove_every_nth_packet(self):
         changed, removed, skipped = remove_every_nth_packet(sample_packets(), 2)
         self.assertEqual(removed, [2])

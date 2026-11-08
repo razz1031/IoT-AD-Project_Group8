@@ -1,0 +1,2521 @@
+{
+  "source_capture_sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9",
+  "source_labels_sha256": "ef48ad72f65efd13d517223e61e4d877ba53a082ddb8159324b18d3f310d0711",
+  "label_basis": "Zeek flow match",
+  "limit_per_class": 500,
+  "pcap_sha256": "02f33c13247fbfd72fe5e428a6fff806b95d9e81fe8cb916f978ac8ba11c1b76",
+  "source_counts": {
+    "frames": 50156,
+    "outside_complete_ipv4_tcp": 14947,
+    "benign": 1,
+    "malicious": 35207,
+    "unmatched": 1
+  },
+  "labels": [
+    {
+      "source_frame": 110,
+      "flow_uid": "ClD5Zi3BUkMn9HMFH4",
+      "class": "benign"
+    },
+    {
+      "source_frame": 293,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 434,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 569,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 722,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 863,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 1033,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 1149,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 1260,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 1380,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 1492,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 1617,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 1735,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 1867,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 1983,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 2106,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 2220,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 2336,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 2443,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 2547,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 2654,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 2761,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 2874,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 2989,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 3099,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 3210,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 3314,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 3416,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 3521,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 3631,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 3744,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 3843,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 3954,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 4055,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 4153,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 4255,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 4361,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 4460,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 4568,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 4666,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 4753,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 4848,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 4946,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 5042,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 5144,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 5250,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 5340,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 5439,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 5531,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 5628,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 5722,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 5826,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 5919,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 6015,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 6111,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 6208,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 6303,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 6400,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 6494,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 6589,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 6697,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 6794,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 6886,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 6978,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 7078,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 7173,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 7271,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 7363,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 7457,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 7550,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 7646,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 7750,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 7857,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 7953,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 8040,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 8130,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 8228,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 8320,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 8416,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 8509,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 8599,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 8693,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 8786,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 8885,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 8987,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 9097,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 9199,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 9297,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 9453,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 9576,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 9680,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 9802,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 9906,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 10009,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 10126,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 10227,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 10333,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 10443,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 10544,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 10641,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 10735,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 10830,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 10927,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 11014,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 11115,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 11213,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 11312,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 11414,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 11511,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 11603,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 11702,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 11804,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 11902,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 11998,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 12093,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 12192,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 12284,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 12383,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 12498,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 12593,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 12686,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 12782,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 12876,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 12966,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 13057,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 13149,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 13237,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 13328,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 13424,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 13532,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 13626,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 13720,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 13814,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 13909,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 13999,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 14106,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 14208,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 14302,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 14399,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 14497,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 14593,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 14690,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 14785,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 14901,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 15004,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 15098,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 15202,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 15305,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 15398,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 15510,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 15614,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 15709,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 15805,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 15896,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 15984,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 16082,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 16175,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 16267,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 16360,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 16449,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 16544,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 16639,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 16729,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 16827,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 16921,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 17014,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 17105,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 17198,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 17299,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 17395,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 17487,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 17577,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 17674,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 17767,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 17857,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 17950,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 18047,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 18150,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 18247,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 18345,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 18455,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 18559,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 18671,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 18790,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 18899,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 19015,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 19127,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 19239,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 19354,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 19463,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 19574,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 19689,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 19808,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 19954,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 20093,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 20234,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 20347,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 20442,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 20546,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 20650,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 20744,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 20845,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 20952,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 21045,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 21144,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 21253,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 21351,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 21443,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 21540,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 21632,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 21725,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 21826,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 21921,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 22024,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 22123,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 22215,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 22310,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 22405,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 22506,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 22604,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 22694,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 22796,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 22899,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 22994,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 23093,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 23183,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 23274,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 23369,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 23468,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 23574,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 23668,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 23758,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 23850,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 23942,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 24036,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 24133,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 24222,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 24310,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 24397,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 24490,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 24585,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 24677,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 24769,
+      "flow_uid": "CyLMgu8PRDfN5yuLj",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 24877,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 24971,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 25074,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 25168,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 25267,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 25367,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 25465,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 25554,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 25647,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 25742,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 25838,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 25938,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 26037,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 26131,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 26227,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 26319,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 26414,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 26511,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 26603,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 26700,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 26787,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 26880,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 26970,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 27062,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 27160,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 27257,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 27349,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 27439,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 27529,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 27628,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 27725,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 27821,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 27914,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 28005,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 28093,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 28200,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 28292,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 28385,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 28478,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 28575,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 28677,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 28766,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 28861,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 28965,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 29061,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 29163,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 29263,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 29354,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 29456,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 29558,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 29661,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 29761,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 29855,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 29950,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 30047,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 30182,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 30311,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 30460,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 30588,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 30677,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 30768,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 30860,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 30970,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 31066,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 31159,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 31252,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 31338,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 31431,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 31527,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 31620,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 31714,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 31808,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 31903,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 31989,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 32080,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 32179,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 32275,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 32378,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 32466,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 32559,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 32655,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 32756,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 32860,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 32956,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 33061,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 33155,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 33241,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 33337,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 33435,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 33532,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 33626,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 33721,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 33815,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 33910,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 34007,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 34100,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 34196,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 34282,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 34372,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 34464,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 34552,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 34644,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 34734,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 34832,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 34928,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 35020,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 35120,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 35217,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 35318,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 35410,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 35507,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 35604,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 35707,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 35800,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 35893,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 35986,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 36076,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 36183,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 36283,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 36371,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 36462,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 36564,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 36659,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 36755,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 36850,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 36949,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 37043,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 37140,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 37242,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 37341,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 37437,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 37525,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 37622,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 37730,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 37819,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 37912,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 38004,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 38096,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 38188,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 38284,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 38387,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 38483,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 38576,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 38673,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 38768,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 38869,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 38962,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 39055,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 39148,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 39244,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 39340,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 39439,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 39543,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 39635,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 39726,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 39819,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 39913,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 40008,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 40096,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 40196,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 40289,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 40389,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 40483,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 40575,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 40669,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 40761,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 40863,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 40967,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 41063,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 41162,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 41267,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 41357,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 41451,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 41554,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 41647,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 41739,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 41831,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 41920,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 42017,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 42107,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 42198,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 42289,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 42378,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 42472,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 42564,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 42650,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 42748,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 42840,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 42932,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 43025,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 43123,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 43224,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 43317,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 43414,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 43508,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 43603,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 43696,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 43787,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 43883,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 43977,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 44070,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 44164,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 44255,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 44343,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 44435,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 44529,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 44621,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 44721,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 44818,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 44915,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 45011,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 45106,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 45199,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 45291,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 45388,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 45486,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 45621,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 45772,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 45919,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 46074,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 46193,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 46347,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 46488,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 46650,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 46787,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 46912,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 47056,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 47202,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 47333,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 47448,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 47546,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 47644,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 47738,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 47836,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 47942,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 48042,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 48135,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 48225,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 48312,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 48403,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 48496,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 48588,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 48681,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 48771,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 48869,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 48963,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 49057,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 49150,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 49250,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 49350,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 49440,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 49534,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 49631,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 49723,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 49819,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 49914,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 50009,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    },
+    {
+      "source_frame": 50107,
+      "flow_uid": "CGLDvm3X8xOnv1Rfwf",
+      "class": "malicious"
+    }
+  ]
+}

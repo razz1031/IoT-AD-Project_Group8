@@ -1,9 +1,9 @@
 # Scapy experiment plan: original versus disturbed traffic
 
-Scope confirmed October 18, 2026 from the team's proposal pasted by the user.
-This plan supersedes this note's earlier recommendation to make a new timing
-detector the main project. The offline disturbance generator has since been run
-on one small PCAP; the detector comparison has not been run.
+This is the October 18 plan and the notes we used while developing the
+experiment. For what we actually ran and found, read the
+[final report](FINAL_REPORT.md). The final study used a newly fitted classifier
+because the original saved detector was unavailable.
 
 ## Main goal
 
@@ -19,7 +19,7 @@ An improvement over the original paper is not a required or guaranteed outcome.
 Hardware is not required for this offline study. The scope does not demonstrate
 live camera/light behavior, device recovery, or physical rollback.
 
-## What we will compare
+## What we planned to compare
 
 | Input condition | Processing | Question |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ which released components actually run; a packet-only baseline is not proof of
 reproducing the entire published framework. Other research systems are background
 references, not extra experimental baselines.
 
-## What the code currently establishes
+## What we found in the released code
 
 ### Paper design versus released packet scripts
 
@@ -58,12 +58,13 @@ baseline a full reproduction.
   rest of preprocessing are unchanged, timestamp-only edits leave those model
   inputs unchanged. Verify this on a real capture and report it as a limited
   invariance result; do not quietly add timing features to force an effect.
-- Training currently uses kNN while validation expects a differently named
-  random-forest model. Align the saved-model path and algorithm before experiments.
-- Prepared inputs and trustworthy label provenance still need establishing.
-  A capture name or device-class label is not automatically an anomaly label.
+- Training uses kNN while validation expects a differently named random-forest
+  model. We did not change those scripts.
+- The original prepared inputs were unavailable. The [IoT-23 notes](data/iot23/README.md)
+  record how labels were assigned for the adaptation. A capture name alone
+  does not establish an attack label.
 
-## Baseline and comparison steps still remaining
+## Checklist we used to plan the comparison
 
 1. Explain the existing preprocessing and label creation. Inspect one small
    recording and identify supported labels and independent capture/session groups.
@@ -225,13 +226,17 @@ guaranteed. The final IEEE text was not checked for exact equivalence to the
 accepted preprint. No new literature search or experiment was run for this scope
 correction.
 
-## Next manageable deliverable
+## Where the plan landed
 
-Decide and document a reproducible baseline that the available repository data
-and labels can support. The original preprocessing and label path, and its
-training/prediction model mismatch, remain to be resolved. Then implement or
-adapt the smallest honest baseline under `our_work/` and pass original and
-disturbed data through that same frozen model. Reacquire MUD metadata only if the
-team selects MUD and identifies a manageable matching PCAP. The five PCAP
-changes are verified, but IoT-AD has not yet detected them. Keep the original
-source unchanged. Adding a timing detector remains deferred.
+We fitted one model on labeled IoT-23 data and held out separate captures. We
+verified the five edits with TShark, then used the same fitted model for the
+clean files, their edited copies, and the original unlabeled author trace.
+None of the IoT-23 predictions changed, but the RST edit changed 31 of 557
+predictions on the author trace. See the [results](FINAL_REPORT.md#what-we-found)
+for the false-alarm rate and why we could not score the author trace.
+
+The separate Scapy round-trip in the planning table was a proposed control.
+The final comparison used exact field and timestamp checks on the saved
+variants. Teammate inspection in Wireshark remains to be recorded. Adding
+timing to the model and recovering the original fitted model were outside the
+completed run.

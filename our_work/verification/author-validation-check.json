@@ -1,0 +1,16 @@
+{
+  "source_validation_sha256": "dacc71fcf447fe3c441e04aee4792c3ecbae012568c073f3b269166bc167c385",
+  "source_knn_training_sha256": "da4e565c69462b0a2466bfe40884d3c6b2f589a34ee2fea36d7dce4daf38b779",
+  "model": "Locally rebuilt Random Forest, new fit",
+  "same_training_rows_verified": 750,
+  "checks": {
+    "clean": {
+      "predictions": 1009,
+      "matched": 1009
+    },
+    "tcp-flags": {
+      "predictions": 1009,
+      "matched": 1009
+    }
+  }
+}

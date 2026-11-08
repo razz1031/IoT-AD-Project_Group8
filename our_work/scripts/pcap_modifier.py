@@ -72,6 +72,9 @@ def append_payload_bytes(packets, extra_bytes: bytes):
         else:
             packet.add_payload(Raw(load=extra_bytes))
         _recalculate_lengths_and_checksums(packet)
+        # A PCAP record stores wire length separately from serialized bytes.
+        if packet.wirelen is not None:
+            packet.wirelen += len(extra_bytes)
         changed_indices.append(index)
     return changed, changed_indices, skipped_indices
 
@@ -126,6 +129,8 @@ def set_tcp_flags(packets, flags: str):
     return changed, changed_indices, skipped_indices
 
 
+COMBINED_EDIT = "length-and-tcp-flags"
+
 DISTURBANCES: dict[str, tuple[Callable, str]] = {
     "delay": (delay_interpacket_gaps, "increase each inter-packet gap"),
     "length": (append_payload_bytes, "append bytes to IP packets"),
@@ -144,7 +149,19 @@ def sha256(path: Path) -> str:
 
 
 def transform_packets(name: str, source_packets, args):
-    """Apply exactly one named transformation to a fresh packet copy."""
+    """Apply the named condition to a fresh packet copy."""
+    if name == COMBINED_EDIT:
+        (padded, length_selected, length_skipped), length_params = transform_packets(
+            "length", source_packets, args
+        )
+        (modified, flags_selected, flags_skipped), flags_params = transform_packets(
+            "tcp-flags", padded, args
+        )
+        selected = sorted(set(length_selected) | set(flags_selected))
+        skipped = sorted(set(length_skipped) & set(flags_skipped))
+        return (modified, selected, skipped), {
+            **length_params, **flags_params, "edit_order": ["length", "tcp-flags"],
+        }
     if name == "delay":
         return delay_interpacket_gaps(source_packets, args.delay_ms), {
             "delay_ms_added_to_each_gap": args.delay_ms,
@@ -194,7 +211,8 @@ def write_test_capture(name: str, source_path: Path, source_packets, output_dir:
         "output_pcap": output_path.name,
         "output_sha256": sha256(output_path),
         "disturbance": name,
-        "description": DISTURBANCES[name][1],
+        "description": ("append bytes and then set TCP flags" if name == COMBINED_EDIT
+                        else DISTURBANCES[name][1]),
         "parameters": parameters,
         "packet_count_before": len(source_packets),
         "packet_count_after": len(packets),

@@ -2,34 +2,30 @@
 
 CS 4371 Computer System Security, Fall 2026.
 
-Our proposed research compares the released IoT-AD implementation on original
-and deliberately disturbed network captures. The current milestone includes a
-five-option Scapy PCAP modifier and synthetic-packet tests. The research baseline
-and scientific comparison are still pending.
+We asked a simple question: **If we change recorded network traffic, does the
+same detector make a different decision?** We tested delay, padding, drops,
+duplicates, and a TCP flag rewrite without retraining between tests.
 
-## Research goal and agreed scope
+The authors' fitted model was unavailable. We kept the three inputs and the
+five-nearest-neighbor algorithm from their training script, then trained our
+own model on labeled IoT-23 data. This let us test the idea in our proposal;
+it did not reproduce the full IoT-AD system.
 
-**How do controlled traffic delays and disturbances affect the released IoT-AD
-implementation's anomaly detection performance?**
+Our first kNN fit gave the same decisions after all five edits. In the
+follow-up on the same 1,009 labeled packets, padding changed **320 decisions**
+for kNN trained by the authors’ script, and TCP reset made the rebuilt Random
+Forest **miss 24 more malicious packets**. Applying both edits together
+matched the relevant single edit for every packet in both follow-up models.
 
-Run original and Scapy-modified copies of the same held-out recordings through
-one fixed trained IoT-AD detector and feature pipeline. Validate packet edits
-using small controlled samples, automated checks, and Wireshark. Compare paired
-predictions and metrics supported by trustworthy labels. Hardware is not required.
-See the [Scapy experiment plan](our_work/SCAPY_RESEARCH_OPTIONS.md).
-
-Adding a timing detector or improving the algorithm is a deferred optional
-follow-up, not the proposal's main task. Results may show an effect, no effect,
-or deterioration. Other papers are background references rather than additional
-systems to benchmark. The course's separate scholarly lineage requirement needs
-one verified contemporary work that demonstrably builds on IoT-AD; see
-[Research references](#research-references) for the citation evidence and limit.
+[All findings and packet examples](our_work/FINAL_REPORT.md#what-we-found) ·
+[Run the demo](#run-the-final-paired-study)
 
 ## Start here
 
 | Reader or task | Read this |
 | --- | --- |
 | Coding assistant starting or resuming work | [AGENTS.md](AGENTS.md), then [AI_README.md](AI_README.md) |
+| Run the final demo and review Tasks 4–6 | [Final report and team checklist](our_work/FINAL_REPORT.md) |
 | Current research status and exact next step | [Research progress](our_work/RESEARCH_PROGRESS.md) |
 | Install or rerun checks | Setup sections below; use only [requirements.txt](requirements.txt) |
 | Dependency failures or older environment versions | [Dependency report](our_work/DEPENDENCY_COMPATIBILITY.md) |
@@ -41,65 +37,56 @@ ask the assistant to read `AI_README.md`. Keep research state in the progress lo
 and append evidence after substantive work. The AI guide explains that update
 routine; these Markdown files do not update themselves while the project is idle.
 
-## What has actually been checked
+## How we checked the work
 
-On 2026-10-17, the core environment passed 32 checks covering imports, syntax,
-real PCAP extraction, a Scapy read/write check, and offline script execution with
-synthetic fixtures. Five missing-input/path blockers were reproduced; three
-complete workflows were not run. These are dependency checks, not a reproduction
-of the paper's detection accuracy or latency. On 2026-10-31, the separate Scapy
-modifier's six unit tests passed and it generated five variants from a 207-packet
-Govee capture. These are tool checks, not a detector baseline or reproduction of
-the paper's scientific results. A separate one-reference signature prototype
-then matched the clean capture and flagged each of the five deliberate changes;
-this prototype does not establish the published detector's performance.
-The public author repository does not include the prepared CSV/model artifacts
-required by its local scripts, whose training and validation model paths also
-disagree. See the [pipeline audit](our_work/ORIGINAL_PIPELINE_AUDIT.md).
+- **Packet conversion:** The adapted [notebook](our_work/pcap_extraction.ipynb)
+  reproduced all 809 saved extraction rows from `10action1.pcap`.
+- **Traffic edits:** TShark checked the saved capture files. The padding fix
+  was necessary because the first version changed the bytes while leaving the
+  recorded length unchanged.
+- **Research demo:** The run from this checkout matched
+  [the saved combined results](our_work/verification/paired-study-with-reference.json)
+  byte for byte, and all 10 automated tests passed. The [AI audit](AI_AUDIT.md)
+  records these checks separately from teammate sign-off.
 
-- TShark 4.6.9 extracted all 809 packets in the supplied `original/Dataset/10action1.pcap`.
-- The original `trainandtest.py`, `validation.py`, `traindeviceinteraction.py`,
-  `Rollback.py`, and `CPUusage.py` ran with controlled fixture inputs where needed.
-- TensorFlow/Keras 2.12 completed a tiny synthetic fit in a separate environment,
-  but the original neural script still has an import error and missing inputs.
-- The three identifiable device packages imported; physical devices were not tested.
-- The authors' repository and application scripts were not modified.
-
-See [dependency compatibility report](our_work/DEPENDENCY_COMPATIBILITY.md) for exact versions,
-limitations, errors, evidence, and the next step.
+The earlier environment and Govee reference checks are in the
+[research history](our_work/RESEARCH_PROGRESS.md). Govee checks that the
+edits are visible against one reference; it does not measure attack detection.
 
 ## Source and tested platform
 
-- [Paper accepted preprint](https://arxiv.org/abs/2306.06764).
-- [Authors' repository](https://github.com/Hasniuj-Zahan/IoT-anomaly-detector).
-- Tested source commit: `482ed7f600287c487cd7685e5843bc7696c8d566`.
-- Tested interpreter: Python 3.10.6, arm64, with Tcl/Tk 8.6.
-- Tested OS: macOS 15.4.1 on Apple M1. Other platforms/interpreters are unverified.
-
-These are experimentally checked versions, not the authors' documented original
-environment: their repository does not specify one. Newer Python 3.10 patch
-releases have not been checked in this run.
+- [Accepted preprint](https://arxiv.org/abs/2306.06764) and
+  [authors' repository](https://github.com/Hasniuj-Zahan/IoT-anomaly-detector).
+- Inspected upstream commit: `482ed7f600287c487cd7685e5843bc7696c8d566`.
+- Final paired study: Python 3.10.6, Scapy 2.6.1, scikit-learn 1.2.2 and
+  TShark 4.6.9 on Apple Silicon macOS 26.7.3.
+- Earlier compatibility checks used Apple M1 macOS 15.4.1 with Python 3.10.6
+  and Tk 8.6. See the [dependency report](our_work/DEPENDENCY_COMPATIBILITY.md)
+  for exactly what ran.
 
 ## Research references
 
 1. **Foundational work cited by IoT-AD:** R. Trimananda, J. Varmarken,
-   A. Markopoulou, and B. Demsky, “PingPong: Packet-Level Signatures for Smart
-   Home Device Events,” NDSS 2020. [Paper](https://arxiv.org/abs/1907.11797).
-   IoT-AD cites PingPong as related prior work, and both study packet-level
-   signatures for IoT device events. This is a verified prior-work connection.
+   A. Markopoulou, and B. Demsky, “Packet-Level Signatures for Smart Home Devices,” NDSS 2020.
+   [Proceedings](https://www.ndss-symposium.org/ndss-paper/packet-level-signatures-for-smart-home-devices/).
+   PingPong identifies events from sequences of packet lengths and directions.
+   IoT-AD cites PingPong and uses its dataset in evaluation; IoT-AD also
+   addresses the propagation and recovery of abnormal device behavior.
+   See [IoT-AD Sections II and V](https://arxiv.org/html/2306.06764v1).
 2. **Current paper:** H. Zahan, M. W. Al Azad, I. Ali, and S. Mastorakis,
    “IoT-AD: A Framework to Detect Anomalies Among Interconnected IoT Devices,”
    *IEEE Internet of Things Journal*, 11(1), 478–489, 2024.
    [DOI](https://doi.org/10.1109/JIOT.2023.3285714) · [Author preprint](https://arxiv.org/abs/2306.06764).
-3. **Contemporary citation lead, relationship not yet established:** M. T.
-   Quasim, “Dynamic anomaly detection in IoT environments: a multi-model
-   machine learning approach,” *Sādhanā*, 51, 170, 2026.
-   [DOI](https://doi.org/10.1007/s12046-026-03208-3). The publisher's reference
-   list includes IoT-AD. The available article preview describes a separate
-   ensemble method, but does not provide enough context to verify that it
-   builds on IoT-AD's findings. Do not describe it as doing so unless the team
-   checks the full paper and confirms the relationship. The rubric's newer-work
-   lineage item therefore remains open.
+3. **Contemporary work using IoT-AD's traces:** D. A. Worae and S. Mastorakis,
+   “Hiding in Plain Sight: An IoT Traffic Camouflage Framework for Enhanced
+   Privacy,” 2025 research preprint. [Full text](https://arxiv.org/html/2501.15395v1).
+   Section V cites IoT-AD as reference [39], uses its packet traces as one of
+   three evaluation datasets, and pairs 7,231 original samples with obfuscated
+   counterparts. This extends use of IoT-AD's released evidence to measure how
+   padding and delay obscure devices and activities. It evaluates a different
+   target and feature pipeline; it does not extend or reproduce IoT-AD's
+   detection/recovery implementation. This is a direct dataset and evaluation
+   relationship; a teammate still needs to verify it for the course audit.
 
 ## Project layout
 
@@ -121,7 +108,9 @@ IoT-AD-Project_Group8/
     RESEARCH_PROGRESS.md        Live research state and session history
     SCAPY_RESEARCH_OPTIONS.md    Agreed experiment, controls, optional follow-up
     DEPENDENCY_COMPATIBILITY.md
-    scripts/                   PCAP modifier and compatibility check scripts
+    FINAL_REPORT.md             Demo, results, limitations, and team checklist
+    data/iot23/                 Four labeled PCAP excerpts with source manifests
+    scripts/                    Paired study, PCAP modifier, and check scripts
     tests/                     Small synthetic-packet tests for the modifier
     verification/              Saved results, logs, and source hashes
 ```
@@ -146,8 +135,8 @@ For the existing local project:
 cd /Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8
 ```
 
-The setup was committed as `8c90a4f`; its push was verified earlier. A fresh copy
-uses the team repository:
+Clone the team repository with these commands. The final study files and
+current documentation are still local until the team commits and pushes them.
 
 ```bash
 git clone https://github.com/razz1031/IoT-AD-Project_Group8.git
@@ -155,8 +144,7 @@ cd IoT-AD-Project_Group8
 ```
 
 No Git history was copied from the authors' checkout. The team repository keeps
-its existing history. The October 18 scope/documentation updates are local and
-not committed or pushed; see the current research progress log.
+its existing history. See the [research log](our_work/RESEARCH_PROGRESS.md) for the current local status.
 
 ## Install the core Python dependencies
 
@@ -186,7 +174,64 @@ Tk is part of the interpreter installation, not a package to add with pip.
 The local Homebrew Python 3.12.14 failed `import tkinter` because `_tkinter`
 was absent. This does not establish that all Python 3.12 setups are incompatible.
 
-## Make the five disturbed PCAP copies
+## Run the final paired study
+
+After installing the Python dependencies and [TShark](#install-tshark-separately),
+run from the repository root:
+
+```bash
+python -m our_work.scripts.trainandtest --output-dir our_work/outputs/paired_study
+cmp our_work/outputs/paired_study/results.json our_work/verification/paired-study-results.json
+```
+
+Everything needed to run the offline study is in the checkout, including the
+[four attributed PCAP excerpts and their labels](our_work/data/iot23/README.md).
+The runner fits one 5-nearest-neighbor classifier, writes the five disturbed
+copies for each of two held-out captures, verifies the intended field changes
+using TShark, and writes paired metrics to `results.json`. Use a new output
+directory or pass `--overwrite` to regenerate a previous run.
+
+The offline workflow has no server to deploy. It does not need root,
+live capture, or IoT hardware. It does not run the original fitted detector,
+evaluate device recovery, or establish attack robustness in general.
+[Final report](our_work/FINAL_REPORT.md) explains the adaptation, split, metrics,
+live-demo steps, and failure checks. It also gives the command to check
+prediction sensitivity on an unlabeled trace from the authors' dataset.
+
+## Run the released code follow-up
+
+From the repository root with the same dependencies, run either model with
+its own output directory. The first command executes the authors’ original
+training script against a temporary CSV built from our labeled training captures.
+The second fits a Random Forest using the authors’ released profile method.
+Each command scores the same held-out packets and runs all five traffic edits.
+
+```bash
+python -m our_work.scripts.trainandtest --model author-knn \
+  --output-dir our_work/outputs/paired_study/author-knn \
+  --unlabeled-capture original/Dataset/10action1.pcap
+python -m our_work.scripts.trainandtest --model author-random-forest \
+  --output-dir our_work/outputs/paired_study/author-random-forest \
+  --unlabeled-capture original/Dataset/10action1.pcap
+```
+
+[Results and validation check](our_work/FINAL_REPORT.md#follow-up-with-the-authors-scripts)
+
+### Test padding and TCP reset together
+
+Add `--include-combined-edit` and use a fresh output directory. This runs the
+five original conditions plus one copy with both edits. Use either model from
+the previous section.
+
+```bash
+python -m our_work.scripts.trainandtest --model author-random-forest \
+  --include-combined-edit --output-dir our_work/outputs/paired_study/combined-forest \
+  --unlabeled-capture original/Dataset/10action1.pcap
+```
+
+[Combined edit results](our_work/FINAL_REPORT.md#what-happened-when-we-combined-two-edits)
+
+## Optional original-data smoke demo
 
 From the repository root, with the core environment active, run the complete
 small demonstration with one command:
@@ -249,6 +294,15 @@ The compatibility run used TShark from a read-only official disk image. It did
 not install Wireshark into `/Applications` or install packet-capture drivers.
 Offline PCAP checks do not need live capture or administrator privileges.
 
+## Convert a capture to CSV
+
+Open [the adapted extraction notebook](our_work/pcap_extraction.ipynb) in
+Jupyter or Cursor. With TShark available, run its cells from the project root
+or from `our_work/`. It reads `original/Dataset/10action1.pcap` by default and
+writes `our_work/outputs/pcap_extraction/10action1.csv`. To rerun, choose a fresh
+output path. The notebook preserves the released preprocessor's fields and
+does not assign training labels.
+
 ## Repeat the core verification
 
 With the core environment activated and TShark available:
@@ -291,22 +345,8 @@ They require their optional environments; they are not part of the core setup.
 The hardware probe does not contact devices. The missing `lightgovee` module
 remains unresolved, and full neural/device workflows are still unverified.
 
-## Next research step
+## Before submission
 
-The modifier tests and a one-capture smoke run are complete. The current action
-is recorded in [Research progress](our_work/RESEARCH_PROGRESS.md): inspect the
-original preprocessing, label, training, and validation code to determine what
-labels and prediction task the available data can support. Then establish one
-consistent baseline before comparing original and disturbed captures. Current
-gaps are described in [AI_README.md](AI_README.md).
-
-The bundled Govee profile PCAP is enough to reproduce the current five-change
-software demo with the commands above. The demo is a one-reference prototype,
-not the authors' trained IoT-AD detector. The repository does not include the
-prepared CSVs or pretrained models expected by the authors' scripts. Their
-absence alone does not prove the paper's core algorithm is missing. The proposed
-original-versus-disturbed IoT-AD experiment still needs a consistent, documented
-baseline and usable labels/model artifacts. Synthetic fixture scores are not
-research findings. Use [AI_AUDIT.md](AI_AUDIT.md) for relied-on AI outputs and
-human verification. Final scholarly-lineage verification and the original-detector
-comparison remain open.
+Rerun the paired study and record the team's source and result checks in
+[AI_AUDIT.md](AI_AUDIT.md). Use the [team checklist](our_work/FINAL_REPORT.md#team-completion-checklist)
+for the final presentation, prior deliverable checks, and submission.

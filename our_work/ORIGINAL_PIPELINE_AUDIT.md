@@ -1,20 +1,21 @@
 # Original IoT-AD pipeline audit
 
-Checked November 1, 2026. This is a source and artifact inspection, not a claim
-that the authors' detector was executed.
+Source inspection first recorded November 1, 2026. The November 7 update
+explains how we worked around the missing files without changing the authors'
+code.
 
 ## Findings
 
 The [authors' public repository](https://github.com/Hasniuj-Zahan/IoT-anomaly-detector)
-contains Python scripts and PCAP captures, but its current `main` tree does not
-provide the prepared `pptp.csv` or trained `.pkl` model expected by the local
-training and validation scripts. A local search of `original/` and `our_work/`
-also found no `.csv`, `.pkl`, `.pickle`, or `.joblib` artifacts.
+contains Python scripts and PCAP captures. The release we inspected did not
+include the prepared `pptp.csv` or the fitted model expected by its validation
+script. The adapted notebook later produced an extraction CSV; it is not the
+missing labeled training table.
 
 | Source | What it expects or produces |
 | --- | --- |
 | `original/trainandtest.py` | Reads `pptp.csv`; selects `DestinationPort`, `Length`, `FlagValue`; fits kNN; active save path is `KNeighbor_profilesMonIoT.pkl` |
-| `original/validation.py` | Reads `pptp.csv` and the same three features, but loads `RandomForest_profiles_pingpong.pkl` |
+| `original/validation.py` | Reads `pptp.csv` and the same three features, but loads `RandomForest_profilespingpong.pkl` |
 | `original/DeviceProfileTrain.py` | Uses interactive file selection and manual device/number labels; saves `RandomForest{i}_profile.pkl` |
 | `original/preprocess.py` | Calls TShark on a relative PCAP path, then opens a hardcoded Windows CSV path |
 
@@ -28,19 +29,26 @@ Mon(IoT)r, PingPong, and an authors' testbed. It does not document the local
 `anomaly.pcap` filename as a labeled attack trace. See the accepted
 [paper](https://arxiv.org/html/2306.06764), especially Sections IV-B and V-A.
 
-## What this means for our demo
+## How we worked around it
 
-The exact published training/validation run cannot be reproduced from the
-available repository files: its prepared CSV and matching model are absent, and
-its active training and validation model paths disagree. Do not create labels
-from packet edits or call a model trained from guessed labels the authors'
-detector.
+We kept the three fields and nearest-neighbor algorithm from the released
+training script and trained a new model on [documented IoT-23 labels](data/iot23/README.md).
+We used the same fit for every clean and edited test capture. We did not use a
+capture name or a Scapy edit as a label.
 
-The current one-command demo remains a separate, reproducible reference-signature
-prototype. It generates five controlled PCAP variants and checks whether their
-known edits differ from one clean reference. This supports a software
-demonstration of controlled traffic-change detection, but does not establish the
-published detector's accuracy, false-alarm rate, or response to attacks.
+The [final report](FINAL_REPORT.md) shows labeled IoT-23 results and a separate
+prediction-only check on the authors' `10action1.pcap`. The older Govee tool
+simply checks that known edits differ from one reference. Neither path runs
+the authors' original fitted model or tests live device recovery.
+
+## Follow-up with compatible inputs
+
+We supplied a temporary `pptp.csv` built from our labeled training captures
+and ran the authors’ unmodified kNN trainer. We also trained a Random Forest
+using the model family from `DeviceProfileTrain.py`. When given that newly
+fitted forest under the expected filename and a compatible CSV, the original
+validator matched our paired runner on both the clean and RST test inputs.
+[Follow-up results](FINAL_REPORT.md#follow-up-with-the-authors-scripts)
 
 ## Recheck commands
 
@@ -53,8 +61,8 @@ rg -n "read_csv|pickle.load|pickle.dump|KNeighborsClassifier|RandomForestClassif
   original/trainandtest.py original/validation.py
 ```
 
-The first command currently returns no matching data/model artifact. The second
-shows the input and saved-model mismatch described above. Keep any future
+Look for the exact required author filenames in the first command's output.
+The second command shows the input and model mismatch. Keep any future
 portability fixes in `our_work/`; leave `original/` unchanged.
 
 ## If the team wants the authors' trained detector
@@ -62,6 +70,5 @@ portability fixes in `our_work/`; leave `original/` unchanged.
 Recover a documented, labeled training CSV and the matching trained model from
 the authors or an instructor-provided source. Confirm that the model expects the
 same feature names and order produced from the PCAPs. If these artifacts cannot
-be recovered, ask the team/instructor whether the current clearly labeled
-prototype is an acceptable adjusted demo before presenting it as the
-original-detector experiment.
+be recovered, ask the team/instructor whether the documented adaptation meets the assignment. Describe it as a new fit
+using the released inputs and algorithm.

@@ -3,7 +3,7 @@
 Use this guide to understand the project before making changes. The live research
 state belongs in [our_work/RESEARCH_PROGRESS.md](our_work/RESEARCH_PROGRESS.md);
 this file records stable scope, decisions, and working rules. Last reviewed:
-November 1, 2026. Recheck current files and Git rather than assuming this snapshot
+November 7, 2026. Recheck current files and Git rather than assuming this snapshot
 is still current.
 
 ## Read first
@@ -37,29 +37,21 @@ The user's pasted proposal defines the main research question:
 **How do controlled traffic delays and disturbances affect the released IoT-AD
 implementation's anomaly detection performance?**
 
-Establish a working baseline on original recordings, use Scapy to modify copies,
-validate edits on small controlled samples and in Wireshark, then run both input
-conditions through the same trained detector and preprocessing. The experimental
-comparison changes the traffic, not the detection algorithm. No effect or worse
-results can be valid findings; beating the original paper is not required.
+The final study kept the model fixed and edited copies of the same recordings.
+The release lacked the prepared CSV and fitted validation model, so the study
+trained a five-nearest-neighbor replacement using the released packet fields
+and separate IoT-23 captures. It also ran the same fit on one unlabeled
+author recording. See [the final report](our_work/FINAL_REPORT.md) for results
+and the distinction between prediction changes and accuracy.
 
-The earlier AI suggestion to make a new timing detector the main goal expanded
-beyond this proposal. Treat it as a deferred optional extension, not an adopted
-requirement. The [Scapy experiment plan](our_work/SCAPY_RESEARCH_OPTIONS.md)
-records the corrected scope and retains the earlier idea as optional history.
+The AI suggestion to make a new timing detector the main goal was rejected
+after the user checked the proposal. Any such detector is a separate follow-up.
+No physical devices or live attacks were tested.
 
-Other papers provide background; the current experiment does not benchmark their
-systems. Separately verify the course's requested citation lineage: earlier
-foundational work and newer work acknowledging/building on IoT-AD. The newer
-papers previously suggested have not been verified to meet that relationship.
-
-- Use the existing implementation and recordings as the starting point.
-- Physical devices and a new live network are not required for the proposed scope.
-- A detector improvement is optional after the proposed traffic study, not its main goal.
-- Do not replace this scope with a complete smart-home controller, federated learning,
-  or neural-network rewrite unless the user changes the project direction.
-- The proposal/rubric were supplied in chat, not checked into this repository.
-  This is the working summary; consult the actual assignment if scope is disputed.
+[The README](README.md#research-references) records the scholarly lineage:
+IoT-AD cites and uses PingPong, and a later preprint reuses IoT-AD traces to test
+privacy techniques. That later paper does not extend the fitted detector.
+Record actual teammate source checks in the audit when they happen.
 
 ## Where things belong
 
@@ -103,7 +95,8 @@ papers previously suggested have not been verified to meet that relationship.
 - `pptp.csv`, `devicestate0.csv`, and the expected saved model are generated inputs
   that are not supplied. Their absence does not prove a missing core algorithm.
 - The active original `trainandtest.py` trains kNN, while `validation.py` expects
-  `RandomForest_profilespingpong.pkl`. Decide and document a consistent model path.
+  `RandomForest_profilespingpong.pkl`. The team's adaptation fits and scores one
+  model in the same runner; it does not repair or replace the authors' scripts.
 - The paper describes event-level signatures using packet fields plus event
   duration and direction, and evaluates four model families. The inspected local
   packet scripts select only `DestinationPort`, `Length`, and `FlagValue`.

@@ -1,47 +1,52 @@
 # IoT AD research progress
 
-Last updated: November 1, 2026.
+Last updated: November 7, 2026.
 
 Maintain the current snapshot below and append substantive work to the history.
 This is the canonical record of research progress, separate from the course
 [AI audit](../AI_AUDIT.md). Guidance: [AI handoff](../AI_README.md).
 
-## Current snapshot
+## Where we are now
 
-| Item | Current observed state |
-| --- | --- |
-| Project | Group 8, CS 4371 Computer System Security, Fall 2026 |
-| Research scope | Proposal: compare original and Scapy-modified held-out traffic through the same fixed trained IoT-AD detector; detector improvement is optional later |
-| Current milestone | One-command reference-signature demo regenerates five variants and flags all five; all nine tests pass. Source inspection confirms the authors' prepared CSV/model artifacts are absent from the public repo and training/validation model paths disagree. |
-| Upstream origin | `482ed7f600287c487cd7685e5843bc7696c8d566` |
-| Team Git HEAD observed | `535f71a` on local `main`; saved fetched remote commit `52323d6` by Aiden adds an earlier modifier draft; live GitHub state not checked this session |
-| Work commit | Current local `main` is two commits ahead of `origin/main`; current documentation/code changes are uncommitted. See live `git status` before staging. |
-| Active dependencies | Root [requirements.txt](../requirements.txt), 22 tested core pins |
-| Hardware | Not required for the agreed recorded-traffic experiment; no physical-device validation is claimed |
-| Project environment | `.venv` has Scapy 2.6.1; all nine tests passed in the prior demo check. Current environment lacks scikit-learn and NumPy; pinned dependency install stalled and was interrupted. |
-| TShark availability | Version 4.6.9 was tested from a temporary image, then unmounted; no `tshark` command found at handoff |
-| Published metrics | Not reproduced |
-| Human verification | No teammate verification or execution-flow teach-back recorded yet |
+The experiment and demo are ready in the local Group 8 checkout. We ran the
+same fitted classifier on clean and edited captures, saved the results, and
+repeated the run. The latest changes are **not committed or pushed**. Local
+`main` is at `7e0bef3` and matches the local `origin/main` tracking ref.
 
-The five output PCAPs and JSON manifests were generated under
-`our_work/outputs/pcap_disturbances/` from the 207-packet Govee profile capture.
-All five manifests' source hashes matched the input; output hashes and counts
-were checked. Intended timestamp, appended-byte, and TCP-flag changes were
-checked with Scapy. This is a modifier smoke test only; it is not a detector run
-or a labeled accuracy evaluation. The MUD metadata files were removed at the
-user's request because the current Govee demo does not use them; the matching raw
-MUD PCAP is also absent, so no MUD-based detector evaluation is claimed.
+- **Why we adapted the model:** The release did not include the prepared
+  training CSV or fitted validation model. We reused three inputs and the
+  nearest-neighbor algorithm, trained on separate labeled IoT-23 captures, and
+  left the authors' files alone.
+- **First kNN fit:** None of the five edits changed a paired IoT-23 prediction.
+  The clean run raised 349 false alarms among 509 benign packets (68.6%). The
+  RST edit changed 31 of 557 predictions on the authors' unlabeled
+  `10action1.pcap`. We did not score accuracy on that recording.
+  The [five individual findings](FINAL_REPORT.md#what-each-edit-showed) separate
+  changes in the file or model inputs from changes in predictions.
+- **Released code follow-up:** We ran the authors’ original kNN training script
+  with a compatible labeled CSV. Padding changed 320 of its IoT-23 predictions.
+  A rebuilt forest changed 24 after the TCP reset edit. The authors’ original
+  validation script matched the rebuilt forest’s paired runner predictions on
+  clean and reset traffic. [Follow-up results](FINAL_REPORT.md#follow-up-with-the-authors-scripts).
+- **Two edits together:** The labeled padding-plus-reset test matched padding
+  alone for kNN and reset alone for the rebuilt forest. The runner checked
+  individual predictions as well as aggregate counts. A separate check read
+  the saved captures and confirmed the same decisions for every paired frame.
+  [Combined edit results](FINAL_REPORT.md#what-happened-when-we-combined-two-edits).
+- **What we checked:** The notebook matched 809 saved packet rows, TShark checked
+  the edited files, the repo rerun matched the saved JSON, and all 10 automated
+  tests passed. The separate Govee check recognized five known edits against one
+  exact reference.
+- **What is open:** A teammate still needs to repeat the checks and log their
+  review. Confirm the one-page proposal and Quanta submission status, rehearse
+  the demo, and submit the reviewed work. The authors' fitted model and the
+  full published results have not been reproduced.
 
-The separate `baseline_signature_detector.py` compares each trace with one exact
-reference and reports changes in time gaps, packet lengths/order, TCP flags, and
-direction. It matched the Govee reference and flagged each deliberate variant.
-This is a controlled prototype result, not the authors' model and not a test of
-normal-traffic false alarms or attack-detection accuracy.
-
-The local baseline copy includes `original/DeviceStateData.py`, but that file is
-untracked and was excluded from the push because it contains hardcoded device
-keys. A GitHub clone therefore omits it. The 46-file hash manifest describes the
-local imported source, not a claim that all 46 files are committed.
+Upstream source: `482ed7f600287c487cd7685e5843bc7696c8d566`. The final study used
+Python 3.10.6 and TShark 4.6.9 on arm64 macOS 26.7.3. Keep using the single
+root [requirements file](../requirements.txt). The original copy manifest
+covers 46 local files, including one ignored device-key file that a clone
+does not contain. No physical devices were needed.
 
 ## Evidence and what it establishes
 
@@ -54,6 +59,8 @@ local imported source, not a claim that all 46 files are committed.
 | [Copy manifest](verification/upstream-copy-manifest.json) | 46 original files with SHA-256 hashes and current paths | Baseline provenance, not evidence of full system operation |
 | [Dependency report](DEPENDENCY_COMPATIBILITY.md) | Tested versions, known blockers, six archived dependency lists | Only observed platform/version compatibility |
 | [Prototype results](verification/baseline-signature-detector-results.json) | Clean Govee matched; all five controlled variants flagged by the separate prototype | One exact reference; not IoT-AD model performance or attack accuracy |
+| [Paired study](verification/paired-study-results.json) | 65.4% clean accuracy; 349/509 benign false alarms; zero paired prediction changes | Adapted 5-NN, one malware family and two test captures |
+| [Combined study](verification/paired-study-with-reference.json) | Same labeled results plus 31/557 RST prediction changes on an author trace | No ground truth on the author trace |
 | [Original pipeline audit](ORIGINAL_PIPELINE_AUDIT.md) | No prepared CSV/model in local or public upstream tree; train/validation expect different models | Does not prove the paper's algorithm is missing; exact released pipeline is not runnable from available artifacts |
 
 The consolidated requirements matched the tested environment in a pip dry run;
@@ -67,56 +74,22 @@ and dependency-file cleanup.
 | Milestone | Status | Evidence needed to complete it |
 | --- | --- | --- |
 | Preserve source, organize project, document dependencies | Setup committed as `8c90a4f` | Manifest and checks; `original/DeviceStateData.py` remains local/untracked because it contains device keys |
-| Establish data/label provenance and feature extraction | Not started as a research pipeline | Traceable labels and a small real-data preview |
-| Train and evaluate one real-data baseline | Not started | Defined task, held-out captures, reproducible model and justified metrics |
+| Establish data/label provenance and feature extraction | 809 rows matched the archive; IoT-23 label sources documented | Original trace has no verified labels; the [dataset notes](data/iot23/README.md) explain the IoT-23 labels |
+| Train and evaluate one real-data baseline | Ran a fresh 5-NN fit on two IoT-23 captures and held out two others | Exact author fit is unavailable; adaptation scope is documented |
 | Implement and verify controlled PCAP disturbances | Modifier tests passed; separate prototype flags all five Govee changes | Controlled exact-reference demo only; not the authors' detector or an attack-accuracy result |
-| Separate detector demo | One-command prototype flags five known changes; 9 total unit tests pass | Exact-reference demonstration only; no normal variability/false-alarm study or IoT-AD reproduction |
-| Compare clean and disturbed held-out captures | Not started | Same model/examples; saved measurements and interpretation |
+| Separate detector demo | One-command prototype flags five known changes; the final suite has 10 passing tests | Exact-reference demonstration only; no normal variability/false-alarm study or IoT-AD reproduction |
+| Compare clean and disturbed held-out captures | All five comparisons completed for both test sets | TShark checks and saved results; teammate rerun pending |
 | Evaluate an improvement, if adopted | Deferred; outside the main proposal experiment | Consider only after the fixed-detector traffic study and a team scope decision |
-| Final demo and submission package | Pending | Reproduction commands, required demo data, verified references, completed AI audit |
+| Final demo and submission package | Code, data, results, instructions and talk materials prepared locally | Team verifies audit entries, presents, and submits |
 
 ## Exact next step
 
-Follow the [Scapy experiment plan](SCAPY_RESEARCH_OPTIONS.md). The main comparison
-is original versus disturbed recordings through the same trained IoT-AD detector.
-The earlier recommendation to make a new timing detector the main task is
-superseded by the user's pasted proposal. Do not add timing features or change the
-model between conditions to force a difference; report invariance when verified.
-
-The source-and-label walkthrough is recorded in
-[ORIGINAL_PIPELINE_AUDIT.md](ORIGINAL_PIPELINE_AUDIT.md). Static inspection
-confirmed that the public author repo and local checkout lack `pptp.csv` and a
-saved model, training and validation use different model names/algorithms, and
-the preprocessor contains a Windows-only path. The file `anomaly.pcap` has no
-separate label documentation, so its filename alone is not treated as verified
-ground truth. Do not run the unadapted Windows-path preprocessor against
-`original/`; any new preview belongs in `our_work/`.
-
-From that inspection, define the narrowest honest baseline task supported by
-available labels, and make training and prediction use one documented model,
-feature order, and preprocessing path. The separate prototype currently checks
-the five deliberate changes against one exact reference; test it against separate
-clean captures to measure false alerts. Then determine whether the original
-IoT-AD pipeline can be adapted to consume the same captures. MUD is not part of
-the current project files; reacquire its metadata and select a manageable
-labeled PCAP segment only if the team chooses that dataset. Only then pass
-original and modified versions through the same fixed baseline. If no trustworthy
-anomaly labels are available, report feature/prediction sensitivity rather than
-anomaly accuracy.
-
-## Open questions
-
-- What trustworthy event/device/anomaly labels are available for the supplied
-  captures? What do the training script's class numbers actually represent?
-- Are additional author-provided prepared inputs available, or must the team
-  reconstruct/document them or select another labeled dataset used in the paper?
-- What is the smallest meaningful baseline prediction task supported by the labels?
-- Which of the five implemented disturbances are meaningful for the selected
-  baseline and available labels? Timestamp-only edits do not affect the current
-  three packet features unless the event pipeline uses timing.
-- Which baseline algorithm/model artifact should training and validation share?
-- The user has discussed these issues, but understanding of label creation,
-  training versus inference, and evaluation has not been demonstrated by teach-back.
+A teammate should rerun the [final demo](FINAL_REPORT.md), compare the JSON,
+inspect an example packet in Wireshark, and fill in their actual checks in
+the [AI audit](../AI_AUDIT.md). Confirm the proposal adaptation and the two
+citation relationships, then rehearse Tasks 4–6 and review the submission
+checklist. An exact reproduction remains blocked by the missing author model
+and input CSV; the unadapted Windows-path preprocessor should remain untouched.
 
 ## Decisions and corrections
 
@@ -410,6 +383,30 @@ and latest scope correction supersede earlier next-step recommendations.
   author-model inputs; then choose and document one contemporary paper whose
   full text demonstrably builds on IoT-AD.
 
+### November 7 2026 adapted PCAP extraction notebook
+
+- Adapted the supplied TShark notebook as [pcap_extraction.ipynb](pcap_extraction.ipynb).
+  It reads one PCAP and exports the six fields in the released preprocessor's
+  order. It skips the supplied notebook's device-IP grouping and label assignment.
+  The attached notebook and the authors' files were left untouched.
+- Executed the adapted notebook in Jupyter with TShark 4.6.9 from a read-only
+  Wireshark image. The 809 packet rows from `10action1.pcap` matched the
+  [archived TShark output](verification/core/tshark-real-capture.log) row for
+  row after excluding the log footer. The source PCAP matched its Git blob.
+- 557 rows had all three selected features. In all 557, the released
+  `DestinationPort` column matched the actual TCP source port and differed
+  from the actual destination port. For one packet, frame length was 55 bytes,
+  IP length was 41 bytes, source port was 36929, destination port was 443, and
+  TCP flags were `0x0010`. The notebook preserves the released values.
+- Output: `our_work/outputs/pcap_extraction/10action1.csv` (generated locally,
+  ignored by Git). SHA-256:
+  `f59177dc763116c83099781217d2433e860a0e8501c36a30a55eb1ef610a311f`.
+  No training labels were inferred. No model was trained or evaluated.
+- Human verification and teach-back pending. Commit: not committed (base
+  `7e0bef3`).
+- Exact next step: verify labels for one candidate training capture or obtain
+  documented prepared data and model before assembling the baseline.
+
 ## Template for future substantive entries
 
 ```text
@@ -427,3 +424,105 @@ and latest scope correction supersede earlier next-step recommendations.
 Keep the snapshot and milestone statuses consistent with evidence when appending
 an entry. Record relied-on AI contributions separately in the root AI audit;
 never mark a teammate's verification complete without that person's actual check.
+
+### 2026-11-07 · Paired study and final demo preparation (not committed)
+
+- Added `prepare_iot23.py`, `trainandtest.py`, four excerpts with matching
+  manifests, the final report and saved results. A capture split and inherited
+  flow/capture labels keep test traffic separate and avoid fabricated labels.
+- A first run found the appended byte did not increase TShark's `frame.len`.
+  Fixed the stored wire length, added a save/reload regression, and checked each
+  edited field and timestamp in the runner. The corrected study changed the
+  length feature for all 1,009 test frames under padding. Example (21-1):
+  frame 1 grew from 102 to 103 bytes; the first gap rose from 4.981 ms
+  to 104.981 ms in the separate delay condition.
+- `python -m our_work.scripts.trainandtest --output-dir <fresh-dir>` produced
+  160 TN, 349 FP, 0 FN and 500 TP on clean test packets; none of the five edits
+  changed a paired prediction. See [saved JSON](verification/paired-study-results.json).
+- Repeated from a fresh export of team HEAD with the intended additions.
+  `pip check` and all 10 unit tests passed; `cmp` matched the saved JSON
+  byte for byte. Generated all demo outputs without downloading the full data.
+  The separate 207-frame Govee smoke demo again flagged all five changes.
+- Built a seven-slide PowerPoint for Tasks 4–6, with sources in speaker notes;
+  rendered and visually checked the exported file.
+- Found a 2025 preprint that cites IoT-AD as reference 39 and uses its actual
+  traces as inputs to a new evaluation. Linked evidence in the project README.
+- Ran the same fitted classifier on the authors' unlabeled `10action1.pcap`.
+  Of 557 complete rows, 31 predictions flipped under the TCP RST rewrite
+  and none changed under the other edits. [Saved combined report](verification/paired-study-with-reference.json).
+  The original trace has no verified ground truth, so no accuracy was scored.
+- No author files changed. Exact upstream fit/recovery remain unavailable;
+  human rubric actions and submission remain open.
+
+### 2026-11-07 · Explained the final research in plain language (not committed)
+
+- Put the question, method, results, and two important mistakes together in the
+  [final report](FINAL_REPORT.md). Updated the project guides and marked the
+  older experiment plan as historical so it no longer reads like unfinished work.
+- Rewrote all [AI audit](../AI_AUDIT.md) entries without removing their history,
+  fixed the table, and added an entry for the documentation pass. The user's
+  scope correction and Codex's wire-length check are credited separately.
+  Human sign-off is still pending.
+- Checked the reported numbers against the two saved JSON files and checked
+  local documentation links. No new experiment was run for this writing pass.
+- Next: have a teammate run the command in the final report, inspect the two
+  example captures, and record their actual checks in the audit.
+
+### 2026-11-07 · Recorded the finding for each traffic edit (not committed)
+
+- Updated the final report, README, and AI audit. The five edits were
+  separate tests of one benign-or-malicious classifier.
+- Compared the labeled-only and combined JSON, then checked frame counts,
+  changes in model inputs and predictions, and the 65.3% paired drop score.
+  The individual findings describe the saved run.
+- Next step is the teammate rerun and sign-off described above.
+
+### 2026-11-07 · Tried the released trainer and validator with compatible inputs
+
+- Added two optional model choices to the existing paired runner. The original
+  training script fit kNN from a temporary IoT-23 CSV. The rebuilt forest used
+  the same 750 training rows and flag encoding. The original authors’ files
+  were used directly for the kNN fit and validation check.
+- The kNN fit changed 320 predictions under padding. The rebuilt forest
+  changed 24 under RST. The authors’ original validator reproduced all 1,009
+  clean predictions and all 1,009 RST predictions of the rebuilt forest.
+  [Saved results and source links](FINAL_REPORT.md#follow-up-with-the-authors-scripts).
+- The original fitted forest and prepared CSV are still unavailable. The
+  experiment uses new fits and the authors’ released packet fields.
+- Work is local and uncommitted. The next step is teammate verification of
+  the follow-up results and the documentation.
+
+### 2026-11-07 · Tested padding and TCP reset together
+
+- Added the optional `--include-combined-edit` condition to the paired runner.
+  Scapy adds a byte before setting the TCP flags. TShark checks both fields
+  in the saved output and the runner compares the same packet across conditions.
+- On the labeled test, the combined edit matched padding alone for kNN
+  (320 changed predictions) and reset alone for Random Forest (24 changed
+  predictions). On the unlabeled author capture, both matched reset alone
+  (37 kNN and 51 forest changes). The five original conditions matched the
+  previous reports. [Combined evidence](FINAL_REPORT.md#what-happened-when-we-combined-two-edits).
+- This run tested one specific pair at the original settings. The changes
+  are local and uncommitted. Teammate verification is pending.
+
+### 2026-11-07 · Consolidated the findings and checked the saved captures
+
+- Updated the final report with all three clean results, the five individual
+  edits, the combined condition, and two concrete examples.
+- Rescored 1,009 labeled and 557 unlabeled TCP frames per model directly from
+  the saved captures. Checked both lengths, flags, and packet identity fields.
+  The relevant single edit matched the combined decisions on every frame.
+  [Packet audit evidence](verification/combined-edit-packet-audit.json).
+- Added AI audit row 26. The next step is for a teammate to reproduce the
+  combined run and inspect Torii frames 12 and 50. The update is uncommitted.
+
+
+### 2026-11-07 · Put the results in reading order
+
+- Moved the training details into the methods, gathered the single-edit
+  results into one table, and worked the packet examples into the combined
+  result. The demo commands now follow the findings.
+- Kept the existing audit entries and moved the Wireshark steps into the
+  teammate review instructions. Checked the report against the saved results.
+- The edits are local and uncommitted. Next, rerun the demo and record teammate
+  verification.

@@ -1,0 +1,142 @@
+{
+  "method": "Read saved PCAPs directly with TShark and score each frame without the paired runner.",
+  "fitted_rows_per_model": 750,
+  "models": {
+    "author-knn": {
+      "21-1": {
+        "frames": 509,
+        "paired_tcp_frames": 509,
+        "combined_matches": "length",
+        "combined_prediction_changes": 233,
+        "combined_malicious_caught": 500,
+        "combined_false_alarms": 0,
+        "malicious_example": {
+          "frame_number": 12,
+          "label": "malicious",
+          "conditions": {
+            "clean": {
+              "frame_length": 60,
+              "tcp_flags": "0x0010",
+              "prediction": "benign"
+            },
+            "length": {
+              "frame_length": 61,
+              "tcp_flags": "0x0010",
+              "prediction": "malicious"
+            },
+            "tcp-flags": {
+              "frame_length": 60,
+              "tcp_flags": "0x0004",
+              "prediction": "benign"
+            },
+            "length-and-tcp-flags": {
+              "frame_length": 61,
+              "tcp_flags": "0x0004",
+              "prediction": "malicious"
+            }
+          }
+        },
+        "prediction_disagreements_with_combined": {
+          "length": 0,
+          "tcp-flags": 233
+        }
+      },
+      "7-3": {
+        "frames": 500,
+        "paired_tcp_frames": 500,
+        "combined_matches": "length",
+        "combined_prediction_changes": 87,
+        "combined_malicious_caught": 0,
+        "combined_false_alarms": 500,
+        "prediction_disagreements_with_combined": {
+          "length": 0,
+          "tcp-flags": 87
+        }
+      },
+      "10action1": {
+        "frames": 809,
+        "paired_tcp_frames": 557,
+        "combined_matches": "tcp-flags",
+        "combined_prediction_changes": 37,
+        "prediction_disagreements_with_combined": {
+          "length": 37,
+          "tcp-flags": 0
+        }
+      }
+    },
+    "author-random-forest": {
+      "21-1": {
+        "frames": 509,
+        "paired_tcp_frames": 509,
+        "combined_matches": "tcp-flags",
+        "combined_prediction_changes": 24,
+        "combined_malicious_caught": 475,
+        "combined_false_alarms": 0,
+        "malicious_example": {
+          "frame_number": 50,
+          "label": "malicious",
+          "conditions": {
+            "clean": {
+              "frame_length": 91,
+              "tcp_flags": "0x0018",
+              "prediction": "malicious"
+            },
+            "length": {
+              "frame_length": 92,
+              "tcp_flags": "0x0018",
+              "prediction": "malicious"
+            },
+            "tcp-flags": {
+              "frame_length": 91,
+              "tcp_flags": "0x0004",
+              "prediction": "benign"
+            },
+            "length-and-tcp-flags": {
+              "frame_length": 92,
+              "tcp_flags": "0x0004",
+              "prediction": "benign"
+            }
+          }
+        },
+        "prediction_disagreements_with_combined": {
+          "length": 24,
+          "tcp-flags": 0
+        }
+      },
+      "7-3": {
+        "frames": 500,
+        "paired_tcp_frames": 500,
+        "combined_matches": "tcp-flags",
+        "combined_prediction_changes": 0,
+        "combined_malicious_caught": 0,
+        "combined_false_alarms": 238,
+        "prediction_disagreements_with_combined": {
+          "length": 0,
+          "tcp-flags": 0
+        }
+      },
+      "10action1": {
+        "frames": 809,
+        "paired_tcp_frames": 557,
+        "combined_matches": "tcp-flags",
+        "combined_prediction_changes": 51,
+        "prediction_disagreements_with_combined": {
+          "length": 51,
+          "tcp-flags": 0
+        }
+      }
+    }
+  },
+  "checked_fields": [
+    "frame.number",
+    "frame.time_epoch",
+    "frame.len",
+    "frame.cap_len",
+    "ip.src",
+    "ip.dst",
+    "tcp.srcport",
+    "tcp.dstport",
+    "tcp.seq_raw",
+    "tcp.flags"
+  ]
+}
