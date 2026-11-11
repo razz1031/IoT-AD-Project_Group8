@@ -1,12 +1,18 @@
 # IoT AD research progress
 
-Last updated: November 7, 2026.
+Last updated: November 11, 2026.
 
 Maintain the current snapshot below and append substantive work to the history.
 This is the canonical record of research progress, separate from the course
 [AI audit](../AI_AUDIT.md). Guidance: [AI handoff](../AI_README.md).
 
 ## Where we are now
+
+November 11 local setup: Devin’s checkout now has a Python 3.10.22 `.venv`
+with all 22 root requirements installed. Dependency consistency, core imports,
+and the preparer’s `--help` passed. TShark is unavailable on PATH, so the next
+local execution step is to install/expose TShark before preparing a capture.
+This setup check does not change the experiment findings or human review status.
 
 The experiment and demo are ready in the local Group 8 checkout. We ran the
 same fitted classifier on clean and edited captures, saved the results, and
@@ -554,3 +560,11 @@ never mark a teammate's verification complete without that person's actual check
   The recorded evidence still credits Codex for the automated checks.
 - The documentation update is uncommitted. Next, rerun the demo and compare
   its predictions against the saved results.
+
+### 2026-11-11 · Devin's verification
+
+- Devin Suskic ran all 10 unit tests successfully.
+- Codex confirmed `outputs/paired_study/devin-baseline-1/results.json` matched
+  `verification/paired-study-with-reference.json` exactly using `cmp` (exit 0).
+- Next: Devin confirms his baseline comparison; follow-up model checks remain.
+  Updated this log; not committed.
