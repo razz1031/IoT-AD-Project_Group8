@@ -575,3 +575,11 @@ never mark a teammate's verification complete without that person's actual check
 - Confirmed that PingPong uses packet-level signatures to identify smart-home device events.
 - Confirmed that IoT-AD cites PingPong and uses its dataset in evaluation.
 - Documented the relationship between the two studies.
+
+### 2026-11-18 · Raj's Research Verification
+- Checked Quasim's (2026) paper, "Dynamic anomaly detection in IoT environments: a multi-model machine learning approach."
+- Confirmed that Quasim cites IoT-AD as reference #13, but direct reuse of IoT-AD's dataset or model was not established.
+- Reviewed Worae and Mastorakis (2025), "Hiding in Plain Sight: An IoT Traffic Camouflage Framework for Enhanced Privacy."
+- Confirmed that Section V uses IoT-AD traffic data for experiments with original and obfuscated network traffic.
+- Verified that the later study reused IoT-AD data for privacy research, not its original anomaly detection model.
+
