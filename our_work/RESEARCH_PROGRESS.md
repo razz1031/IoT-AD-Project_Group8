@@ -568,3 +568,10 @@ never mark a teammate's verification complete without that person's actual check
   `verification/paired-study-with-reference.json` exactly using `cmp` (exit 0).
 - Next: Devin confirms his baseline comparison; follow-up model checks remain.
   Updated this log; not committed.
+  
+### 2026-11-18 · Raj's research verification
+
+- Reviewed the PingPong (2020) research paper.
+- Confirmed that PingPong uses packet-level signatures to identify smart-home device events.
+- Confirmed that IoT-AD cites PingPong and uses its dataset in evaluation.
+- Documented the relationship between the two studies.
