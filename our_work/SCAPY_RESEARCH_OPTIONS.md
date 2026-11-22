@@ -5,6 +5,28 @@ experiment. For what we actually ran and found, read the
 [final report](FINAL_REPORT.md). The final study used a newly fitted classifier
 because the original saved detector was unavailable.
 
+## November 22 completion update
+
+The traffic comparison is complete for the adapted packet-classifier scope.
+The final experiment runs five independent edits and one condition combining
+all five. Each trained kNN or rebuilt forest is held fixed while its clean and
+modified inputs are compared. The combined order is delay, padding, RST,
+dropping, then duplication, with one score per surviving source packet.
+
+Rojan confirmed review of the reported results on November 22. His earlier
+individual runs and notebook/Wireshark checks are recorded separately from
+Codex's execution of the combined experiment. The current suite has 11 passing
+tests. [Final report](FINAL_REPORT.md) and [AI audit](../AI_AUDIT.md) hold the
+current findings and verification status. Earlier planning notes below retain
+their historical dates.
+
+The original prepared CSV and fitted validation model were unavailable. The
+final accuracy measurements use labeled IoT-23 excerpts and newly fitted
+released packet methods. The original author recording was used for prediction
+changes without assumed labels. These adaptations are documented against the
+proposal. Fragmentation and the other optional follow-up ideas were not added
+to the selected five-test implementation.
+
 ## Main goal
 
 **How do controlled traffic delays and disturbances affect the released IoT-AD
@@ -240,3 +262,13 @@ The final comparison used exact field and timestamp checks on the saved
 variants. Teammate inspection in Wireshark remains to be recorded. Adding
 timing to the model and recovering the original fitted model were outside the
 completed run.
+
+## Final reading and team verification update
+
+On November 22, Rojan explicitly confirmed reading all updated report and
+documentation wording. His final reading/review is complete. Codex then ran
+all five tests separately and the all-five combination for each model; all
+12 commands matched saved evidence and all 11 unit tests passed. Existing
+verification by other members is preserved. Another teammate's independent
+review of the new execution record remains pending. [Team verification status](../AI_AUDIT.md#team-verification-status)
+records the current scope and named checks.

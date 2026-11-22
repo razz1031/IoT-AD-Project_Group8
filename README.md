@@ -17,6 +17,19 @@ for kNN trained by the authors’ script, and TCP reset made the rebuilt Random
 Forest **miss 24 more malicious packets**. Applying both edits together
 matched the relevant single edit for every packet in both follow-up models.
 
+The final six-condition study also applies all five edits to one recording.
+After dropping, 909 unique packets remain. On those same survivors, kNN catches
+450/450 malicious packets but raises 450/459 false alarms. The forest catches
+429/450 and raises 212/459 false alarms. The combination changed 288 kNN and
+20 forest predictions. [Six-condition counts](our_work/FINAL_REPORT.md#detection-counts-for-the-final-six-tests)
+
+The experiment and report are complete for this adapted packet-classifier
+study. Rojan confirmed review of the reported results and reading of the
+updated report on November 22. Each condition was subsequently rerun as its
+own command for both models; all 12 runs matched archived results. Another
+teammate's final rerun verification is still to be recorded. Final presentation
+and submission actions are listed in the report checklist.
+
 [All findings and packet examples](our_work/FINAL_REPORT.md#what-we-found) ·
 [Run the demo](#run-the-final-paired-study)
 
@@ -46,8 +59,9 @@ routine; these Markdown files do not update themselves while the project is idle
   recorded length unchanged.
 - **Research demo:** The run from this checkout matched
   [the saved combined results](our_work/verification/paired-study-with-reference.json)
-  byte for byte, and all 10 automated tests passed. The [AI audit](AI_AUDIT.md)
-  records these checks separately from teammate sign-off.
+  byte for byte. Both current six-condition JSON reports also match their
+  saved evidence, and all 11 automated tests passed. Rojan's executed runs and
+  confirmed output review are recorded in the [AI audit](AI_AUDIT.md).
 
 The earlier environment and Govee reference checks are in the
 [research history](our_work/RESEARCH_PROGRESS.md). Govee checks that the
@@ -58,8 +72,9 @@ edits are visible against one reference; it does not measure attack detection.
 - [Accepted preprint](https://arxiv.org/abs/2306.06764) and
   [authors' repository](https://github.com/Hasniuj-Zahan/IoT-anomaly-detector).
 - Inspected upstream commit: `482ed7f600287c487cd7685e5843bc7696c8d566`.
-- Final paired study: Python 3.10.6, Scapy 2.6.1, scikit-learn 1.2.2 and
-  TShark 4.6.9 on Apple Silicon macOS 26.7.3.
+- Earlier paired study: Python 3.10.6, Scapy 2.6.1, scikit-learn 1.2.2 and
+  TShark 4.6.9 on Apple Silicon macOS 26.7.3. The November 22 local presentation
+  runs use Python 3.10.6 and Homebrew TShark 4.6.10.
 - Earlier compatibility checks used Apple M1 macOS 15.4.1 with Python 3.10.6
   and Tk 8.6. See the [dependency report](our_work/DEPENDENCY_COMPATIBILITY.md)
   for exactly what ran.
@@ -86,7 +101,7 @@ edits are visible against one reference; it does not measure attack detection.
    padding and delay obscure devices and activities. It evaluates a different
    target and feature pipeline; it does not extend or reproduce IoT-AD's
    detection/recovery implementation. This is a direct dataset and evaluation
-   relationship; a teammate still needs to verify it for the course audit.
+   relationship. Raj's review is recorded in [audit entry 14](AI_AUDIT.md#log).
 
 ## Project layout
 
@@ -231,6 +246,61 @@ python -m our_work.scripts.trainandtest --model author-random-forest \
 
 [Combined edit results](our_work/FINAL_REPORT.md#what-happened-when-we-combined-two-edits)
 
+### Run one test or all five combined
+
+The runner can generate and evaluate one edit on one held-out recording. For
+example, this command recreates the 100 ms delay copy of `21-1` and compares its
+predictions with the clean recording using the same fitted Random Forest:
+
+```bash
+.venv-presentation/bin/python -m our_work.scripts.trainandtest \
+  --model author-random-forest --test delay --delay-ms 100 --test-capture 21-1 \
+  --tshark /opt/homebrew/bin/tshark \
+  --output-dir our_work/outputs/pcap_disturbances/delay-only --overwrite
+```
+
+Choose `delay`, `length`, `drop`, `duplicate`, or `tcp-flags` with `--test`.
+Use `--delay-ms 1000` for a one-second extra gap. Omit `--test-capture` to evaluate
+both held-out recordings. The runner prints caught malicious packets, misses,
+false alarms, and prediction changes for each condition.
+
+For five independent conditions plus a sixth with all five applied to the same
+recording, use `--include-combined-all`. Run each model with its own directory:
+
+```bash
+.venv-presentation/bin/python -m our_work.scripts.trainandtest \
+  --model author-random-forest --include-combined-all \
+  --tshark /opt/homebrew/bin/tshark \
+  --output-dir our_work/outputs/presentation-forest --overwrite
+.venv-presentation/bin/python -m our_work.scripts.trainandtest \
+  --model author-knn --include-combined-all \
+  --tshark /opt/homebrew/bin/tshark \
+  --output-dir our_work/outputs/presentation-knn --overwrite
+```
+
+The combined order is delay, padding, RST, dropping, then duplication. Duplicates
+are inserted after every tenth surviving frame. Original packet IDs are retained
+so only surviving source packets are scored, once each. This evaluates one
+specific edit order. Use `--test combined-all` to run only that condition.
+`--include-combined-edit` retains the earlier padding-plus-RST experiment.
+
+## View local presentation results
+
+After running the kNN and Random Forest commands with output directories
+`our_work/outputs/presentation-knn` and `our_work/outputs/presentation-forest`,
+serve the result page from the repository root:
+
+```bash
+.venv-presentation/bin/python -m http.server 8765 --bind 127.0.0.1 --directory our_work
+```
+
+Open <http://127.0.0.1:8765/presentation/local_results.html>. Switch detectors
+and select a traffic edit to compare malicious packets caught, misses, false
+alarms, and paired accuracy. After rerunning an experiment in Terminal, click
+**Reload results**. The page reads the two generated JSON reports. Missing or
+invalid files show an error. It displays aggregate packet results from recorded
+traffic. Use Ctrl+C in the server terminal to stop serving the page.
+
 ## Optional original-data smoke demo
 
 From the repository root, with the core environment active, run the complete
@@ -348,5 +418,5 @@ remains unresolved, and full neural/device workflows are still unverified.
 ## Before submission
 
 Rerun the paired study and record the team's source and result checks in
-[AI_AUDIT.md](AI_AUDIT.md). Use the [team checklist](our_work/FINAL_REPORT.md#team-completion-checklist)
+[AI_AUDIT.md](AI_AUDIT.md). Use the [team checklist](our_work/FINAL_REPORT.md#completion-and-verification)
 for the final presentation, prior deliverable checks, and submission.

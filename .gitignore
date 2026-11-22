@@ -8,3 +8,7 @@ our_work/outputs/pcap_disturbances/
 our_work/outputs/pcap_extraction/
 original/DeviceStateData.py
 our_work/outputs/paired_study/
+
+.venv-presentation/
+our_work/outputs/presentation-knn/
+our_work/outputs/presentation-forest/

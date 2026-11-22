@@ -130,6 +130,7 @@ def set_tcp_flags(packets, flags: str):
 
 
 COMBINED_EDIT = "length-and-tcp-flags"
+ALL_EDITS = "combined-all"
 
 DISTURBANCES: dict[str, tuple[Callable, str]] = {
     "delay": (delay_interpacket_gaps, "increase each inter-packet gap"),
@@ -150,6 +151,27 @@ def sha256(path: Path) -> str:
 
 def transform_packets(name: str, source_packets, args):
     """Apply the named condition to a fresh packet copy."""
+    if name == ALL_EDITS:
+        modified = source_packets
+        source_indices = list(range(1, len(source_packets) + 1))
+        changed_sources = set()
+        parameters = {}
+        edit_order = ["delay", "length", "tcp-flags", "drop", "duplicate"]
+        for step in edit_order:
+            (modified, selected, _), step_parameters = transform_packets(step, modified, args)
+            changed_sources.update(source_indices[index - 1] for index in selected)
+            selected = set(selected)
+            if step == "drop":
+                source_indices = [source for index, source in enumerate(source_indices, 1)
+                                  if index not in selected]
+            elif step == "duplicate":
+                source_indices = [source for index, source in enumerate(source_indices, 1)
+                                  for _ in range(1 + (index in selected))]
+            parameters.update(step_parameters)
+        parameters["edit_order"] = edit_order
+        parameters["source_packet_indices_1_based"] = source_indices
+        skipped = sorted(set(range(1, len(source_packets) + 1)) - changed_sources)
+        return (modified, sorted(changed_sources), skipped), parameters
     if name == COMBINED_EDIT:
         (padded, length_selected, length_skipped), length_params = transform_packets(
             "length", source_packets, args
@@ -211,7 +233,8 @@ def write_test_capture(name: str, source_path: Path, source_packets, output_dir:
         "output_pcap": output_path.name,
         "output_sha256": sha256(output_path),
         "disturbance": name,
-        "description": ("append bytes and then set TCP flags" if name == COMBINED_EDIT
+        "description": ("apply delay, padding, RST, dropping, and duplication" if name == ALL_EDITS
+                        else "append bytes and then set TCP flags" if name == COMBINED_EDIT
                         else DISTURBANCES[name][1]),
         "parameters": parameters,
         "packet_count_before": len(source_packets),
@@ -238,8 +261,8 @@ def build_parser():
     parser.add_argument(
         "--test",
         required=True,
-        choices=[*DISTURBANCES, "all"],
-        help="one disturbance, or all five in separate files",
+        choices=[*DISTURBANCES, "all", ALL_EDITS],
+        help="one edit, all five separately, or combined-all in one copy",
     )
     parser.add_argument(
         "--output-dir",

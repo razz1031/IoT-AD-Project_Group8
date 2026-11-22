@@ -42,18 +42,22 @@ filled copy.
 | 12 | 2026-11-07 | Reproducibility Checker | Wrote padding code that added a byte without updating the frame length stored in the PCAP. | CW | No | Codex read the saved copies with TShark and found zero changed length inputs on the first run. After the fix, all 1,009 labeled test frames reported one extra byte. A test now checks the length after saving and reopening the file. | Teammate rerun pending |
 | 13 | 2026-11-07 | Student Researcher | Built the paired study with a five-nearest-neighbor model trained once on IoT-23. | OK (limited experiment) | Partially | Codex checked the label sources, the flow matches, separate train/test capture hashes, and paired frames. The [saved run](our_work/verification/paired-study-with-reference.json) showed 349 false alarms out of 509 benign test packets, zero IoT-23 prediction changes, and 31/557 changes under RST on the unlabeled authors' trace. The repo rerun matched the saved JSON; all 10 automated tests passed. | Sign-off pending |
 | 14 | 2026-11-07 | Archaeologist | Found a 2025 preprint by Worae and Mastorakis that uses IoT-AD's recordings for a new privacy experiment. | OK (direct data reuse) | Yes | I reviewed Worae and Mastorakis (2025), Section V confirms that the researchers used IoT-AD traffic data for their privacy experiments. They compared original and obfuscated traffic samples. This verifies direct dataset reuse, but not reuse of IoT-AD's original anomaly detection model. | Raj Shreshtha |
-| 15 | 2026-11-07 | Student Researcher | Drafted the report, results table, and slides for Tasks 4–6. | OK (draft) | Partially | Codex compared the materials with the rubric, proposal, and saved results, and rendered the slides. The team still needs to review them before presenting. | Sign-off pending |
+| 15 | 2026-11-07 | Student Researcher | Drafted the report, results table, and slides for Tasks 4–6. | OK (draft) | Partially | Codex compared the materials with the rubric, proposal, and saved results, and rendered the slides. Rojan confirmed final report reading on November 22. The earlier slides still need the final six-condition results and team review before presenting. | Rojan Regmi (report reading complete); final slide review pending |
 | 16 | 2026-11-07 (from proposal) | Reviewer | Instructor AI review: IoT-AD combines detection, tracking spread, and recovering affected devices. | OK | Yes | The proposal cites Sections IV-D/E on interaction trees and rollback. Codex rechecked the accepted preprint. | Aiden Salinas |
 | 17 | 2026-11-07 (from proposal) | Reviewer | Instructor AI review: device interactions can continue while checks run, so an anomaly can spread before rollback. | OK | Yes | The proposal cites Section IV-E, which says that validation is asynchronous. Codex rechecked the passage. | Aiden Salinas |
 | 18 | 2026-11-07 (from proposal) | Reviewer | Instructor AI review: IoT-AD traded some accuracy for lower resource use versus the tested neural models. | OK | Yes | The proposal added the figures from Section V-B3. Codex rechecked the section. Those are the authors' results, not ours. | Aiden Salinas |
 | 19 | 2026-11-07 (from proposal) | Student Researcher | NotebookLM proposed testing evasion with delay, fragmentation, and padding. | OK (limited feasibility) | Partially | The proposal selected this direction. We implemented delay and padding as controlled file edits. We did not test fragmentation or demonstrate successful evasion. | Devin Suskic |
 | 20 | 2026-11-07 (from proposal) | Student Researcher | NotebookLM proposed a simulated testbed for multiple protocols. | OK (recorded suggestion) | Partially | The proposal ruled it out for the two-month schedule. We did not build it or test whether it was technically possible. | Devin Suskic |
 | 21 | 2026-11-07 (from proposal) | Student Researcher | NotebookLM proposed federating the existing models by sharing weight updates. | OC | Partially | The proposal called it feasible, but we did not implement it. The released nearest-neighbor model keeps examples rather than learned weights, so sharing weights would require a different model or design. | Devin Suskic |
-| 22 | 2026-11-07 | Student Researcher | Rewrote the research notes and audit to explain the work, results, and remaining checks in plain language. | OK (documentation) | Partially | Codex checked the stated counts and comparisons against the saved experiment JSON and checked the Markdown links. No new measurements or human sign-offs were added. | Sign-off pending |
-| 23 | 2026-11-07 | Student Researcher | Explained each of the five traffic tests and what the benign or malicious classifier predicted. | OK (documentation) | Partially | Codex compared the [labeled results](our_work/verification/paired-study-results.json) and [combined results](our_work/verification/paired-study-with-reference.json) and checked all five counts and the paired drop score. The findings are in the [final report](our_work/FINAL_REPORT.md#what-each-edit-showed). | Sign-off pending |
+| 22 | 2026-11-07 | Student Researcher | Rewrote the research notes and audit to explain the work, results, and remaining checks in plain language. | OK (documentation) | Yes | Codex checked the stated counts and comparisons against the saved experiment JSON and checked the Markdown links. That initial edit added no measurements or human sign-offs. On November 22, Rojan explicitly confirmed reading and reviewing the updated research notes and audit. | Rojan Regmi (confirmed documentation review, 2026-11-22) |
+| 23 | 2026-11-07 | Student Researcher | Explained each of the five traffic tests and what the benign or malicious classifier predicted. | OK (documentation) | Yes | Codex compared the [labeled results](our_work/verification/paired-study-results.json) and [combined results](our_work/verification/paired-study-with-reference.json) and checked all five counts and the paired drop score. Rojan confirmed reading the findings and reviewed the displayed model outputs on November 22. The findings are in the [final report](our_work/FINAL_REPORT.md#what-each-edit-showed). | Rojan Regmi (confirmed findings review, 2026-11-22) |
 | 24 | 2026-11-07 | Reproducibility Checker | Ran the released kNN trainer with a temporary labeled CSV and rebuilt a Random Forest from the released profile method. | OK (new fits) | Partially | Codex checked the common 750 training rows, saved all five paired comparisons, and checked the original validation script against the new forest on clean and RST traffic. It matched all 1,009 predictions per condition. The [follow-up](our_work/FINAL_REPORT.md#follow-up-with-the-authors-scripts) explains the remaining missing artifacts. | Sign-off pending |
 | 25 | 2026-11-07 | Reproducibility Checker | Tested one-byte padding and TCP reset together on the same packets with each fixed model. | OK (one tested combination) | Partially | TShark checked both fields after saving. Codex compared predictions packet by packet against both single edits. On the labeled set, kNN matched padding alone and Random Forest matched reset alone. Rojan Regmi confirmed the combined-edit capture check in Wireshark on November 7. See the [combined results](our_work/FINAL_REPORT.md#what-happened-when-we-combined-two-edits). | Rojan Regmi (Wireshark). Prediction sign-off pending. |
 | 26 | 2026-11-07 | Reproducibility Checker | Checked whether the combined edit and the matching single edit changed the same packets. | OK (saved-capture cross-check) | Partially | Codex read the saved PCAPs directly with TShark and rescored all 1,009 labeled and 557 unlabeled TCP frames for each model without the paired runner. There were zero prediction disagreements between the combined edit and the matching single edit. Torii frames 12 and 50 show which fields and predictions changed. Rojan Regmi confirmed the Wireshark portion on November 7. [Packet audit evidence](our_work/verification/combined-edit-packet-audit.json). | Rojan Regmi (Wireshark). Prediction sign-off pending. |
+| 27 | 2026-11-22 | Reproducibility Checker | Built the local results page and compared the individual model reports with saved evidence. | OK (reported outputs) | Yes | Rojan ran the 10-test suite and both model demonstrations, shared their terminal output, and confirmed his review of the displayed findings on November 22. Codex compared the new labeled reports with saved evidence and checked model switching, paired counts, and reload in Chrome. Verification covers these runs and reported outputs. | Rojan Regmi (local runs and confirmed output review, 2026-11-22) |
+| 28 | 2026-11-22 | Reproducibility Checker | Added saved single-test commands and the sixth condition combining all five edits. | OK (reported results for one order) | Yes | Codex executed the six-condition suites and all 11 automated tests, checked saved-file packet IDs, and verified the webpage. The combination scored 909 surviving source packets once, changing 288 kNN and 20 forest predictions. Rojan explicitly confirmed review of these reported findings on November 22 and requested verification credit. This records human output review; the all-five executions were agent-run. [Results](our_work/FINAL_REPORT.md#what-happened-when-we-combined-all-five-edits). | Rojan Regmi (confirmed output review, 2026-11-22); Codex (execution) |
+| 29 | 2026-11-22 | Student Researcher | Integrated the final six-condition results, proposal adaptation, verification scope, and remaining course actions into the report and handoff files. | OK (report and documentation review) | Yes | Codex generated the detection tables from the archived JSON and checked values, links, and local result copies. Rojan Regmi then explicitly confirmed that he had read everything, including the updated report, and requested that his final reading and review be recorded. This completes the final wording review for those documents. | Rojan Regmi (confirmed final reading and review, 2026-11-22) |
+| 30 | 2026-11-22 | Reproducibility Checker | Reran delay, padding, dropping, duplication, RST, and all five combined as separate saved CLI invocations for each model. | OK (independent condition reruns) | Partially | Codex executed 12 successful commands: six conditions for released-script kNN and six for rebuilt Random Forest. Each invocation generated only its selected condition for both held-out captures. Each condition, clean baseline, training design, and input metadata matched the archived six-condition evidence exactly. The 11 unit tests also passed. Commands, complete JSON reports, and execution logs are retained in the [independent kNN record](our_work/verification/independent-tests-author-knn.json), [forest record](our_work/verification/independent-tests-author-random-forest.json), and [unit-test log](our_work/verification/final-review-unit-tests.log). Rojan's reading/review is recorded in entry 29; independent review of this new execution record by another teammate is pending. | Codex (execution); additional teammate verification pending |
 
 ## What we learned from the two biggest AI mistakes
 
@@ -67,22 +71,45 @@ showed the discrepancy. A save-and-reopen test now catches it. A teammate can
 recheck frame 1 of the original and padded `21-1.pcap`: 102 bytes should become
 103 bytes.
 
-## Before presenting
+## Final research review
 
-There are **27 entries**, including two recorded failures of the original claim
-or code. Rojan Regmi checked the proposal in #2, the modifier run in #3, the
-notebook output in #11, and the combined captures in Wireshark for #25–26.
+There are **30 entries**, including the two historical failures discussed in
+Task 6. Rojan confirmed review of the reported model results and local page on
+November 22. Entries 27 and 28 record that verification, with execution and
+review attributed separately. His earlier proposal, modifier, notebook, and
+Wireshark checks remain in entries 2, 3, 11, 25, and 26. Raj's literature review
+remains in entries 10 and 14.
 
-For each claim you rely on, add your name, the date, and what you personally
-checked. To complete the remaining checks, rerun the demo and compare the JSON,
-then read the cited section of the newer paper. To reproduce Rojan’s Wireshark
-check for entry #26, compare clean `21-1.pcap` with `21-1.length-and-tcp-flags.pcap`
-in Wireshark. Frame 12 should go from 60 bytes with ACK to 61 bytes with RST.
-Frame 50 should go from 91 bytes with PSH + ACK to 92 bytes with RST. The saved
-evidence compares each prediction because two tests can have matching totals
-and still disagree on individual packets.
-[Example frames and results](our_work/FINAL_REPORT.md#what-happened-when-we-combined-two-edits)
+The status of earlier source-only or broader claims remains scoped to their
+recorded evidence. In particular, an output review does not establish a full
+independent code audit, an exact reproduction of the original fitted detector,
+or a new human execution of the all-five suite. The original code failures in
+entries 2 and 12 remain recorded as failures with their corrections.
 
-The final report lists the remaining checks. No Quanta article or Quanta
-AI-use record was available here. Add the actual record if the team relied on
-AI for that role. [Team checklist](our_work/FINAL_REPORT.md#team-completion-checklist)
+The final research report and six-condition outputs are complete for the
+adapted study. Entry 29 records the latest documentation edit separately from
+Rojan's prior confirmation of the findings. He subsequently confirmed reading
+the updated documents, completing the wording review in entry 29. Entry 30
+records the later independent condition reruns. The linked older slides need the final results for presentation.
+Confirm proposal and Quanta submission, the final Git commit/push, presentation,
+and peer feedback separately. No Quanta article or Quanta AI-use record was
+available in this checkout. [Completion checklist](our_work/FINAL_REPORT.md#completion-and-verification)
+
+## Team verification status
+
+Rojan's explicit confirmation completes his final reading and review. It does
+not add a new verification claim for another member. Existing named checks are
+retained below. A teammate can complete an outstanding check by recording their
+name, date, command or source, and observed result in the relevant audit row.
+
+| Member | Verification already recorded | Additional verification still to record |
+| --- | --- | --- |
+| Rojan Regmi | Proposal scope, modifier run, extraction notebook, combined-edit Wireshark review, local individual model runs, reported findings, and final document reading/review. Entries 2, 3, 11, 22, 23, and 27–29. | Latest independent reruns in entry 30 were executed by Codex; no new personal execution by Rojan is claimed. |
+| Aiden Salinas | Reviewer checks against the paper, entries 16–18. | No additional sign-off on the final six-condition study is recorded. |
+| Raj Shrestha | Literature checks in entries 10 and 14, including direct reuse of IoT-AD recordings by the later privacy paper. | The broader Quasim reuse claim remains limited by the available preview. No additional experimental rerun sign-off is recorded. |
+| Devin Suskic | AI idea appendix and scope decisions, entries 19–21. | Verification remains partial for those claims; technical feasibility and the federated-weight suggestion retain their stated limits. No final experimental rerun sign-off is recorded. |
+| Additional teammate, not yet named | No independent final six-condition rerun review recorded. | Review entry 30, reproduce the six conditions with each model, compare JSON with archived results, and record actual checks. |
+
+Other source-inspection and prototype rows retain their historical status.
+The outstanding checks do not change the measured results. They remain visible
+for the team to finish its shared verification and submission responsibilities.

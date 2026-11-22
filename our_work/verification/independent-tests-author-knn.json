@@ -1,0 +1,959 @@
+{
+  "recorded_utc": "2026-11-22T08:17:55.350331+00:00",
+  "execution": "Codex independently invoked the saved CLI once per condition.",
+  "human_review": "Rojan Regmi confirmed reading and reviewing the report; these new executions were agent-run.",
+  "model": "author-knn",
+  "matches_saved_reference": "all-five-author-knn.json",
+  "runner_sha256": "778ce4fe7c37d0ba75bd64fd742caab9061d42f7d0ebb3d1899f2c79766d3ea2",
+  "modifier_sha256": "2c99b3b6498f6d520700a83e26dc030ca989541fe2d6cbd8dc1b03863c506620",
+  "checks": [
+    {
+      "condition": "delay",
+      "command": [
+        "/Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/.venv-presentation/bin/python",
+        "-m",
+        "our_work.scripts.trainandtest",
+        "--model",
+        "author-knn",
+        "--test",
+        "delay",
+        "--delay-ms",
+        "100",
+        "--tshark",
+        "/opt/homebrew/bin/tshark",
+        "--output-dir",
+        "/private/tmp/iot-independent-author-knn-zptl_x4d/delay"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 8.396,
+      "matches_saved_condition": true,
+      "generated_captures": [
+        "21-1.delay.pcap",
+        "7-3.delay.pcap"
+      ],
+      "result_sha256": "f5233e32aff1b93c0febaf177bfafae4cfed580dacd8254b8c522648c6700062",
+      "report": {
+        "design": {
+          "model": "Released trainandtest.py kNN (k=5), new fit",
+          "features": [
+            "DestinationPort",
+            "Length",
+            "FlagValue"
+          ],
+          "flag_encoding": "Six released TCP flag codes, distinct numeric codes for other flags",
+          "train_captures": [
+            "20-1",
+            "4-1"
+          ],
+          "test_captures": [
+            "21-1",
+            "7-3"
+          ],
+          "scikit_learn": "1.2.2",
+          "delay_ms_per_gap": 100.0,
+          "appended_hex": "00",
+          "drop_or_duplicate_every": 10,
+          "replacement_tcp_flags": "R",
+          "split_seed": 8,
+          "training_rows_before_split": 1001,
+          "fitted_rows": 750
+        },
+        "inputs": {
+          "20-1": {
+            "source_sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9",
+            "excerpt_sha256": "02f33c13247fbfd72fe5e428a6fff806b95d9e81fe8cb916f978ac8ba11c1b76",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 1,
+              "malicious": 500
+            },
+            "matched_flows": 3
+          },
+          "4-1": {
+            "source_sha256": "f770897e6cc3fa45857aee25ef7d3ab39dba39127b5bb813e0e0d48d3b905347",
+            "excerpt_sha256": "a5f8d2f47f9200a15232a5b4954e530c0fba9383d472994de5c6f3b6746cf6cb",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 500
+            },
+            "matched_flows": 84
+          },
+          "21-1": {
+            "source_sha256": "40b6928cedcda03fe5ded8a9994ec007a6d784028f37cbc00bbe3a26a7893023",
+            "excerpt_sha256": "6b3366bc922023a62acf590b74fff3c320dd1fbc5ef14ee224d4dbe24346ad44",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 9,
+              "malicious": 500
+            },
+            "matched_flows": 4
+          },
+          "7-3": {
+            "source_sha256": "a31800a81b634bf834027ccd11c7d0e0f55d06abce3176c5238b703620d12860",
+            "excerpt_sha256": "ea3e1cef91f528d31bb28c6a33e7acc685057f5c76b83048d8a0baa958a95a09",
+            "label_basis": "publisher benign capture",
+            "class_counts": {
+              "benign": 500
+            },
+            "matched_flows": 0
+          }
+        },
+        "clean": {
+          "packets": 1009,
+          "tn": 96,
+          "fp": 413,
+          "fn": 233,
+          "tp": 267,
+          "accuracy": 0.3597621407333994,
+          "false_positive_rate": 0.8113948919449901,
+          "malicious_recall": 0.534,
+          "malicious_f1": 0.45254237288135596
+        },
+        "clean_by_capture": {
+          "21-1": {
+            "packets": 509,
+            "tn": 9,
+            "fp": 0,
+            "fn": 233,
+            "tp": 267,
+            "accuracy": 0.5422396856581533,
+            "false_positive_rate": 0.0,
+            "malicious_recall": 0.534,
+            "malicious_f1": 0.6962190352020861
+          },
+          "7-3": {
+            "packets": 500,
+            "tn": 87,
+            "fp": 413,
+            "fn": 0,
+            "tp": 0,
+            "accuracy": 0.174,
+            "false_positive_rate": 0.826,
+            "malicious_recall": null,
+            "malicious_f1": 0.0
+          }
+        },
+        "conditions": {
+          "delay": {
+            "raw_packets": 1009,
+            "unique_packets_scored": 1009,
+            "feature_changes": 0,
+            "prediction_changes": 0,
+            "paired_clean": {
+              "packets": 1009,
+              "tn": 96,
+              "fp": 413,
+              "fn": 233,
+              "tp": 267,
+              "accuracy": 0.3597621407333994,
+              "false_positive_rate": 0.8113948919449901,
+              "malicious_recall": 0.534,
+              "malicious_f1": 0.45254237288135596
+            },
+            "disturbed": {
+              "packets": 1009,
+              "tn": 96,
+              "fp": 413,
+              "fn": 233,
+              "tp": 267,
+              "accuracy": 0.3597621407333994,
+              "false_positive_rate": 0.8113948919449901,
+              "malicious_recall": 0.534,
+              "malicious_f1": 0.45254237288135596
+            }
+          }
+        }
+      }
+    },
+    {
+      "condition": "length",
+      "command": [
+        "/Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/.venv-presentation/bin/python",
+        "-m",
+        "our_work.scripts.trainandtest",
+        "--model",
+        "author-knn",
+        "--test",
+        "length",
+        "--delay-ms",
+        "100",
+        "--tshark",
+        "/opt/homebrew/bin/tshark",
+        "--output-dir",
+        "/private/tmp/iot-independent-author-knn-zptl_x4d/length"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 8.032,
+      "matches_saved_condition": true,
+      "generated_captures": [
+        "21-1.length.pcap",
+        "7-3.length.pcap"
+      ],
+      "result_sha256": "921c8ace856503c660a0b17bce462b555557bbd25d549800ac96e79dd0929f28",
+      "report": {
+        "design": {
+          "model": "Released trainandtest.py kNN (k=5), new fit",
+          "features": [
+            "DestinationPort",
+            "Length",
+            "FlagValue"
+          ],
+          "flag_encoding": "Six released TCP flag codes, distinct numeric codes for other flags",
+          "train_captures": [
+            "20-1",
+            "4-1"
+          ],
+          "test_captures": [
+            "21-1",
+            "7-3"
+          ],
+          "scikit_learn": "1.2.2",
+          "delay_ms_per_gap": 100.0,
+          "appended_hex": "00",
+          "drop_or_duplicate_every": 10,
+          "replacement_tcp_flags": "R",
+          "split_seed": 8,
+          "training_rows_before_split": 1001,
+          "fitted_rows": 750
+        },
+        "inputs": {
+          "20-1": {
+            "source_sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9",
+            "excerpt_sha256": "02f33c13247fbfd72fe5e428a6fff806b95d9e81fe8cb916f978ac8ba11c1b76",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 1,
+              "malicious": 500
+            },
+            "matched_flows": 3
+          },
+          "4-1": {
+            "source_sha256": "f770897e6cc3fa45857aee25ef7d3ab39dba39127b5bb813e0e0d48d3b905347",
+            "excerpt_sha256": "a5f8d2f47f9200a15232a5b4954e530c0fba9383d472994de5c6f3b6746cf6cb",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 500
+            },
+            "matched_flows": 84
+          },
+          "21-1": {
+            "source_sha256": "40b6928cedcda03fe5ded8a9994ec007a6d784028f37cbc00bbe3a26a7893023",
+            "excerpt_sha256": "6b3366bc922023a62acf590b74fff3c320dd1fbc5ef14ee224d4dbe24346ad44",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 9,
+              "malicious": 500
+            },
+            "matched_flows": 4
+          },
+          "7-3": {
+            "source_sha256": "a31800a81b634bf834027ccd11c7d0e0f55d06abce3176c5238b703620d12860",
+            "excerpt_sha256": "ea3e1cef91f528d31bb28c6a33e7acc685057f5c76b83048d8a0baa958a95a09",
+            "label_basis": "publisher benign capture",
+            "class_counts": {
+              "benign": 500
+            },
+            "matched_flows": 0
+          }
+        },
+        "clean": {
+          "packets": 1009,
+          "tn": 96,
+          "fp": 413,
+          "fn": 233,
+          "tp": 267,
+          "accuracy": 0.3597621407333994,
+          "false_positive_rate": 0.8113948919449901,
+          "malicious_recall": 0.534,
+          "malicious_f1": 0.45254237288135596
+        },
+        "clean_by_capture": {
+          "21-1": {
+            "packets": 509,
+            "tn": 9,
+            "fp": 0,
+            "fn": 233,
+            "tp": 267,
+            "accuracy": 0.5422396856581533,
+            "false_positive_rate": 0.0,
+            "malicious_recall": 0.534,
+            "malicious_f1": 0.6962190352020861
+          },
+          "7-3": {
+            "packets": 500,
+            "tn": 87,
+            "fp": 413,
+            "fn": 0,
+            "tp": 0,
+            "accuracy": 0.174,
+            "false_positive_rate": 0.826,
+            "malicious_recall": null,
+            "malicious_f1": 0.0
+          }
+        },
+        "conditions": {
+          "length": {
+            "raw_packets": 1009,
+            "unique_packets_scored": 1009,
+            "feature_changes": 1009,
+            "prediction_changes": 320,
+            "paired_clean": {
+              "packets": 1009,
+              "tn": 96,
+              "fp": 413,
+              "fn": 233,
+              "tp": 267,
+              "accuracy": 0.3597621407333994,
+              "false_positive_rate": 0.8113948919449901,
+              "malicious_recall": 0.534,
+              "malicious_f1": 0.45254237288135596
+            },
+            "disturbed": {
+              "packets": 1009,
+              "tn": 9,
+              "fp": 500,
+              "fn": 0,
+              "tp": 500,
+              "accuracy": 0.5044598612487612,
+              "false_positive_rate": 0.9823182711198428,
+              "malicious_recall": 1.0,
+              "malicious_f1": 0.6666666666666666
+            }
+          }
+        }
+      }
+    },
+    {
+      "condition": "drop",
+      "command": [
+        "/Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/.venv-presentation/bin/python",
+        "-m",
+        "our_work.scripts.trainandtest",
+        "--model",
+        "author-knn",
+        "--test",
+        "drop",
+        "--delay-ms",
+        "100",
+        "--tshark",
+        "/opt/homebrew/bin/tshark",
+        "--output-dir",
+        "/private/tmp/iot-independent-author-knn-zptl_x4d/drop"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 6.457,
+      "matches_saved_condition": true,
+      "generated_captures": [
+        "21-1.drop.pcap",
+        "7-3.drop.pcap"
+      ],
+      "result_sha256": "596aefd276e38a12e57f4d2b1250207143e5a0eecad286486983efcadfbc8286",
+      "report": {
+        "design": {
+          "model": "Released trainandtest.py kNN (k=5), new fit",
+          "features": [
+            "DestinationPort",
+            "Length",
+            "FlagValue"
+          ],
+          "flag_encoding": "Six released TCP flag codes, distinct numeric codes for other flags",
+          "train_captures": [
+            "20-1",
+            "4-1"
+          ],
+          "test_captures": [
+            "21-1",
+            "7-3"
+          ],
+          "scikit_learn": "1.2.2",
+          "delay_ms_per_gap": 100.0,
+          "appended_hex": "00",
+          "drop_or_duplicate_every": 10,
+          "replacement_tcp_flags": "R",
+          "split_seed": 8,
+          "training_rows_before_split": 1001,
+          "fitted_rows": 750
+        },
+        "inputs": {
+          "20-1": {
+            "source_sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9",
+            "excerpt_sha256": "02f33c13247fbfd72fe5e428a6fff806b95d9e81fe8cb916f978ac8ba11c1b76",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 1,
+              "malicious": 500
+            },
+            "matched_flows": 3
+          },
+          "4-1": {
+            "source_sha256": "f770897e6cc3fa45857aee25ef7d3ab39dba39127b5bb813e0e0d48d3b905347",
+            "excerpt_sha256": "a5f8d2f47f9200a15232a5b4954e530c0fba9383d472994de5c6f3b6746cf6cb",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 500
+            },
+            "matched_flows": 84
+          },
+          "21-1": {
+            "source_sha256": "40b6928cedcda03fe5ded8a9994ec007a6d784028f37cbc00bbe3a26a7893023",
+            "excerpt_sha256": "6b3366bc922023a62acf590b74fff3c320dd1fbc5ef14ee224d4dbe24346ad44",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 9,
+              "malicious": 500
+            },
+            "matched_flows": 4
+          },
+          "7-3": {
+            "source_sha256": "a31800a81b634bf834027ccd11c7d0e0f55d06abce3176c5238b703620d12860",
+            "excerpt_sha256": "ea3e1cef91f528d31bb28c6a33e7acc685057f5c76b83048d8a0baa958a95a09",
+            "label_basis": "publisher benign capture",
+            "class_counts": {
+              "benign": 500
+            },
+            "matched_flows": 0
+          }
+        },
+        "clean": {
+          "packets": 1009,
+          "tn": 96,
+          "fp": 413,
+          "fn": 233,
+          "tp": 267,
+          "accuracy": 0.3597621407333994,
+          "false_positive_rate": 0.8113948919449901,
+          "malicious_recall": 0.534,
+          "malicious_f1": 0.45254237288135596
+        },
+        "clean_by_capture": {
+          "21-1": {
+            "packets": 509,
+            "tn": 9,
+            "fp": 0,
+            "fn": 233,
+            "tp": 267,
+            "accuracy": 0.5422396856581533,
+            "false_positive_rate": 0.0,
+            "malicious_recall": 0.534,
+            "malicious_f1": 0.6962190352020861
+          },
+          "7-3": {
+            "packets": 500,
+            "tn": 87,
+            "fp": 413,
+            "fn": 0,
+            "tp": 0,
+            "accuracy": 0.174,
+            "false_positive_rate": 0.826,
+            "malicious_recall": null,
+            "malicious_f1": 0.0
+          }
+        },
+        "conditions": {
+          "drop": {
+            "raw_packets": 909,
+            "unique_packets_scored": 909,
+            "feature_changes": 0,
+            "prediction_changes": 0,
+            "paired_clean": {
+              "packets": 909,
+              "tn": 86,
+              "fp": 373,
+              "fn": 211,
+              "tp": 239,
+              "accuracy": 0.35753575357535755,
+              "false_positive_rate": 0.8126361655773421,
+              "malicious_recall": 0.5311111111111111,
+              "malicious_f1": 0.4500941619585687
+            },
+            "disturbed": {
+              "packets": 909,
+              "tn": 86,
+              "fp": 373,
+              "fn": 211,
+              "tp": 239,
+              "accuracy": 0.35753575357535755,
+              "false_positive_rate": 0.8126361655773421,
+              "malicious_recall": 0.5311111111111111,
+              "malicious_f1": 0.4500941619585687
+            }
+          }
+        }
+      }
+    },
+    {
+      "condition": "duplicate",
+      "command": [
+        "/Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/.venv-presentation/bin/python",
+        "-m",
+        "our_work.scripts.trainandtest",
+        "--model",
+        "author-knn",
+        "--test",
+        "duplicate",
+        "--delay-ms",
+        "100",
+        "--tshark",
+        "/opt/homebrew/bin/tshark",
+        "--output-dir",
+        "/private/tmp/iot-independent-author-knn-zptl_x4d/duplicate"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 6.586,
+      "matches_saved_condition": true,
+      "generated_captures": [
+        "21-1.duplicate.pcap",
+        "7-3.duplicate.pcap"
+      ],
+      "result_sha256": "2bdd4a57538f3dbd76f3316b41d30cfda386740f19adb852abca37e1f66aa7b2",
+      "report": {
+        "design": {
+          "model": "Released trainandtest.py kNN (k=5), new fit",
+          "features": [
+            "DestinationPort",
+            "Length",
+            "FlagValue"
+          ],
+          "flag_encoding": "Six released TCP flag codes, distinct numeric codes for other flags",
+          "train_captures": [
+            "20-1",
+            "4-1"
+          ],
+          "test_captures": [
+            "21-1",
+            "7-3"
+          ],
+          "scikit_learn": "1.2.2",
+          "delay_ms_per_gap": 100.0,
+          "appended_hex": "00",
+          "drop_or_duplicate_every": 10,
+          "replacement_tcp_flags": "R",
+          "split_seed": 8,
+          "training_rows_before_split": 1001,
+          "fitted_rows": 750
+        },
+        "inputs": {
+          "20-1": {
+            "source_sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9",
+            "excerpt_sha256": "02f33c13247fbfd72fe5e428a6fff806b95d9e81fe8cb916f978ac8ba11c1b76",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 1,
+              "malicious": 500
+            },
+            "matched_flows": 3
+          },
+          "4-1": {
+            "source_sha256": "f770897e6cc3fa45857aee25ef7d3ab39dba39127b5bb813e0e0d48d3b905347",
+            "excerpt_sha256": "a5f8d2f47f9200a15232a5b4954e530c0fba9383d472994de5c6f3b6746cf6cb",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 500
+            },
+            "matched_flows": 84
+          },
+          "21-1": {
+            "source_sha256": "40b6928cedcda03fe5ded8a9994ec007a6d784028f37cbc00bbe3a26a7893023",
+            "excerpt_sha256": "6b3366bc922023a62acf590b74fff3c320dd1fbc5ef14ee224d4dbe24346ad44",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 9,
+              "malicious": 500
+            },
+            "matched_flows": 4
+          },
+          "7-3": {
+            "source_sha256": "a31800a81b634bf834027ccd11c7d0e0f55d06abce3176c5238b703620d12860",
+            "excerpt_sha256": "ea3e1cef91f528d31bb28c6a33e7acc685057f5c76b83048d8a0baa958a95a09",
+            "label_basis": "publisher benign capture",
+            "class_counts": {
+              "benign": 500
+            },
+            "matched_flows": 0
+          }
+        },
+        "clean": {
+          "packets": 1009,
+          "tn": 96,
+          "fp": 413,
+          "fn": 233,
+          "tp": 267,
+          "accuracy": 0.3597621407333994,
+          "false_positive_rate": 0.8113948919449901,
+          "malicious_recall": 0.534,
+          "malicious_f1": 0.45254237288135596
+        },
+        "clean_by_capture": {
+          "21-1": {
+            "packets": 509,
+            "tn": 9,
+            "fp": 0,
+            "fn": 233,
+            "tp": 267,
+            "accuracy": 0.5422396856581533,
+            "false_positive_rate": 0.0,
+            "malicious_recall": 0.534,
+            "malicious_f1": 0.6962190352020861
+          },
+          "7-3": {
+            "packets": 500,
+            "tn": 87,
+            "fp": 413,
+            "fn": 0,
+            "tp": 0,
+            "accuracy": 0.174,
+            "false_positive_rate": 0.826,
+            "malicious_recall": null,
+            "malicious_f1": 0.0
+          }
+        },
+        "conditions": {
+          "duplicate": {
+            "raw_packets": 1109,
+            "unique_packets_scored": 1009,
+            "feature_changes": 0,
+            "prediction_changes": 0,
+            "paired_clean": {
+              "packets": 1009,
+              "tn": 96,
+              "fp": 413,
+              "fn": 233,
+              "tp": 267,
+              "accuracy": 0.3597621407333994,
+              "false_positive_rate": 0.8113948919449901,
+              "malicious_recall": 0.534,
+              "malicious_f1": 0.45254237288135596
+            },
+            "disturbed": {
+              "packets": 1009,
+              "tn": 96,
+              "fp": 413,
+              "fn": 233,
+              "tp": 267,
+              "accuracy": 0.3597621407333994,
+              "false_positive_rate": 0.8113948919449901,
+              "malicious_recall": 0.534,
+              "malicious_f1": 0.45254237288135596
+            }
+          }
+        }
+      }
+    },
+    {
+      "condition": "tcp-flags",
+      "command": [
+        "/Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/.venv-presentation/bin/python",
+        "-m",
+        "our_work.scripts.trainandtest",
+        "--model",
+        "author-knn",
+        "--test",
+        "tcp-flags",
+        "--delay-ms",
+        "100",
+        "--tshark",
+        "/opt/homebrew/bin/tshark",
+        "--output-dir",
+        "/private/tmp/iot-independent-author-knn-zptl_x4d/tcp-flags"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 6.317,
+      "matches_saved_condition": true,
+      "generated_captures": [
+        "21-1.tcp-flags.pcap",
+        "7-3.tcp-flags.pcap"
+      ],
+      "result_sha256": "1ad1681ddc6aeb86905dddd755232127d82565e35755abeed04cdc6e6a265486",
+      "report": {
+        "design": {
+          "model": "Released trainandtest.py kNN (k=5), new fit",
+          "features": [
+            "DestinationPort",
+            "Length",
+            "FlagValue"
+          ],
+          "flag_encoding": "Six released TCP flag codes, distinct numeric codes for other flags",
+          "train_captures": [
+            "20-1",
+            "4-1"
+          ],
+          "test_captures": [
+            "21-1",
+            "7-3"
+          ],
+          "scikit_learn": "1.2.2",
+          "delay_ms_per_gap": 100.0,
+          "appended_hex": "00",
+          "drop_or_duplicate_every": 10,
+          "replacement_tcp_flags": "R",
+          "split_seed": 8,
+          "training_rows_before_split": 1001,
+          "fitted_rows": 750
+        },
+        "inputs": {
+          "20-1": {
+            "source_sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9",
+            "excerpt_sha256": "02f33c13247fbfd72fe5e428a6fff806b95d9e81fe8cb916f978ac8ba11c1b76",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 1,
+              "malicious": 500
+            },
+            "matched_flows": 3
+          },
+          "4-1": {
+            "source_sha256": "f770897e6cc3fa45857aee25ef7d3ab39dba39127b5bb813e0e0d48d3b905347",
+            "excerpt_sha256": "a5f8d2f47f9200a15232a5b4954e530c0fba9383d472994de5c6f3b6746cf6cb",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 500
+            },
+            "matched_flows": 84
+          },
+          "21-1": {
+            "source_sha256": "40b6928cedcda03fe5ded8a9994ec007a6d784028f37cbc00bbe3a26a7893023",
+            "excerpt_sha256": "6b3366bc922023a62acf590b74fff3c320dd1fbc5ef14ee224d4dbe24346ad44",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 9,
+              "malicious": 500
+            },
+            "matched_flows": 4
+          },
+          "7-3": {
+            "source_sha256": "a31800a81b634bf834027ccd11c7d0e0f55d06abce3176c5238b703620d12860",
+            "excerpt_sha256": "ea3e1cef91f528d31bb28c6a33e7acc685057f5c76b83048d8a0baa958a95a09",
+            "label_basis": "publisher benign capture",
+            "class_counts": {
+              "benign": 500
+            },
+            "matched_flows": 0
+          }
+        },
+        "clean": {
+          "packets": 1009,
+          "tn": 96,
+          "fp": 413,
+          "fn": 233,
+          "tp": 267,
+          "accuracy": 0.3597621407333994,
+          "false_positive_rate": 0.8113948919449901,
+          "malicious_recall": 0.534,
+          "malicious_f1": 0.45254237288135596
+        },
+        "clean_by_capture": {
+          "21-1": {
+            "packets": 509,
+            "tn": 9,
+            "fp": 0,
+            "fn": 233,
+            "tp": 267,
+            "accuracy": 0.5422396856581533,
+            "false_positive_rate": 0.0,
+            "malicious_recall": 0.534,
+            "malicious_f1": 0.6962190352020861
+          },
+          "7-3": {
+            "packets": 500,
+            "tn": 87,
+            "fp": 413,
+            "fn": 0,
+            "tp": 0,
+            "accuracy": 0.174,
+            "false_positive_rate": 0.826,
+            "malicious_recall": null,
+            "malicious_f1": 0.0
+          }
+        },
+        "conditions": {
+          "tcp-flags": {
+            "raw_packets": 1009,
+            "unique_packets_scored": 1009,
+            "feature_changes": 1009,
+            "prediction_changes": 0,
+            "paired_clean": {
+              "packets": 1009,
+              "tn": 96,
+              "fp": 413,
+              "fn": 233,
+              "tp": 267,
+              "accuracy": 0.3597621407333994,
+              "false_positive_rate": 0.8113948919449901,
+              "malicious_recall": 0.534,
+              "malicious_f1": 0.45254237288135596
+            },
+            "disturbed": {
+              "packets": 1009,
+              "tn": 96,
+              "fp": 413,
+              "fn": 233,
+              "tp": 267,
+              "accuracy": 0.3597621407333994,
+              "false_positive_rate": 0.8113948919449901,
+              "malicious_recall": 0.534,
+              "malicious_f1": 0.45254237288135596
+            }
+          }
+        }
+      }
+    },
+    {
+      "condition": "combined-all",
+      "command": [
+        "/Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/.venv-presentation/bin/python",
+        "-m",
+        "our_work.scripts.trainandtest",
+        "--model",
+        "author-knn",
+        "--test",
+        "combined-all",
+        "--delay-ms",
+        "100",
+        "--tshark",
+        "/opt/homebrew/bin/tshark",
+        "--output-dir",
+        "/private/tmp/iot-independent-author-knn-zptl_x4d/combined-all"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 6.81,
+      "matches_saved_condition": true,
+      "generated_captures": [
+        "21-1.combined-all.pcap",
+        "7-3.combined-all.pcap"
+      ],
+      "result_sha256": "817be1ce5c7f7e441111ff7f9faa4225e93667304bd4b1bd2fc75aa0be3d79aa",
+      "report": {
+        "design": {
+          "model": "Released trainandtest.py kNN (k=5), new fit",
+          "features": [
+            "DestinationPort",
+            "Length",
+            "FlagValue"
+          ],
+          "flag_encoding": "Six released TCP flag codes, distinct numeric codes for other flags",
+          "train_captures": [
+            "20-1",
+            "4-1"
+          ],
+          "test_captures": [
+            "21-1",
+            "7-3"
+          ],
+          "scikit_learn": "1.2.2",
+          "delay_ms_per_gap": 100.0,
+          "appended_hex": "00",
+          "drop_or_duplicate_every": 10,
+          "replacement_tcp_flags": "R",
+          "split_seed": 8,
+          "training_rows_before_split": 1001,
+          "fitted_rows": 750
+        },
+        "inputs": {
+          "20-1": {
+            "source_sha256": "4d0a00c33a4bf11228158baddd47c38f702731ea8d75ef1201061fc8bbd878b9",
+            "excerpt_sha256": "02f33c13247fbfd72fe5e428a6fff806b95d9e81fe8cb916f978ac8ba11c1b76",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 1,
+              "malicious": 500
+            },
+            "matched_flows": 3
+          },
+          "4-1": {
+            "source_sha256": "f770897e6cc3fa45857aee25ef7d3ab39dba39127b5bb813e0e0d48d3b905347",
+            "excerpt_sha256": "a5f8d2f47f9200a15232a5b4954e530c0fba9383d472994de5c6f3b6746cf6cb",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 500
+            },
+            "matched_flows": 84
+          },
+          "21-1": {
+            "source_sha256": "40b6928cedcda03fe5ded8a9994ec007a6d784028f37cbc00bbe3a26a7893023",
+            "excerpt_sha256": "6b3366bc922023a62acf590b74fff3c320dd1fbc5ef14ee224d4dbe24346ad44",
+            "label_basis": "Zeek flow match",
+            "class_counts": {
+              "benign": 9,
+              "malicious": 500
+            },
+            "matched_flows": 4
+          },
+          "7-3": {
+            "source_sha256": "a31800a81b634bf834027ccd11c7d0e0f55d06abce3176c5238b703620d12860",
+            "excerpt_sha256": "ea3e1cef91f528d31bb28c6a33e7acc685057f5c76b83048d8a0baa958a95a09",
+            "label_basis": "publisher benign capture",
+            "class_counts": {
+              "benign": 500
+            },
+            "matched_flows": 0
+          }
+        },
+        "clean": {
+          "packets": 1009,
+          "tn": 96,
+          "fp": 413,
+          "fn": 233,
+          "tp": 267,
+          "accuracy": 0.3597621407333994,
+          "false_positive_rate": 0.8113948919449901,
+          "malicious_recall": 0.534,
+          "malicious_f1": 0.45254237288135596
+        },
+        "clean_by_capture": {
+          "21-1": {
+            "packets": 509,
+            "tn": 9,
+            "fp": 0,
+            "fn": 233,
+            "tp": 267,
+            "accuracy": 0.5422396856581533,
+            "false_positive_rate": 0.0,
+            "malicious_recall": 0.534,
+            "malicious_f1": 0.6962190352020861
+          },
+          "7-3": {
+            "packets": 500,
+            "tn": 87,
+            "fp": 413,
+            "fn": 0,
+            "tp": 0,
+            "accuracy": 0.174,
+            "false_positive_rate": 0.826,
+            "malicious_recall": null,
+            "malicious_f1": 0.0
+          }
+        },
+        "conditions": {
+          "combined-all": {
+            "raw_packets": 999,
+            "unique_packets_scored": 909,
+            "feature_changes": 909,
+            "prediction_changes": 288,
+            "paired_clean": {
+              "packets": 909,
+              "tn": 86,
+              "fp": 373,
+              "fn": 211,
+              "tp": 239,
+              "accuracy": 0.35753575357535755,
+              "false_positive_rate": 0.8126361655773421,
+              "malicious_recall": 0.5311111111111111,
+              "malicious_f1": 0.4500941619585687
+            },
+            "disturbed": {
+              "packets": 909,
+              "tn": 9,
+              "fp": 450,
+              "fn": 0,
+              "tp": 450,
+              "accuracy": 0.504950495049505,
+              "false_positive_rate": 0.9803921568627451,
+              "malicious_recall": 1.0,
+              "malicious_f1": 0.6666666666666666
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -8,7 +8,7 @@ Start with [what we did and found](FINAL_REPORT.md). This folder contains Group
 | --- | --- |
 | [FINAL_REPORT.md](FINAL_REPORT.md) | Final demo, results, course links, limitations and team checklist |
 | [data/iot23/](data/iot23/README.md) | Bundled PCAP excerpts and label provenance |
-| [scripts/trainandtest.py](scripts/trainandtest.py) | Fits a fixed 5-NN model and compares held-out clean and disturbed captures |
+| [scripts/trainandtest.py](scripts/trainandtest.py) | Runs five independent edits or one all-five combination with fixed kNN or Random Forest models |
 | [scripts/prepare_iot23.py](scripts/prepare_iot23.py) | Extracts release-compatible fields and builds documented excerpts |
 | [RESEARCH_PROGRESS.md](RESEARCH_PROGRESS.md) | Current milestone, evidence, decisions, session history, and exact next step |
 | [SCAPY_RESEARCH_OPTIONS.md](SCAPY_RESEARCH_OPTIONS.md) | Original experiment plan, traffic edits, and how the final study differed |
@@ -20,11 +20,11 @@ Start with [what we did and found](FINAL_REPORT.md). This folder contains Group
 | `scripts/verify_hardware_imports.py` | Imports and API names only; no device communication |
 | `verification/` | Saved evidence from checks, plus original-file provenance |
 | [pcap_extraction.ipynb](pcap_extraction.ipynb) | Exports one capture to the released preprocessor's six CSV columns |
-| `scripts/pcap_modifier.py` | Creates separate PCAP copies for five controlled traffic tests |
+| `scripts/pcap_modifier.py` | Creates independent edits and a combined-all copy with original packet IDs |
 | `scripts/verify_disturbances.py` | Checks the five edits by comparing each output to its clean source; not an anomaly detector |
 | `scripts/baseline_signature_detector.py` | Prototype that compares a PCAP with one clean reference and flags changed signature features |
 | `scripts/run_demo.py` | One-command runner that creates the five variants, checks them, and saves a results report |
-| `tests/test_pcap_modifier.py` | Tests the five edits on small synthetic packets |
+| `tests/test_pcap_modifier.py` | Tests the edits and saved-file packet mapping after combining all five |
 | `tests/test_baseline_signature_detector.py` | Checks the prototype against clean input and five known changes |
 | `tests/test_run_demo.py` | Checks the one-command demo from input PCAP through saved result report |
 | `outputs/pcap_disturbances/` | Default output directory; generated captures/manifests are ignored by Git |
@@ -34,6 +34,14 @@ predictions on clean and edited traffic using one fixed model trained on
 labeled IoT-23 captures. It also tests how predictions change on one unlabeled
 recording from the authors. The [pipeline audit](ORIGINAL_PIPELINE_AUDIT.md)
 explains why we could not run the original fitted detector.
+
+The final six-condition comparison is complete for the documented adapted
+scope. It uses the authors' kNN training script and rebuilt forest with new fits
+on labeled IoT-23 traffic. Rojan confirmed review of the reported results on
+November 22. [Detection tables and remaining course actions](FINAL_REPORT.md#completion-and-verification)
+are in the final report. Use [the saved single-test and six-test commands](../README.md#run-one-test-or-all-five-combined)
+to run the model evaluation, and [the local results page](presentation/local_results.html)
+to display the reports.
 
 The Govee reference demo below is a separate, smaller check. It confirms that
 the five file edits are visible when compared with one reference capture.
@@ -94,3 +102,13 @@ Coding assistants should read [AI_README.md](../AI_README.md) and the root
 [AGENTS.md](../AGENTS.md), then update the progress snapshot and history after
 substantive work. The AI audit records course verification; the progress log
 records the research work itself.
+
+## Final reading and team verification update
+
+On November 22, Rojan explicitly confirmed reading all updated report and
+documentation wording. His final reading/review is complete. Codex then ran
+all five tests separately and the all-five combination for each model; all
+12 commands matched saved evidence and all 11 unit tests passed. Existing
+verification by other members is preserved. Another teammate's independent
+review of the new execution record remains pending. [Team verification status](../AI_AUDIT.md#team-verification-status)
+records the current scope and named checks.

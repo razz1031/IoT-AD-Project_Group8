@@ -3,12 +3,13 @@
 Group 8 · CS 4371 Computer System Security · Fall 2026
 
 We tested how a fixed detector responds to edits in recorded IoT traffic. We
-compared clean packets with five individual edits and, in a follow-up, applied
-padding and TCP reset to the same packets. Each model classified packets as
+compared clean packets with five individual edits and a sixth condition applying
+all five edits to the same recording. We also retained the earlier comparison
+that combined padding and TCP reset. Each model classified packets as
 benign or malicious using the first TCP port, the full frame length, and the
 TCP flags.
 
-[Baseline demo slides and speaker notes](presentation/Group_8_IoT_AD_Final_Demo.pptx) ·
+[Earlier baseline slides and speaker notes](presentation/Group_8_IoT_AD_Final_Demo.pptx) ·
 [Research history](RESEARCH_PROGRESS.md) · [AI verification log](../AI_AUDIT.md)
 
 ## What we did
@@ -46,6 +47,28 @@ its predictions matched our runner on all 1,009 clean packets and all 1,009 TCP
 reset packets. [Validation check](verification/author-validation-check.json) ·
 [Run the follow-up](../README.md#run-the-released-code-follow-up)
 
+### How the final study relates to the proposal
+
+Task 2 asked how IoT-AD handles delayed or disturbed traffic. Task 3 proposed
+editing recorded PCAP files and comparing original and modified traffic through
+the same detection process. We completed that comparison for five individual
+edits and one all-five combination, keeping each fitted classifier fixed.
+
+The data and model required an adaptation. The original prepared training CSV,
+fitted validation model, and trusted labels for the author recording were
+unavailable. We therefore measured accuracy on labeled IoT-23 excerpts using
+new fits of the released packet methods. We also measured prediction changes
+on the original author recording. This answers the traffic-sensitivity question
+for the tested packet classifiers. The paper's original accuracy, complete
+framework, and fitted model remain unreproduced.
+
+The proposal's checks included small controlled samples and Wireshark review.
+Rojan ran the individual model demonstrations and the 10-test suite, previously
+checked the extraction notebook and paired captures in Wireshark, and confirmed
+his review of the displayed findings on November 22. Codex ran the new six-test
+suites and the current 11-test suite. Rojan's confirmation records review of
+those reported outputs. [Verification record](../AI_AUDIT.md#log)
+
 ## Task 4 · Demo and evidence
 
 ### What we found
@@ -75,6 +98,41 @@ The last three columns count predictions that changed on the labeled set.
 | Drop every 10th frame | 909 | 0 | 0 | 0 |
 | Repeat every 10th frame | 1,009 | 0 | 0 | 0 |
 | Set TCP flags to RST | 1,009 | 0 | 0 | 24 |
+
+### Detection counts for the final six tests
+
+Each count below comes from the saved six-condition reports. The denominator
+for malicious packets is 500 in the full set and 450 after dropping. False
+alarms are counted among 509 benign packets, or 459 after dropping. Duplicated
+frames are scored once per source packet.
+
+**kNN trained by the authors’ script**
+
+| Condition | Malicious caught | Malicious missed | Benign falsely flagged | Accuracy | Predictions changed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 100 ms delay | 267 / 500 | 233 | 413 / 509 | 36.0% | 0 |
+| One-byte padding | 500 / 500 | 0 | 500 / 509 | 50.4% | 320 |
+| Drop every tenth frame | 239 / 450 | 211 | 373 / 459 | 35.8% | 0 |
+| Duplicate every tenth frame | 267 / 500 | 233 | 413 / 509 | 36.0% | 0 |
+| TCP flags set to RST | 267 / 500 | 233 | 413 / 509 | 36.0% | 0 |
+| All five edits together | 450 / 450 | 0 | 450 / 459 | 50.5% | 288 |
+
+**Rebuilt Random Forest**
+
+| Condition | Malicious caught | Malicious missed | Benign falsely flagged | Accuracy | Predictions changed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 100 ms delay | 499 / 500 | 1 | 238 / 509 | 76.3% | 0 |
+| One-byte padding | 499 / 500 | 1 | 238 / 509 | 76.3% | 0 |
+| Drop every tenth frame | 449 / 450 | 1 | 212 / 459 | 76.6% | 0 |
+| Duplicate every tenth frame | 499 / 500 | 1 | 238 / 509 | 76.3% | 0 |
+| TCP flags set to RST | 475 / 500 | 25 | 238 / 509 | 73.9% | 24 |
+| All five edits together | 429 / 450 | 21 | 212 / 459 | 74.4% | 20 |
+
+For dropping and the all-five condition, prediction changes are measured
+against the clean versions of the same surviving packets. A smaller raw count
+of changes can reflect a smaller comparison set.
+[Saved kNN report](verification/all-five-author-knn.json) ·
+[Saved forest report](verification/all-five-author-random-forest.json)
 
 Padding and reset each changed a model input on all 1,009 labeled frames.
 Padding raised accuracy for the kNN trained by the authors’ script from 36.0%
@@ -120,7 +178,53 @@ same per-packet decisions, including 233 changed kNN predictions in Torii and
 [Combined kNN results](verification/combined-edit-author-knn.json) ·
 [Combined forest results](verification/combined-edit-author-random-forest.json)
 
+### What happened when we combined all five edits?
+
+On November 22 we ran the five edits separately and added a sixth condition
+with all five on the same recording. We applied delay, padding, RST, dropping,
+then duplication. The five separate conditions matched the saved follow-up
+results. The combined condition left 909 distinct source packets, including
+450 labeled malicious and 459 benign packets. Duplicating every tenth surviving
+frame produced 999 stored frames. We scored each surviving source packet once.
+
+On this same surviving set, the kNN caught 239 of 450 malicious packets before
+the edits and 450 afterward. False alarms increased from 373 to 450 of 459
+benign packets. In total, 288 paired predictions changed. The forest caught
+449 of 450 malicious packets before the edits and 429 afterward. Its false
+alarms stayed at 212 of 459 benign packets, and 20 predictions changed.
+These counts use the surviving set for both sides of the comparison.
+
+This tests one combination and order at the configured settings. The lower
+absolute prediction-change counts than the padding-plus-RST run involve a
+smaller packet set after dropping. [Six-condition kNN results](verification/all-five-author-knn.json)
+and [forest results](verification/all-five-author-random-forest.json) record
+the measurements. A regression check verifies the saved combined capture's
+packet lengths, flags, timestamps, duplicates, and original packet IDs.
+
 ### Reproduce the results
+
+The final presentation uses the two six-condition reports. From the project
+root, these commands regenerate them and print detection counts for each edit:
+
+```bash
+.venv-presentation/bin/python -m our_work.scripts.trainandtest \
+  --model author-knn --include-combined-all \
+  --tshark /opt/homebrew/bin/tshark \
+  --output-dir our_work/outputs/presentation-knn --overwrite
+.venv-presentation/bin/python -m our_work.scripts.trainandtest \
+  --model author-random-forest --include-combined-all \
+  --tshark /opt/homebrew/bin/tshark \
+  --output-dir our_work/outputs/presentation-forest --overwrite
+cmp our_work/outputs/presentation-knn/results.json our_work/verification/all-five-author-knn.json
+cmp our_work/outputs/presentation-forest/results.json our_work/verification/all-five-author-random-forest.json
+```
+
+These paths use the local presentation environment and Homebrew TShark.
+[Portable setup and local webpage instructions](../README.md#run-one-test-or-all-five-combined)
+explain installation and single-condition commands. Both generated result JSONs
+currently match the saved reports. The current suite contains 11 passing tests.
+
+The earlier first-fit baseline remains reproducible with the following command.
 
 From the repository root, after installing the dependencies and TShark, run
 the baseline comparison and check the output against the saved report.
@@ -136,7 +240,7 @@ python -m unittest discover -s our_work/tests -v
 Use a fresh output directory or pass `--overwrite`. To run only the labeled
 study, omit `--unlabeled-capture` and its filename and compare with
 `verification/paired-study-results.json`. The saved baseline matched the rerun
-exactly, and all 10 automated tests passed. The separate Govee demo confirmed
+exactly, and the 10 tests available at that stage passed. The separate Govee demo confirmed
 that the five edits were visible against one 207-packet reference.
 [Labeled-only results](verification/paired-study-results.json) ·
 [Run the combined edit](../README.md#test-padding-and-tcp-reset-together)
@@ -158,6 +262,14 @@ kNN catch more malicious packets at the cost of many more false alarms. Reset
 made the forest miss more malicious packets. For a smart-home gateway, both
 kinds of errors matter if an alert can lead to a device being isolated.
 
+The work connects to the course's network stack and intrusion-detection topics.
+RST changes a TCP transport header, padding changes the packet size seen by the
+classifier, and delay, drops, and duplicates change the timing or delivery
+pattern. The false alarms show why an alert needs careful interpretation before
+a smart-home controller blocks a device. The same comparison can inform packet
+filtering at an IoT gateway. We measured recorded-file classification and did
+not measure live gateway behavior.
+
 We tested recorded traffic from two labeled captures and one malware family.
 Many packets share connections, and the Somfy excerpt has one TCP stream.
 The results describe these captures and settings. The experiment did not cover
@@ -176,14 +288,36 @@ old length. After the fix, it saw the extra byte on all 1,009 labeled frames.
 A test now checks the frame length after saving and reopening a capture.
 [Audit entry #12](../AI_AUDIT.md#log)
 
-## Team completion checklist
+## Completion and verification
 
-- [x] Review the notebook output and check the combined capture in Wireshark.
-  Rojan Regmi confirmed both on November 7. [AI audit](../AI_AUDIT.md#log)
-- [ ] Rerun the demo, compare the predictions with the saved results, and record
-  who verified them. [AI audit](../AI_AUDIT.md)
-- [ ] Read and verify the two citation relationships. The later preprint uses
-  the original IoT-AD traces for a new privacy experiment. [Research references](../README.md#research-references)
-- [ ] Confirm submission of the separate one-page proposal PDF and the
-  human-written Quanta article. The filled proposal was available here.
-- [ ] Present Tasks 4–6, submit the reviewed repo, and complete peer feedback.
+The implemented traffic-sensitivity study and this report are complete for the
+adapted scope described above. Rojan Regmi confirmed his review of the reported
+findings and local presentation results on November 22, 2026. The new all-five
+runs and 11-test checks were executed by Codex. The audit records which checks
+Rojan ran himself and which reported outputs he reviewed. He subsequently
+confirmed that he had read the updated report and documentation, completing
+his final wording review. The later 12 independent condition reruns were
+executed by Codex and matched the archived results. Another teammate's review
+of that execution record remains to be recorded. [Team verification status](../AI_AUDIT.md#team-verification-status)
+
+- [x] Implement and evaluate the five independent edits with fixed models.
+- [x] Apply all five edits to one copy and compare surviving packets fairly.
+- [x] Save detection counts, false alarms, settings, label provenance, and commands.
+- [x] Complete Rojan's final reading and review of the updated report and documents.
+- [x] Rerun each of the six conditions independently for both models and retain
+  the commands, JSON comparisons, and test logs. Executed by Codex.
+- [ ] Record another teammate's independent verification of the final rerun evidence.
+- [x] Record Rojan's local runs, earlier notebook/Wireshark checks, and confirmed
+  review of the reported results. [AI audit](../AI_AUDIT.md)
+- [x] Record Raj's literature review in audit entries 10 and 14. The later paper
+  reuses IoT-AD recordings for privacy research. [References](../README.md#research-references)
+- [ ] Update/rehearse the presentation using the final six-condition results.
+  The linked baseline slides predate the all-five experiment.
+- [ ] Commit and push the reviewed code, report, saved evidence, and audit.
+- [ ] Confirm submission of the proposal PDF and human-written Quanta article,
+  deliver the presentation, submit the final repository, and complete peer feedback.
+
+The completed experiments establish the behavior of these fitted packet models
+on the stated recordings. Exact reproduction of the original published system
+remains limited by the missing artifacts. The report documents that adaptation
+for assessment alongside the original proposal.

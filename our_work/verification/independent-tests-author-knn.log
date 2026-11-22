@@ -1,0 +1,58 @@
+$ /Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/.venv-presentation/bin/python -m our_work.scripts.trainandtest --model author-knn --test delay --delay-ms 100 --tshark /opt/homebrew/bin/tshark --output-dir /private/tmp/iot-independent-author-knn-zptl_x4d/delay
+delay: 509 -> 509 packets; changed 508; skipped 0; saved /private/tmp/iot-independent-author-knn-zptl_x4d/delay/21-1.delay.pcap
+delay: 500 -> 500 packets; changed 499; skipped 0; saved /private/tmp/iot-independent-author-knn-zptl_x4d/delay/7-3.delay.pcap
+Model: Released trainandtest.py kNN (k=5), new fit
+delay: 0 prediction changes over 1009 paired packets
+  Original: caught 267 of 500 malicious packets; missed 233; false alarms 413
+  Edited: caught 267 of 500 malicious packets; missed 233; false alarms 413
+Report: /private/tmp/iot-independent-author-knn-zptl_x4d/delay/results.json
+
+
+$ /Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/.venv-presentation/bin/python -m our_work.scripts.trainandtest --model author-knn --test length --delay-ms 100 --tshark /opt/homebrew/bin/tshark --output-dir /private/tmp/iot-independent-author-knn-zptl_x4d/length
+length: 509 -> 509 packets; changed 509; skipped 0; saved /private/tmp/iot-independent-author-knn-zptl_x4d/length/21-1.length.pcap
+length: 500 -> 500 packets; changed 500; skipped 0; saved /private/tmp/iot-independent-author-knn-zptl_x4d/length/7-3.length.pcap
+Model: Released trainandtest.py kNN (k=5), new fit
+length: 320 prediction changes over 1009 paired packets
+  Original: caught 267 of 500 malicious packets; missed 233; false alarms 413
+  Edited: caught 500 of 500 malicious packets; missed 0; false alarms 500
+Report: /private/tmp/iot-independent-author-knn-zptl_x4d/length/results.json
+
+
+$ /Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/.venv-presentation/bin/python -m our_work.scripts.trainandtest --model author-knn --test drop --delay-ms 100 --tshark /opt/homebrew/bin/tshark --output-dir /private/tmp/iot-independent-author-knn-zptl_x4d/drop
+drop: 509 -> 459 packets; changed 50; skipped 0; saved /private/tmp/iot-independent-author-knn-zptl_x4d/drop/21-1.drop.pcap
+drop: 500 -> 450 packets; changed 50; skipped 0; saved /private/tmp/iot-independent-author-knn-zptl_x4d/drop/7-3.drop.pcap
+Model: Released trainandtest.py kNN (k=5), new fit
+drop: 0 prediction changes over 909 paired packets
+  Original: caught 239 of 450 malicious packets; missed 211; false alarms 373
+  Edited: caught 239 of 450 malicious packets; missed 211; false alarms 373
+Report: /private/tmp/iot-independent-author-knn-zptl_x4d/drop/results.json
+
+
+$ /Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/.venv-presentation/bin/python -m our_work.scripts.trainandtest --model author-knn --test duplicate --delay-ms 100 --tshark /opt/homebrew/bin/tshark --output-dir /private/tmp/iot-independent-author-knn-zptl_x4d/duplicate
+duplicate: 509 -> 559 packets; changed 50; skipped 0; saved /private/tmp/iot-independent-author-knn-zptl_x4d/duplicate/21-1.duplicate.pcap
+duplicate: 500 -> 550 packets; changed 50; skipped 0; saved /private/tmp/iot-independent-author-knn-zptl_x4d/duplicate/7-3.duplicate.pcap
+Model: Released trainandtest.py kNN (k=5), new fit
+duplicate: 0 prediction changes over 1009 paired packets
+  Original: caught 267 of 500 malicious packets; missed 233; false alarms 413
+  Edited: caught 267 of 500 malicious packets; missed 233; false alarms 413
+Report: /private/tmp/iot-independent-author-knn-zptl_x4d/duplicate/results.json
+
+
+$ /Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/.venv-presentation/bin/python -m our_work.scripts.trainandtest --model author-knn --test tcp-flags --delay-ms 100 --tshark /opt/homebrew/bin/tshark --output-dir /private/tmp/iot-independent-author-knn-zptl_x4d/tcp-flags
+tcp-flags: 509 -> 509 packets; changed 509; skipped 0; saved /private/tmp/iot-independent-author-knn-zptl_x4d/tcp-flags/21-1.tcp-flags.pcap
+tcp-flags: 500 -> 500 packets; changed 500; skipped 0; saved /private/tmp/iot-independent-author-knn-zptl_x4d/tcp-flags/7-3.tcp-flags.pcap
+Model: Released trainandtest.py kNN (k=5), new fit
+tcp-flags: 0 prediction changes over 1009 paired packets
+  Original: caught 267 of 500 malicious packets; missed 233; false alarms 413
+  Edited: caught 267 of 500 malicious packets; missed 233; false alarms 413
+Report: /private/tmp/iot-independent-author-knn-zptl_x4d/tcp-flags/results.json
+
+
+$ /Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/.venv-presentation/bin/python -m our_work.scripts.trainandtest --model author-knn --test combined-all --delay-ms 100 --tshark /opt/homebrew/bin/tshark --output-dir /private/tmp/iot-independent-author-knn-zptl_x4d/combined-all
+combined-all: 509 -> 504 packets; changed 509; skipped 0; saved /private/tmp/iot-independent-author-knn-zptl_x4d/combined-all/21-1.combined-all.pcap
+combined-all: 500 -> 495 packets; changed 500; skipped 0; saved /private/tmp/iot-independent-author-knn-zptl_x4d/combined-all/7-3.combined-all.pcap
+Model: Released trainandtest.py kNN (k=5), new fit
+combined-all: 288 prediction changes over 909 paired packets
+  Original: caught 239 of 450 malicious packets; missed 211; false alarms 373
+  Edited: caught 450 of 450 malicious packets; missed 0; false alarms 450
+Report: /private/tmp/iot-independent-author-knn-zptl_x4d/combined-all/results.json

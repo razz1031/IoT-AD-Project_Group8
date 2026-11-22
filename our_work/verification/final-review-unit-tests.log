@@ -1,0 +1,41 @@
+test_clean_reference_has_no_alert (test_baseline_signature_detector.BaselineSignatureDetectorTests) ... WARNING: getmacbyip failed on No /dev/bpf handle is available !
+WARNING: MAC address to reach destination not found. Using broadcast.
+WARNING: getmacbyip failed on No /dev/bpf handle is available !
+WARNING: MAC address to reach destination not found. Using broadcast.
+WARNING: more getmacbyip failed on No /dev/bpf handle is available !
+WARNING: more MAC address to reach destination not found. Using broadcast.
+ok
+test_detects_all_five_controlled_changes (test_baseline_signature_detector.BaselineSignatureDetectorTests) ... ok
+test_all_writes_five_independent_outputs_and_manifests (test_pcap_modifier.PcapModifierTests) ... ok
+test_combined_all_tracks_original_packets_after_drop_and_duplicate (test_pcap_modifier.PcapModifierTests) ... ok
+test_delay_adds_to_each_interpacket_gap_and_preserves_source (test_pcap_modifier.PcapModifierTests) ... ok
+test_duplicate_every_nth_packet (test_pcap_modifier.PcapModifierTests) ... ok
+test_length_appends_bytes_and_leaves_source_unchanged (test_pcap_modifier.PcapModifierTests) ... ok
+test_payload_append_updates_pcap_wire_length (test_pcap_modifier.PcapModifierTests) ... ok
+test_remove_every_nth_packet (test_pcap_modifier.PcapModifierTests) ... ok
+test_tcp_flags_change_only_tcp_packets (test_pcap_modifier.PcapModifierTests) ... ok
+test_one_command_generates_and_flags_all_five_variants (test_run_demo.RunDemoTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.827s
+
+OK
+delay: 3 -> 3 packets; changed 2; skipped 0; saved /var/folders/l3/vv7hss955gv0p96gtsc1p_1c0000gn/T/tmpt1i5b6d_/out/tiny.delay.pcap
+length: 3 -> 3 packets; changed 3; skipped 0; saved /var/folders/l3/vv7hss955gv0p96gtsc1p_1c0000gn/T/tmpt1i5b6d_/out/tiny.length.pcap
+drop: 3 -> 2 packets; changed 1; skipped 0; saved /var/folders/l3/vv7hss955gv0p96gtsc1p_1c0000gn/T/tmpt1i5b6d_/out/tiny.drop.pcap
+duplicate: 3 -> 4 packets; changed 1; skipped 0; saved /var/folders/l3/vv7hss955gv0p96gtsc1p_1c0000gn/T/tmpt1i5b6d_/out/tiny.duplicate.pcap
+tcp-flags: 3 -> 3 packets; changed 2; skipped 1; saved /var/folders/l3/vv7hss955gv0p96gtsc1p_1c0000gn/T/tmpt1i5b6d_/out/tiny.tcp-flags.pcap
+combined-all: 3 -> 3 packets; changed 3; skipped 0; saved /var/folders/l3/vv7hss955gv0p96gtsc1p_1c0000gn/T/tmpn_g4f9_r/out/tiny.combined-all.pcap
+delay: 3 -> 3 packets; changed 2; skipped 0; saved /var/folders/l3/vv7hss955gv0p96gtsc1p_1c0000gn/T/tmp591p1p3c/variants/clean.delay.pcap
+length: 3 -> 3 packets; changed 3; skipped 0; saved /var/folders/l3/vv7hss955gv0p96gtsc1p_1c0000gn/T/tmp591p1p3c/variants/clean.length.pcap
+drop: 3 -> 2 packets; changed 1; skipped 0; saved /var/folders/l3/vv7hss955gv0p96gtsc1p_1c0000gn/T/tmp591p1p3c/variants/clean.drop.pcap
+duplicate: 3 -> 4 packets; changed 1; skipped 0; saved /var/folders/l3/vv7hss955gv0p96gtsc1p_1c0000gn/T/tmp591p1p3c/variants/clean.duplicate.pcap
+tcp-flags: 3 -> 3 packets; changed 2; skipped 1; saved /var/folders/l3/vv7hss955gv0p96gtsc1p_1c0000gn/T/tmp591p1p3c/variants/clean.tcp-flags.pcap
+PASS clean reference: no alert
+PASS delay: inter_packet_timing_changed
+PASS length: packet_length_pattern_changed
+PASS drop: packets_removed_or_missing
+PASS duplicate: packets_duplicated_or_replayed
+PASS tcp-flags: tcp_flag_pattern_changed
+report: /var/folders/l3/vv7hss955gv0p96gtsc1p_1c0000gn/T/tmp591p1p3c/results.json
+scope: controlled changes against one clean reference; not attack accuracy

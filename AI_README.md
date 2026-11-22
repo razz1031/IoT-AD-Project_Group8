@@ -3,7 +3,7 @@
 Use this guide to understand the project before making changes. The live research
 state belongs in [our_work/RESEARCH_PROGRESS.md](our_work/RESEARCH_PROGRESS.md);
 this file records stable scope, decisions, and working rules. Last reviewed:
-November 7, 2026. Recheck current files and Git rather than assuming this snapshot
+November 22, 2026. Recheck current files and Git rather than assuming this snapshot
 is still current.
 
 ## Read first
@@ -37,13 +37,21 @@ The user's pasted proposal defines the main research question:
 **How do controlled traffic delays and disturbances affect the released IoT-AD
 implementation's anomaly detection performance?**
 
-The final study kept the model fixed and edited copies of the same recordings.
-The release lacked the prepared CSV and fitted validation model, so the study
-trained a five-nearest-neighbor replacement using the released packet fields
-and separate IoT-23 captures. It also ran the same fit on one unlabeled
-author recording. See [the final report](our_work/FINAL_REPORT.md) for results
-and the distinction between prediction changes and accuracy.
+The final study keeps each fitted model fixed and edits copies of held-out
+recordings. It evaluates five individual edits and one all-five combination
+with kNN trained by the authors' script and a rebuilt Random Forest. The order
+for the combined condition is delay, padding, RST, dropping, then duplication.
+Original packet IDs keep comparisons aligned after dropping and duplication.
+The earlier first kNN fit and two-edit follow-up remain as historical evidence.
 
+The experiment and report are complete for the adapted scope. Missing original
+training artifacts required new fits on labeled IoT-23 captures. The original
+author recording supplies a separate prediction-sensitivity check. The full
+published system remains unreproduced. Rojan confirmed review of the reported
+findings on November 22. His own individual runs and previous notebook/Wireshark
+checks are recorded separately from Codex's six-condition execution. Resume
+from the final presentation/submission checklist rather than reopening the
+completed experiment without a new research question.
 The AI suggestion to make a new timing detector the main goal was rejected
 after the user checked the proposal. Any such detector is a separate follow-up.
 No physical devices or live attacks were tested.
@@ -51,7 +59,8 @@ No physical devices or live attacks were tested.
 [The README](README.md#research-references) records the scholarly lineage:
 IoT-AD cites and uses PingPong, and a later preprint reuses IoT-AD traces to test
 privacy techniques. That later paper does not extend the fitted detector.
-Record actual teammate source checks in the audit when they happen.
+Raj's source checks are recorded in audit entries 10 and 14. Record any
+additional teammate checks with their actual scope.
 
 ## Where things belong
 
@@ -149,3 +158,13 @@ work. It does not schedule runs or update itself while the project is idle.
 
 The accepted preprint was inspected because the IEEE page blocked automated access.
 Do not claim that the final published text was checked for exact equivalence.
+
+## Final reading and team verification update
+
+On November 22, Rojan explicitly confirmed reading all updated report and
+documentation wording. His final reading/review is complete. Codex then ran
+all five tests separately and the all-five combination for each model; all
+12 commands matched saved evidence and all 11 unit tests passed. Existing
+verification by other members is preserved. Another teammate's independent
+review of the new execution record remains pending. [Team verification status](AI_AUDIT.md#team-verification-status)
+records the current scope and named checks.

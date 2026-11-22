@@ -89,6 +89,33 @@ class PcapModifierTests(unittest.TestCase):
         self.assertEqual(str(changed[2][TCP].flags), "R")
         self.assertTrue(changed[1].haslayer(UDP))
 
+    def test_combined_all_tracks_original_packets_after_drop_and_duplicate(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            source_path = base / "tiny.pcap"
+            output_dir = base / "out"
+            wrpcap(str(source_path), sample_packets())
+            source_before = source_path.read_bytes()
+            original = rdpcap(str(source_path))
+            main([
+                "--input", str(source_path), "--test", "combined-all",
+                "--output-dir", str(output_dir), "--every", "2",
+                "--delay-ms", "200", "--append-hex", "aabb", "--tcp-flags", "R",
+            ])
+            manifest = json.loads((output_dir / "tiny.combined-all.manifest.json").read_text())
+            self.assertEqual(manifest["parameters"]["source_packet_indices_1_based"], [1, 3, 3])
+            modified = rdpcap(str(output_dir / "tiny.combined-all.pcap"))
+            self.assertEqual(len(modified), 3)
+            for packet, source_id in zip(modified, [1, 3, 3]):
+                source = original[source_id - 1]
+                self.assertEqual(packet.wirelen, source.wirelen + 2)
+                self.assertEqual(packet[Raw].load, source[Raw].load + b"\xaa\xbb")
+                self.assertEqual(str(packet[TCP].flags), "R")
+                self.assertAlmostEqual(float(packet.time), float(source.time) + (source_id - 1) * 0.2)
+            self.assertEqual(bytes(modified[1]), bytes(modified[2]))
+            self.assertEqual(modified[1].time, modified[2].time)
+            self.assertEqual(source_path.read_bytes(), source_before)
+
     def test_all_writes_five_independent_outputs_and_manifests(self):
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary)

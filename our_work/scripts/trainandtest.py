@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from collections import Counter
 from decimal import Decimal
 from pathlib import Path
@@ -14,7 +15,7 @@ from sklearn.metrics import confusion_matrix, f1_score
 from sklearn.neighbors import KNeighborsClassifier
 
 from .author_models import SEED, fit_rebuilt_forest, fit_released_knn
-from .pcap_modifier import COMBINED_EDIT, DISTURBANCES, sha256, write_test_capture
+from .pcap_modifier import ALL_EDITS, COMBINED_EDIT, DISTURBANCES, sha256, write_test_capture
 from .prepare_iot23 import FEATURES, feature_vector, read_packets
 
 
@@ -73,15 +74,20 @@ def compare_capture(path, source, model, args):
     clean = dict(zip(complete, model.predict([features[index] for index in complete]).tolist()))
     cases = {}
     packets = rdpcap(str(path))
-    names = [*DISTURBANCES]
+    selected_test = getattr(args, "test", "all")
+    names = list(DISTURBANCES) if selected_test == "all" else [selected_test]
     if args.include_combined_edit:
         names.append(COMBINED_EDIT)
+    if getattr(args, "include_combined_all", False):
+        names.append(ALL_EDITS)
     for name in names:
         write_test_capture(name, path, packets, args.output_dir, args)
         stem = f"{path.stem}.{name}"
         variant = args.output_dir / f"{stem}.pcap"
         manifest = json.loads((args.output_dir / f"{stem}.manifest.json").read_text())
-        indices = source_indices(name, len(features), manifest["selected_packet_indices_1_based"])
+        indices = manifest["parameters"].get("source_packet_indices_1_based")
+        if indices is None:
+            indices = source_indices(name, len(features), manifest["selected_packet_indices_1_based"])
         rows = read_packets(variant, args.tshark)
         observed = [feature_vector(row) for row in rows]
         if len(indices) != len(observed):
@@ -92,13 +98,13 @@ def compare_capture(path, source, model, args):
         for index, vector, row in zip(indices, observed, rows):
             expected = features[index - 1]
             expected_time = times[index - 1]
-            if name == "delay":
+            if name in ("delay", ALL_EDITS):
                 expected_time += Decimal(str(args.delay_ms)) * (index - 1) / 1000
-            elif expected is not None:
+            if expected is not None:
                 port, length, flags = expected
-                if name in ("length", COMBINED_EDIT):
+                if name in ("length", COMBINED_EDIT, ALL_EDITS):
                     length += len(bytes.fromhex(args.append_hex))
-                if name in ("tcp-flags", COMBINED_EDIT):
+                if name in ("tcp-flags", COMBINED_EDIT, ALL_EDITS):
                     flags = 4  # TCP RST bitmask (args.tcp_flags = "R").
                 expected = (port, length, flags)
             actual_time = Decimal(row["frame.time_epoch"])
@@ -177,11 +183,13 @@ def summarize_unlabeled(path, model, args):
 
 
 def run(args):
+    selected_capture = getattr(args, "test_capture", None)
+    test_captures = (selected_capture,) if selected_capture else TEST
     captures = {
         scenario: load_labeled_capture(args.data_dir / f"{scenario}.pcap", args.tshark)
-        for scenario in (*TRAIN, *TEST)
+        for scenario in (*TRAIN, *test_captures)
     }
-    source_hashes = [captures[scenario][2]["source_capture_sha256"] for scenario in (*TRAIN, *TEST)]
+    source_hashes = [captures[scenario][2]["source_capture_sha256"] for scenario in (*TRAIN, *test_captures)]
     if len(set(source_hashes)) != len(source_hashes):
         raise ValueError("The split must use distinct source captures")
     train_features = [row for scenario in TRAIN for row in captures[scenario][0]]
@@ -205,9 +213,9 @@ def run(args):
     args.output_dir.mkdir(parents=True, exist_ok=True)
     results = [
         compare_capture(args.data_dir / f"{scenario}.pcap", captures[scenario], model, args)
-        for scenario in TEST
+        for scenario in test_captures
     ]
-    labels = [label for scenario in TEST for label in captures[scenario][1]]
+    labels = [label for scenario in test_captures for label in captures[scenario][1]]
     clean_predictions = [prediction for predictions, _ in results for prediction in predictions]
     report = {
         "design": {
@@ -215,7 +223,7 @@ def run(args):
             "features": list(FEATURES),
             "flag_encoding": "TCP bitmask parsed from hex",
             "train_captures": list(TRAIN),
-            "test_captures": list(TEST),
+            "test_captures": list(test_captures),
             "scikit_learn": sklearn_version,
             "delay_ms_per_gap": args.delay_ms,
             "appended_hex": args.append_hex,
@@ -237,7 +245,7 @@ def run(args):
         "clean": scores(labels, clean_predictions),
         "clean_by_capture": {
             scenario: scores(captures[scenario][1], predictions)
-            for scenario, (predictions, _) in zip(TEST, results)
+            for scenario, (predictions, _) in zip(test_captures, results)
         },
         "conditions": {},
     }
@@ -279,12 +287,24 @@ def main():
     parser.add_argument("--tshark", default="tshark")
     parser.add_argument("--unlabeled-capture", type=Path,
                         help="also compare predictions on an original capture without accuracy metrics")
+    parser.add_argument("--test", choices=(*DISTURBANCES, "all", ALL_EDITS), default="all",
+                        help="run one traffic edit, or all five (default)")
+    parser.add_argument("--delay-ms", type=float, default=100.0,
+                        help="extra milliseconds per packet gap (default: 100)")
+    parser.add_argument("--test-capture", choices=TEST,
+                        help="evaluate one held-out capture instead of both")
+    parser.add_argument("--include-combined-all", action="store_true",
+                        help="also apply all five traffic edits to the same copy")
     parser.add_argument("--include-combined-edit", action="store_true",
                         help="also test one-byte padding and TCP reset on the same packets")
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
-    args.delay_ms, args.append_hex, args.every, args.tcp_flags = 100.0, "00", 10, "R"
+    if not math.isfinite(args.delay_ms) or args.delay_ms <= 0:
+        parser.error("--delay-ms must be a positive finite number")
+    if (args.include_combined_edit or args.include_combined_all) and args.test != "all":
+        parser.error("combined include options require --test all")
+    args.append_hex, args.every, args.tcp_flags = "00", 10, "R"
     if args.output_dir.resolve() == args.data_dir.resolve():
         parser.error("Choose an output directory separate from the input data")
     if args.unlabeled_capture and args.unlabeled_capture.stem in TEST:
@@ -294,10 +314,17 @@ def main():
         parser.error("Choose a fresh output directory or pass --overwrite")
     report = run(args)
     output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(f"Clean held-out results: {report['clean']}")
+    if args.test == "all":
+        print(f"Clean held-out results: {report['clean']}")
+    else:
+        print(f"Model: {report['design']['model']}")
     for name, result in report["conditions"].items():
         print(f"{name}: {result['prediction_changes']} prediction changes over "
               f"{result['unique_packets_scored']} paired packets")
+        for label, metrics in (("Original", result["paired_clean"]),
+                               ("Edited", result["disturbed"])):
+            print(f"  {label}: caught {metrics['tp']} of {metrics['tp'] + metrics['fn']} "
+                  f"malicious packets; missed {metrics['fn']}; false alarms {metrics['fp']}")
     if args.unlabeled_capture:
         reference = report["unlabeled_reference"]
         print(f"Unlabeled reference: {reference['file']} "

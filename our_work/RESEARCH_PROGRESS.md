@@ -1,6 +1,6 @@
 # IoT AD research progress
 
-Last updated: November 11, 2026.
+Last updated: November 22, 2026.
 
 Maintain the current snapshot below and append substantive work to the history.
 This is the canonical record of research progress, separate from the course
@@ -8,56 +8,57 @@ This is the canonical record of research progress, separate from the course
 
 ## Where we are now
 
-November 11 local setup: Devin’s checkout now has a Python 3.10.22 `.venv`
-with all 22 root requirements installed. Dependency consistency, core imports,
-and the preparer’s `--help` passed. TShark is unavailable on PATH, so the next
-local execution step is to install/expose TShark before preparing a capture.
-This setup check does not change the experiment findings or human review status.
+The implemented research study and final report are complete for the adapted
+scope. Rojan Regmi confirmed review of the reported findings and local results
+page, then explicitly confirmed reading all updated report/documentation
+wording on November 22, 2026. His final reading/review is complete. Another
+teammate's independent final rerun verification is still to be recorded. His earlier terminal output establishes that he ran
+the 10-test suite and both five-condition model demonstrations, including the
+padding-plus-RST follow-up. Codex executed the newer all-five runs and current
+11-test suite; Rojan's latest confirmation records review of those outputs.
 
-The experiment and demo are ready in the local Group 8 checkout. We ran the
-same fitted classifier on clean and edited captures, saved the results, and
-repeated the run. The research files are in commit `77a9774` on local `main`,
-which matches the local `origin/main` tracking ref. The latest audit credit is
-a local documentation update.
+The final study compares five independent edits and one all-five condition
+using newly fitted released-script kNN and rebuilt Random Forest models. The
+same model is held fixed within every paired comparison. Training and test
+captures remain separate. The combined order is delay, padding, RST, dropping,
+then duplication. Each surviving source packet is scored once.
 
-- **Why we adapted the model:** The release did not include the prepared
-  training CSV or fitted validation model. We reused three inputs and the
-  nearest-neighbor algorithm, trained on separate labeled IoT-23 captures, and
-  left the authors' files alone.
-- **First kNN fit:** None of the five edits changed a paired IoT-23 prediction.
-  The clean run raised 349 false alarms among 509 benign packets (68.6%). The
-  RST edit changed 31 of 557 predictions on the authors' unlabeled
-  `10action1.pcap`. We did not score accuracy on that recording.
-  The [five individual findings](FINAL_REPORT.md#what-each-edit-showed) separate
-  changes in the file or model inputs from changes in predictions.
-- **Released code follow-up:** We ran the authors’ original kNN training script
-  with a compatible labeled CSV. Padding changed 320 of its IoT-23 predictions.
-  A rebuilt forest changed 24 after the TCP reset edit. The authors’ original
-  validation script matched the rebuilt forest’s paired runner predictions on
-  clean and reset traffic. [Follow-up results](FINAL_REPORT.md#follow-up-with-the-authors-scripts).
-- **Two edits together:** The labeled padding-plus-reset test matched padding
-  alone for kNN and reset alone for the rebuilt forest. The runner checked
-  individual predictions as well as aggregate counts. A separate check read
-  the saved captures and confirmed the same decisions for every paired frame.
-  [Combined edit results](FINAL_REPORT.md#what-happened-when-we-combined-two-edits).
-- **What we checked:** The notebook matched 809 saved packet rows, TShark checked
-  the edited files, the repo rerun matched the saved JSON, and all 10 automated
-  tests passed. The separate Govee check recognized five known edits against one
-  exact reference.
-- **Human verification:** Rojan Regmi checked the proposal scope, verified the
-  Scapy modifier with six tests and five capture variants, reviewed the notebook
-  output, and checked the combined captures in Wireshark. The combined prediction
-  results still need a human rerun. [AI audit](../AI_AUDIT.md#log)
-- **What is open:** Record the remaining verification. Confirm the one-page
-  proposal and Quanta submission status, rehearse
-  the demo, and submit the reviewed work. The authors' fitted model and the
-  full published results have not been reproduced.
+- **Five separate conditions:** kNN changes 320 decisions under padding. Forest
+  changes 24 under RST. Other individual conditions leave paired decisions unchanged.
+- **All five together:** 909 unique source packets remain in 999 stored frames.
+  kNN catches 450/450 malicious packets, misses zero, and raises 450/459 false
+  alarms. Forest catches 429/450, misses 21, and raises 212/459 false alarms.
+  Prediction changes are 288 and 20, measured against the same surviving set.
+- **Saved evidence:** `verification/all-five-author-knn.json` and
+  `verification/all-five-author-random-forest.json`. Both local presentation
+  reports match these files. Earlier first-fit, author-recording, and two-edit
+  evidence remains available.
+- **Verification:** all 11 automated tests passed, including source-packet ID
+  tracking after dropping and duplication. Chrome showed six conditions, both
+  models' combined counts, and working reload. Individual delay checks at
+  100 ms and 1,000 ms on `21-1` left all 509 predictions unchanged.
+- **Proposal adaptation:** the original fitted validation model, prepared CSV,
+  and trusted labels for the author recording were unavailable. Accuracy uses
+  labeled IoT-23 excerpts and new fits. Author-recording comparisons measure
+  prediction changes. The original published results remain unreproduced.
+- **Human checks:** Rojan's runs, output review, extraction notebook review,
+  and earlier Wireshark checks are recorded in the AI audit. Raj's literature
+  verification is recorded in entries 10 and 14. Remaining source-only AI
+  claims retain their existing status.
+- **Latest independent reruns:** Codex invoked each condition separately for
+  each model, for 12 successful commands. All results matched the archived
+  six-condition evidence, and all 11 unit tests passed. The commands and full
+  reports are in `verification/independent-tests-author-knn.json` and
+  `verification/independent-tests-author-random-forest.json`. Existing Aiden,
+  Raj, and Devin verification is preserved in the audit; unconfirmed checks
+  remain pending under their actual scope.
+- **Git state:** these final additions are local and not committed. Base HEAD
+  is `3c9b8ec`. No final push or course submission is established here.
 
-Upstream source: `482ed7f600287c487cd7685e5843bc7696c8d566`. The final study used
-Python 3.10.6 and TShark 4.6.9 on arm64 macOS 26.7.3. Keep using the single
-root [requirements file](../requirements.txt). The original copy manifest
-covers 46 local files, including one ignored device-key file that a clone
-does not contain. No physical devices were needed.
+The local presentation environment is `.venv-presentation` with Python 3.10.6,
+Scapy 2.6.1, scikit-learn 1.2.2, and Homebrew TShark 4.6.10. The separate older
+`.venv` uses Python 3.9.12. Use the documented presentation commands. Original
+source files and the archived evidence have been preserved.
 
 ## Evidence and what it establishes
 
@@ -88,20 +89,20 @@ and dependency-file cleanup.
 | Establish data/label provenance and feature extraction | 809 rows matched the archive; IoT-23 label sources documented | Original trace has no verified labels; the [dataset notes](data/iot23/README.md) explain the IoT-23 labels |
 | Train and evaluate one real-data baseline | Ran a fresh 5-NN fit on two IoT-23 captures and held out two others | Exact author fit is unavailable; adaptation scope is documented |
 | Implement and verify controlled PCAP disturbances | Modifier tests passed; separate prototype flags all five Govee changes | Controlled exact-reference demo only; not the authors' detector or an attack-accuracy result |
-| Separate detector demo | One-command prototype flags five known changes; the final suite has 10 passing tests | Exact-reference demonstration only; no normal variability/false-alarm study or IoT-AD reproduction |
-| Compare clean and disturbed held-out captures | All five comparisons completed for both test sets | TShark checks and saved results; teammate rerun pending |
+| Separate detector demo | One-command prototype flags five known changes; the current suite has 11 passing tests | Exact-reference demonstration only; no normal variability/false-alarm study or IoT-AD reproduction |
+| Compare clean and disturbed held-out captures | Five individual edits and all-five combination completed for both models | Saved evidence, Rojan's individual runs and confirmed review; new combined runs executed by Codex |
 | Evaluate an improvement, if adopted | Deferred; outside the main proposal experiment | Consider only after the fixed-detector traffic study and a team scope decision |
-| Final demo and submission package | Code, data, results, instructions and talk materials prepared locally | Team verifies audit entries, presents, and submits |
+| Final research report and demonstration | Research code, data, six-condition results, report and webpage complete for adapted scope | Rojan's output review recorded; presentation refresh, commit/push and submission remain |
 
 ## Exact next step
 
-A teammate should rerun the final demo and compare the predictions with the
-saved JSON. Rojan has already confirmed the combined-edit Wireshark check.
-Record the remaining checks in the audit. [Final demo](FINAL_REPORT.md) ·
-[AI audit](../AI_AUDIT.md) Confirm the proposal adaptation and the two
-citation relationships, then rehearse Tasks 4–6 and review the submission
-checklist. An exact reproduction remains blocked by the missing author model
-and input CSV; the unadapted Windows-path preprocessor should remain untouched.
+Have another teammate review/reproduce the final condition reruns and record
+their actual verification in the audit. Use the final six-condition results
+to refresh and rehearse the presentation. Review the Git diff, then let the user choose the final commit and push. Confirm
+proposal and Quanta submission, final repository submission, and peer feedback.
+The experimental comparison is complete for the documented adapted scope.
+[Final report and checklist](FINAL_REPORT.md#completion-and-verification) ·
+[AI audit](../AI_AUDIT.md#log)
 
 ## Decisions and corrections
 
@@ -528,7 +529,6 @@ never mark a teammate's verification complete without that person's actual check
 - Added AI audit row 26. The next step is for a teammate to reproduce the
   combined run and inspect Torii frames 12 and 50. The update is uncommitted.
 
-
 ### 2026-11-07 · Put the results in reading order
 
 - Moved the training details into the methods, gathered the single-edit
@@ -539,7 +539,6 @@ never mark a teammate's verification complete without that person's actual check
 - The edits are local and uncommitted. Next, rerun the demo and record teammate
   verification.
 
-
 ### 2026-11-07 · Credited the checks Rojan performed
 
 - Updated audit entries 2 and 3 from the recorded proposal review and modifier
@@ -549,7 +548,6 @@ never mark a teammate's verification complete without that person's actual check
   and Git whitespace. The audit update is uncommitted.
 - Next, record who personally verified the remaining demo and research results
   and what they observed.
-
 
 ### 2026-11-07 · Recorded Rojan’s notebook and Wireshark checks
 
@@ -583,3 +581,112 @@ never mark a teammate's verification complete without that person's actual check
 - Confirmed that Section V uses IoT-AD traffic data for experiments with original and obfuscated network traffic.
 - Verified that the later study reused IoT-AD data for privacy research, not its original anomaly detection model.
 
+### November 22 2026 local presentation results page
+
+- Rojan ran all 10 automated tests successfully, then reran the released-script
+  kNN and rebuilt Random Forest with `--include-combined-edit`. His pasted
+  terminal output showed 320 kNN changes under padding and the combined edit,
+  and 24 forest changes under reset and the combined edit.
+- Codex compared the two generated `presentation-*/results.json` reports with
+  `verification/combined-edit-author-knn.json` and
+  `verification/combined-edit-author-random-forest.json`. Every field present
+  in the new reports matched. The optional unlabeled capture was not rerun.
+- Added `our_work/presentation/local_results.html`. It reads the generated
+  reports over a loopback HTTP server, shows clean and paired detection counts,
+  and supports model switching, condition selection, reload, and raw JSON.
+  Dropped-packet comparisons use the surviving set. Duplicates are scored once
+  per source packet. Prediction changes and malicious detections have distinct
+  labels. Missing/invalid reports display errors instead of example values.
+- Updated README run instructions and ignored the presentation environment and
+  the two generated output directories. No original source or model was changed.
+- Verification: JavaScript syntax and both real-report validation checks passed;
+  impossible prediction counts were rejected. In Chrome, checked both models,
+  padding and combined kNN results (320 changes), reset and combined forest
+  results (24 changes, misses 1 to 25), the 909-packet drop comparison, and
+  manual reload. Desktop layout was inspected. Human page review pending.
+- Commit: not committed.
+- Exact next step: review the page with the team and rehearse the presentation.
+
+### November 22 2026 individual tests and all five edits combined
+
+- User clarified the requested experiment as five independent traffic edits and
+  one condition applying all five together, with detection counts for each.
+- Added `--test`, `--delay-ms`, and `--test-capture` to the existing paired runner.
+  Its default five-test behavior remains. Single-condition output gives caught,
+  missed, false-alarm, and changed-prediction counts. Individual 100 ms and
+  1,000 ms delay checks on `21-1` each caught 499/500 malicious packets, missed
+  one, raised zero false alarms, and changed zero predictions. These checks
+  recreate the edited capture from the source before evaluating it.
+- Added `combined-all` to the modifier and `--include-combined-all` to the
+  runner. Chosen order: delay, padding, RST, drop every tenth frame, then duplicate
+  every tenth surviving frame. Per-frame original IDs preserve paired labels
+  after both dropping and duplication. Each surviving source packet is scored once.
+- Saved six-condition reports as `verification/all-five-author-knn.json` and
+  `verification/all-five-author-random-forest.json`. All five original conditions
+  matched prior saved results for both models. The earlier full forest run,
+  including padding plus reset, also matched its original JSON exactly.
+- Combined-all retained 909 unique source packets (450 malicious, 459 benign)
+  in 999 stored frames. kNN changed 288 predictions, catching 450/450 malicious
+  packets with 450/459 false alarms. Forest changed 20 predictions, catching
+  429/450 with 212/459 false alarms. Each paired baseline uses the same survivors.
+- Checks: all 11 unit tests passed. The new regression checks saved lengths,
+  timestamps, flags, duplicates, and source IDs. Independent reconstruction of
+  surviving IDs matched both combined captures. All model runs were agent-run.
+  Chrome checks confirmed all six conditions, the combined detection counts for
+  both models, and Reload results. The final default forest run matched the
+  prior saved JSON exactly. Invalid delay values and conflicting flags were
+  rejected before execution. JavaScript syntax and Git whitespace checks passed.
+- Updated README, final report, and AI audit. Original author files were preserved.
+- Commit: not committed. Team review of the new experiment is pending.
+- Exact next step: review the six conditions on the webpage and rehearse their
+  detection counts, then decide what to commit and present.
+
+### November 22 2026 final report and confirmed human output review
+
+- Rojan requested final integration and explicitly confirmed his verification
+  of the reported findings. Recorded that review in AI audit entries 27 and 28.
+  His individual model runs and earlier checks remain distinct from the new
+  six-condition runs performed by Codex. No independent human all-five rerun
+  or full code audit was inferred.
+- Reopened the filled proposal and final-project rubric from Downloads. Task 3
+  proposed original recordings and the existing IoT-AD process. The report now
+  explicitly explains the missing fitted artifacts and the labeled IoT-23/new-fit
+  adaptation. Research completion is scoped to the implemented study.
+- Added detection tables generated from the two six-condition JSON reports,
+  aligned the opening summary and reproduction commands, and updated the
+  research handoff, work guide, experiment plan, and completion checklist.
+- Marked the reported research and Rojan's scoped output review complete.
+  Earlier baseline slides need final-result updates/rehearsal. No new claim
+  of proposal/Quanta submission, presentation delivery, Git push, or peer
+  feedback completion was made. Source-only historical audit rows remain scoped.
+- No model retraining or new measurements were needed for this documentation
+  update. Numerical, evidence-link, Markdown, and Git whitespace checks were
+  performed before handoff. Original author files were unchanged.
+- Commit: not committed.
+- Exact next step: review the final report and prepare the final presentation
+  and repository submission using the completion checklist.
+
+### November 22 2026 final reading confirmation and independent condition reruns
+
+- Rojan explicitly confirmed that he read everything and requested verification
+  credit for the updated report wording. Completed his reading/review status in
+  audit entry 29 and updated the final report checklist. This records his
+  confirmation rather than an inferred read or an unperformed command.
+- At his request, Codex independently invoked each of the five individual
+  conditions and the all-five combination for both models, using the saved
+  `--test` CLI. All 12 commands succeeded and generated only their selected
+  condition. All condition results, clean baselines, design fields, and input
+  metadata matched the archived six-condition reports exactly. The 11 unit
+  tests also passed.
+- Saved commands and full per-condition reports in
+  `verification/independent-tests-author-knn.json` and
+  `verification/independent-tests-author-random-forest.json`, with corresponding
+  execution logs and `verification/final-review-unit-tests.log`.
+- Added a member verification table to the AI audit. Preserved Aiden's paper
+  checks, Raj's literature checks, and Devin's partially checked idea appendix.
+  Left source-only claims and an additional teammate's final rerun verification
+  pending. No other member's new approval or execution was invented.
+- The repeated results did not alter the research findings. Updated the report,
+  README, handoff, work guide, and plan with the current reading/review status.
+- Commit: not committed. Exact next step: additional teammate verification,
+  final presentation preparation, and user-controlled commit/push/submission.
