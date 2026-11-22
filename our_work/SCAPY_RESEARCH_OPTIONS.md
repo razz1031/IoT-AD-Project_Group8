@@ -13,10 +13,11 @@ all five. Each trained kNN or rebuilt forest is held fixed while its clean and
 modified inputs are compared. The combined order is delay, padding, RST,
 dropping, then duplication, with one score per surviving source packet.
 
-Rojan confirmed review of the reported results on November 22. His earlier
-individual runs and notebook/Wireshark checks are recorded separately from
-Codex's execution of the combined experiment. The current suite has 11 passing
-tests. [Final report](FINAL_REPORT.md) and [AI audit](../AI_AUDIT.md) hold the
+Rojan confirmed review of the reported results on November 22. His individual
+forest commands and later both-model six-condition batch have terminal evidence;
+AI-assisted reruns remain attributed separately. His batch log also records all
+11 unit tests passing. The latest findings consolidate the already measured
+results, without adding a model or changing the experiment. [Final report](FINAL_REPORT.md) and [AI audit](../AI_AUDIT.md) hold the
 current findings and verification status. Earlier planning notes below retain
 their historical dates.
 
@@ -54,6 +55,16 @@ portability/integration fixes and apply the same versions to both paths. State
 which released components actually run; a packet-only baseline is not proof of
 reproducing the entire published framework. Other research systems are background
 references, not extra experimental baselines.
+
+### Final answer from the measurements
+
+Padding changed 320 released-script kNN decisions and increased both malicious
+catching and false alarms. RST caused 24 more forest misses. Delay, dropping,
+and duplication did not change the compared source decisions. The all-five
+condition changed 288 kNN and 20 forest decisions on 909 surviving packets.
+The notebook fixed extraction compatibility; the original saved fit remains
+unavailable. [Findings summary](FINAL_REPORT.md#findings-summary) explains all
+counts and limits, including why these tests do not recognize five attack types.
 
 ## What we found in the released code
 

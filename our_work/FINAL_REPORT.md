@@ -12,6 +12,74 @@ TCP flags.
 [Earlier baseline slides and speaker notes](presentation/Group_8_IoT_AD_Final_Demo.pptx) ·
 [Research history](RESEARCH_PROGRESS.md) · [AI verification log](../AI_AUDIT.md)
 
+## Findings summary
+
+We completed five separate traffic tests and one test combining all five,
+using two freshly trained methods from the authors' released code. Each model
+stayed fixed when we compared original and edited copies. Our final test set
+contained 1,009 packets from recordings excluded from training: 500 labeled
+malicious and 509 labeled benign. Here, **original traffic** means these unedited
+IoT-23 test recordings, not the paper's original test dataset.
+
+1. **The models already made mistakes before any edits.** The released-script
+   kNN caught 267/500 malicious packets, missed 233, and falsely flagged 413/509
+   normal packets. Random Forest caught 499/500, missed one, and falsely flagged
+   238/509. Their accuracies were 36.0% and 76.3%. The forest performed better on
+   this test set, but its false-alarm rate was still 46.8%, compared with
+   81.1% for kNN. Their malicious-packet recall was 99.8% and 53.4%, respectively.
+2. **One byte changed kNN substantially.** Padding changed 320 decisions. It
+   corrected 233 missed malicious packets, but also turned 87 previously correct
+   normal decisions into false alarms. It caught 500/500 malicious packets and
+   falsely flagged 500/509 normal packets. Its higher 50.4% accuracy did not make
+   it a reliable detector of normal traffic. The forest's decisions did not change.
+3. **TCP reset exposed a different sensitivity.** Replacing TCP flags with RST
+   caused 24 additional malicious misses in the forest: caught packets fell from
+   499 to 475, while false alarms stayed at 238. kNN's decisions did not change
+   on the labeled set. The same edit therefore affected the two models differently.
+4. **Delay did not change either model's decisions.** The released packet
+   classifiers do not read timestamps. The 100 ms-per-gap test changed timing
+   without changing their inputs. Separate 1,000 ms checks on the 509-packet
+   Torii test excerpt also left predictions unchanged. This does not establish
+   that the paper's full event-based system is insensitive to timing.
+5. **Dropping and duplicating changed the recordings without changing decisions
+   on the compared source packets.** Dropping left 909 packets; duplication
+   stored 1,109 frames but still scored 1,009 original packet identities once.
+   No change in the surviving packet decisions is different from detecting
+   packet loss or duplication as an attack. Neither classifier performs that
+   type of event recognition in this experiment.
+6. **The two-edit combination did not add a new effect on the labeled set.**
+   Padding plus RST matched padding alone for every kNN prediction and RST alone
+   for every forest prediction. Direct rescoring of the saved captures confirmed
+   those matches. This describes the tested pair and settings, not every possible
+   combination of disturbances.
+7. **All five together preserved the same tradeoff on the surviving set.**
+   kNN improved from 239/450 to 450/450 malicious packets caught, while false
+   alarms rose from 373/459 to 450/459. Forest fell from 449/450 to 429/450 caught,
+   with false alarms unchanged at 212/459. There were 288 and 20 changed decisions.
+   Both sides used the same 909 surviving source packets. The edited file stored
+   999 frames after duplication; repeated copies did not inflate the scores.
+8. **The notebook resolved extraction, not the missing original model.** It
+   reproduced all 809 archived extraction rows. We also found that the released
+   field named `DestinationPort` actually contained the source port in all 557
+   complete rows. We preserved that behavior for compatibility and documented it.
+9. **The authors' validation code could run with our rebuilt forest.** Its
+   predictions matched our runner on all 1,009 clean packets and all 1,009 RST
+   packets. This checks the integration; it does not recover the authors'
+   unavailable original fitted model or reproduce the paper's reported accuracy.
+10. **The original recording supports a narrower check.** RST changed 37/557
+    decisions for the released-script kNN and 51/557 for the rebuilt forest.
+    Without verified labels, those are sensitivity counts; we cannot say which
+    changed decisions were correct. The earlier first kNN fit changed 31/557.
+
+The main contribution of our extension is the measured comparison of these
+controlled edits, their combined effects, and the detection/false-alarm tradeoff
+for the released packet methods on these excerpts. We do not claim a new
+algorithm, a first-ever discovery, or a refutation of the paper's full system.
+
+[Final results](#detection-counts-for-the-final-six-tests) ·
+[Two-edit packet audit](verification/combined-edit-packet-audit.json) ·
+[Author validation check](verification/author-validation-check.json)
+
 ## What we did
 
 The released trainer expects a labeled file called `pptp.csv` and saves a kNN
@@ -65,9 +133,9 @@ framework, and fitted model remain unreproduced.
 The proposal's checks included small controlled samples and Wireshark review.
 Rojan ran the individual model demonstrations and the 10-test suite, previously
 checked the extraction notebook and paired captures in Wireshark, and confirmed
-his review of the displayed findings on November 22. Codex ran the new six-test
-suites and the current 11-test suite. Rojan's confirmation records review of
-those reported outputs. [Verification record](../AI_AUDIT.md#log)
+his review of the displayed findings on November 22. We used AI-assisted
+terminal automation for the new six-condition runs and 11-test suite. Rojan
+reviewed the reported outputs and the final explanation. [Verification record](../AI_AUDIT.md#log)
 
 ## Task 4 · Demo and evidence
 
@@ -77,11 +145,11 @@ On clean traffic, the rebuilt forest caught 499 of the 500 malicious packets.
 It also flagged 238 of the 509 benign packets. The table shows why we tracked
 false alarms alongside detection.
 
-| Model on 1,009 clean IoT-23 packets | Malicious packets caught | Benign packets flagged | Accuracy |
-| --- | ---: | ---: | ---: |
-| First kNN fit | 500 / 500 | 349 / 509 | 65.4% |
-| kNN trained by the authors’ script | 267 / 500 | 413 / 509 | 36.0% |
-| Rebuilt Random Forest | 499 / 500 | 238 / 509 | 76.3% |
+| Model on 1,009 original IoT-23 packets | Malicious caught | Malicious missed | False alarms | Normal accepted | Accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First kNN fit (earlier baseline) | 500 / 500 | 0 | 349 / 509 | 160 | 65.4% |
+| kNN trained by the authors’ script | 267 / 500 | 233 | 413 / 509 | 96 | 36.0% |
+| Rebuilt Random Forest | 499 / 500 | 1 | 238 / 509 | 271 | 76.3% |
 
 All 349 false alarms in the first fit came from Somfy. That fit had a 68.6%
 false-alarm rate and a malicious-class F1 score of 0.741. The captures do not
@@ -108,25 +176,25 @@ frames are scored once per source packet.
 
 **kNN trained by the authors’ script**
 
-| Condition | Malicious caught | Malicious missed | Benign falsely flagged | Accuracy | Predictions changed |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 100 ms delay | 267 / 500 | 233 | 413 / 509 | 36.0% | 0 |
-| One-byte padding | 500 / 500 | 0 | 500 / 509 | 50.4% | 320 |
-| Drop every tenth frame | 239 / 450 | 211 | 373 / 459 | 35.8% | 0 |
-| Duplicate every tenth frame | 267 / 500 | 233 | 413 / 509 | 36.0% | 0 |
-| TCP flags set to RST | 267 / 500 | 233 | 413 / 509 | 36.0% | 0 |
-| All five edits together | 450 / 450 | 0 | 450 / 459 | 50.5% | 288 |
+| Condition | Malicious caught | Malicious missed | False alarms | Normal accepted | Accuracy | Predictions changed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 100 ms delay | 267 / 500 | 233 | 413 / 509 | 96 | 36.0% | 0 |
+| One-byte padding | 500 / 500 | 0 | 500 / 509 | 9 | 50.4% | 320 |
+| Drop every tenth frame | 239 / 450 | 211 | 373 / 459 | 86 | 35.8% | 0 |
+| Duplicate every tenth frame | 267 / 500 | 233 | 413 / 509 | 96 | 36.0% | 0 |
+| TCP flags set to RST | 267 / 500 | 233 | 413 / 509 | 96 | 36.0% | 0 |
+| All five edits together | 450 / 450 | 0 | 450 / 459 | 9 | 50.5% | 288 |
 
 **Rebuilt Random Forest**
 
-| Condition | Malicious caught | Malicious missed | Benign falsely flagged | Accuracy | Predictions changed |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 100 ms delay | 499 / 500 | 1 | 238 / 509 | 76.3% | 0 |
-| One-byte padding | 499 / 500 | 1 | 238 / 509 | 76.3% | 0 |
-| Drop every tenth frame | 449 / 450 | 1 | 212 / 459 | 76.6% | 0 |
-| Duplicate every tenth frame | 499 / 500 | 1 | 238 / 509 | 76.3% | 0 |
-| TCP flags set to RST | 475 / 500 | 25 | 238 / 509 | 73.9% | 24 |
-| All five edits together | 429 / 450 | 21 | 212 / 459 | 74.4% | 20 |
+| Condition | Malicious caught | Malicious missed | False alarms | Normal accepted | Accuracy | Predictions changed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 100 ms delay | 499 / 500 | 1 | 238 / 509 | 271 | 76.3% | 0 |
+| One-byte padding | 499 / 500 | 1 | 238 / 509 | 271 | 76.3% | 0 |
+| Drop every tenth frame | 449 / 450 | 1 | 212 / 459 | 247 | 76.6% | 0 |
+| Duplicate every tenth frame | 499 / 500 | 1 | 238 / 509 | 271 | 76.3% | 0 |
+| TCP flags set to RST | 475 / 500 | 25 | 238 / 509 | 271 | 73.9% | 24 |
+| All five edits together | 429 / 450 | 21 | 212 / 459 | 247 | 74.4% | 20 |
 
 For dropping and the all-five condition, prediction changes are measured
 against the clean versions of the same surviving packets. A smaller raw count
@@ -152,6 +220,28 @@ usable packets, it changed 31 decisions in the first kNN fit, 37 in the kNN
 trained by the authors’ script, and 51 in the rebuilt forest.
 [Released kNN results](verification/author-knn-results.json) ·
 [Rebuilt forest results](verification/author-random-forest-results.json)
+
+### Why these results need careful interpretation
+
+A prediction change is a switch between benign and malicious. It is not a
+count of attacks detected or proof that the model recognized the kind of edit.
+The webpage now puts caught packets, misses, false alarms, normal packets
+accepted, and accuracy beside every test type. The upper card shows unedited
+traffic; the main table shows after-edit results; selecting a test shows its
+paired before-and-after counts. Technical input and prediction changes remain
+available in a collapsed section.
+
+We can measure false alarms because our replacement test data has documented
+labels. Missing the authors' original data limits exact reproduction; it does
+not prevent us from identifying errors against the IoT-23 labels. The observed
+false-alarm rates were already high before edits. We have not isolated how much
+comes from training coverage, selected features, encoding, or model settings.
+
+The first kNN fit and the released-script kNN are different fits with different
+training paths and flag encodings. Their different baseline scores cannot be
+attributed to one isolated change. Neither current webpage model is the earlier
+Govee exact-reference prototype. That prototype checks known recording changes;
+it does not supply the labeled detection counts in the main study.
 
 ### What happened when we combined two edits?
 
@@ -275,6 +365,28 @@ Many packets share connections, and the Somfy excerpt has one TCP stream.
 The results describe these captures and settings. The experiment did not cover
 live traffic, retransmissions, or device recovery.
 
+### What remains outside these findings
+
+The test includes two held-out excerpts, one malware family, and many packets
+from shared connections. The packet labels inherit flow or capture labels; they
+are not independent proofs of malicious packet content. We did not establish
+that each edited capture would remain a functional attack if replayed. We did not test all
+malware families, production networks, physical devices, end-to-end latency,
+retransmission behavior, or the framework's spread tracking and recovery.
+
+The all-five condition uses one order and one set of strengths. It does not
+show that combining edits is always stronger or weaker than a single edit.
+Lower absolute change counts after dropping also reflect the smaller set.
+No delay/packet-loss detector, fragmentation test, or false-alarm reduction
+method was added to the main experiment. Broader benign training data, feature
+scaling, or model tuning would be separate follow-up work requiring a validation
+set and another untouched test set. We have not measured a benefit from them.
+
+For the presentation, the finding can be stated simply: **Small traffic edits
+can change a detector's decisions, but catching more malicious packets can come
+with many more false alarms. The effect depends on the model and the fields it
+actually uses.**
+
 ## Task 6 · What went wrong
 
 The AI first suggested building a separate timing detector. The user checked
@@ -291,23 +403,42 @@ A test now checks the frame length after saving and reopening a capture.
 ## Completion and verification
 
 The implemented traffic-sensitivity study and this report are complete for the
-adapted scope described above. Rojan Regmi confirmed his review of the reported
-findings and local presentation results on November 22, 2026. The new all-five
-runs and 11-test checks were executed by Codex. The audit records which checks
-Rojan ran himself and which reported outputs he reviewed. He subsequently
-confirmed that he had read the updated report and documentation, completing
-his final wording review. The later 12 independent condition reruns were
-executed by Codex and matched the archived results. Another teammate's review
-of that execution record remains to be recorded. [Team verification status](../AI_AUDIT.md#team-verification-status)
+adapted scope described above. Rojan Regmi directed the work, ran the earlier
+local demonstrations, and confirmed his final reading and review on November 22.
+AI assistance supported implementation, troubleshooting, additional terminal
+runs, numerical comparisons, and drafting. The separate condition runs matched
+the archived results. [AI audit and member checks](../AI_AUDIT.md#team-verification-status)
+record the review scope and the remaining teammate verification. Rojan then
+personally ran all five individual forest tests and the all-five combined test
+using the command page. The saved JSON reports matched the reference results.
+His [terminal evidence](verification/rojan-random-forest-rerun-2026-11-22.log) and
+[comparison record](verification/rojan-random-forest-verification-2026-11-22.json)
+confirm those six personal runs. A later pasted terminal log also shows Rojan
+running the six-condition batch for both models, comparing both JSON reports,
+and passing all 11 unit tests. The current presentation reports match the
+archived results byte for byte. The log's final error came from starting a
+second HTTP server on an occupied port, after the model and unit-test runs
+finished successfully. [Both-model verification](verification/rojan-both-models-verification-2026-11-22.json)
+and [terminal evidence](verification/rojan-both-models-rerun-2026-11-22.log) record
+that broader personal-run scope. This is not a claim that he entered each kNN
+helper command separately.
+
+[One-page test command reference](TEST_COMMANDS.md) covers individual tests,
+all five combined, changing the delay, modification-only commands, and the local
+presentation page.
 
 - [x] Implement and evaluate the five independent edits with fixed models.
 - [x] Apply all five edits to one copy and compare surviving packets fairly.
 - [x] Save detection counts, false alarms, settings, label provenance, and commands.
-- [x] Complete Rojan's final reading and review of the updated report and documents.
+- [x] Record Rojan's previously confirmed report reading and results review.
+- [ ] Have Rojan review this latest consolidated findings revision; earlier review
+  is not automatically a sign-off on newly written text.
 - [x] Rerun each of the six conditions independently for both models and retain
-  the commands, JSON comparisons, and test logs. Executed by Codex.
+  the commands, JSON comparisons, and test logs. AI-assisted execution with
+  results reviewed by Rojan.
 - [ ] Record another teammate's independent verification of the final rerun evidence.
-- [x] Record Rojan's local runs, earlier notebook/Wireshark checks, and confirmed
+- [x] Record Rojan's both-model six-condition batch, 11-test result, individual
+  forest commands, earlier notebook/Wireshark checks, and confirmed
   review of the reported results. [AI audit](../AI_AUDIT.md)
 - [x] Record Raj's literature review in audit entries 10 and 14. The later paper
   reuses IoT-AD recordings for privacy research. [References](../README.md#research-references)
@@ -317,7 +448,9 @@ of that execution record remains to be recorded. [Team verification status](../A
 - [ ] Confirm submission of the proposal PDF and human-written Quanta article,
   deliver the presentation, submit the final repository, and complete peer feedback.
 
-The completed experiments establish the behavior of these fitted packet models
+The research experiment, saved evidence, report, command guide, and local results
+page are complete for the adapted scope. Presentation and submission remain
+separate course actions. The completed experiments establish the behavior of these fitted packet models
 on the stated recordings. Exact reproduction of the original published system
 remains limited by the missing artifacts. The report documents that adaptation
 for assessment alongside the original proposal.

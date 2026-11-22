@@ -1,12 +1,15 @@
 # Our research work
 
-Start with [what we did and found](FINAL_REPORT.md). This folder contains Group
+Start with the [findings summary](FINAL_REPORT.md#findings-summary) and
+[full detection tables](FINAL_REPORT.md#detection-counts-for-the-final-six-tests). This folder contains Group
 8's experiment and evidence. The authors' source and captures are in
 `../original/`.
 
 | Location | What it contains |
 | --- | --- |
-| [FINAL_REPORT.md](FINAL_REPORT.md) | Final demo, results, course links, limitations and team checklist |
+| [TEST_COMMANDS.md](TEST_COMMANDS.md) | One-page commands for modification, detection, changing the delay, and checking results |
+| [FINAL_REPORT.md](FINAL_REPORT.md) | Consolidated findings, full before/after detection results, course links, limitations, and team checklist |
+| [presentation/local_results.html](presentation/local_results.html) | Displays caught, missed, false alarms, normal accepted, and accuracy for each test and both models |
 | [data/iot23/](data/iot23/README.md) | Bundled PCAP excerpts and label provenance |
 | [scripts/trainandtest.py](scripts/trainandtest.py) | Runs five independent edits or one all-five combination with fixed kNN or Random Forest models |
 | [scripts/prepare_iot23.py](scripts/prepare_iot23.py) | Extracts release-compatible fields and builds documented excerpts |
@@ -106,9 +109,24 @@ records the research work itself.
 ## Final reading and team verification update
 
 On November 22, Rojan explicitly confirmed reading all updated report and
-documentation wording. His final reading/review is complete. Codex then ran
+documentation wording. His final reading/review is complete. AI-assisted terminal automation then ran
 all five tests separately and the all-five combination for each model; all
 12 commands matched saved evidence and all 11 unit tests passed. Existing
 verification by other members is preserved. Another teammate's independent
 review of the new execution record remains pending. [Team verification status](../AI_AUDIT.md#team-verification-status)
 records the current scope and named checks.
+
+## Consolidated findings update — November 22
+
+The final report now brings together the unedited baseline, all five individual
+tests, both combinations, converter findings, original-script validation,
+false-alarm interpretation, and limits. The first reference prototype remains
+separate from the two packet classifiers. The report explains why unchanged
+predictions do not show edit recognition, and why increased recall alone does
+not establish a useful detector.
+
+Rojan's later [both-model batch evidence](verification/rojan-both-models-verification-2026-11-22.json)
+adds personal execution of both six-condition suites and 11 passing tests to
+the earlier forest helper runs. Previous historical checks remain preserved.
+The latest report wording and additional teammate verification remain open;
+use the [completion checklist](FINAL_REPORT.md#completion-and-verification).

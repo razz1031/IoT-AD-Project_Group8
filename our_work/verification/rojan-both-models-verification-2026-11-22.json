@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-22",
+  "verifier": "Rojan Regmi",
+  "human_execution_evidence": "User-supplied terminal text shows a loop running both model suites with --include-combined-all, saved-report comparisons, and 11 passing unit tests. This is batch execution of six conditions per model, not six separate kNN helper invocations.",
+  "terminal_log": "rojan-both-models-rerun-2026-11-22.log",
+  "terminal_log_sha256": "79c07137152b68f354c11d7738763a890401828faac8bc66e234e32f13464f67",
+  "automated_verification": "Compared the two current generated presentation reports byte for byte with the archived six-condition reports. Historical terminal text is preserved separately from current file checks.",
+  "checks": [
+    {
+      "model": "author-knn",
+      "generated_report": "our_work/outputs/presentation-knn/results.json",
+      "reference": "our_work/verification/all-five-author-knn.json",
+      "generated_sha256": "542c71a64924cda6bf9101a6771cee7f9208a8dd2ff2fb63e7543d94437ffed0",
+      "reference_sha256": "542c71a64924cda6bf9101a6771cee7f9208a8dd2ff2fb63e7543d94437ffed0",
+      "byte_for_byte_match": true,
+      "conditions": [
+        "delay",
+        "length",
+        "drop",
+        "duplicate",
+        "tcp-flags",
+        "combined-all"
+      ]
+    },
+    {
+      "model": "author-random-forest",
+      "generated_report": "our_work/outputs/presentation-forest/results.json",
+      "reference": "our_work/verification/all-five-author-random-forest.json",
+      "generated_sha256": "6142d4e3e5db071626e0802565f32baafacc3990c4a4fe2705a9d29176e7870d",
+      "reference_sha256": "6142d4e3e5db071626e0802565f32baafacc3990c4a4fe2705a9d29176e7870d",
+      "byte_for_byte_match": true,
+      "conditions": [
+        "delay",
+        "length",
+        "drop",
+        "duplicate",
+        "tcp-flags",
+        "combined-all"
+      ]
+    }
+  ],
+  "unit_tests_in_supplied_log": {
+    "count": 11,
+    "result": "OK",
+    "rerun_in_this_documentation_update": false
+  },
+  "subsequent_server_start": "The log ends with Address already in use when starting a second HTTP server. That occurs after both model suites and unit tests finish; it is not a failed classifier run.",
+  "human_review_limit": "Execution and earlier results review are recorded. This does not certify a new teammate review or review of the latest report wording."
+}

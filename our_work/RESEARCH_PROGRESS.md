@@ -8,57 +8,51 @@ This is the canonical record of research progress, separate from the course
 
 ## Where we are now
 
-The implemented research study and final report are complete for the adapted
-scope. Rojan Regmi confirmed review of the reported findings and local results
-page, then explicitly confirmed reading all updated report/documentation
-wording on November 22, 2026. His final reading/review is complete. Another
-teammate's independent final rerun verification is still to be recorded. His earlier terminal output establishes that he ran
-the 10-test suite and both five-condition model demonstrations, including the
-padding-plus-RST follow-up. Codex executed the newer all-five runs and current
-11-test suite; Rojan's latest confirmation records review of those outputs.
+The research experiment and consolidated report are complete for the adapted
+packet-classifier scope. The [findings summary](FINAL_REPORT.md#findings-summary)
+now covers original detection counts, all five individual edits, two-edit and
+all-five combinations, extraction and source-code findings, integration checks,
+and interpretation limits. The main local webpage table shows caught, missed,
+false alarms, normal accepted, and accuracy after each edit; its upper card is
+the unedited IoT-23 baseline.
 
-The final study compares five independent edits and one all-five condition
-using newly fitted released-script kNN and rebuilt Random Forest models. The
-same model is held fixed within every paired comparison. Training and test
-captures remain separate. The combined order is delay, padding, RST, dropping,
-then duplication. Each surviving source packet is scored once.
+- **Original test traffic:** 1,009 packets, including 500 malicious and 509 benign.
+  Released-script kNN caught 267, missed 233, and raised 413 false alarms (36.0%).
+  Rebuilt forest caught 499, missed one, and raised 238 false alarms (76.3%).
+- **Individual edits:** padding changed 320 kNN predictions: 233 fewer malicious
+  misses but 87 extra false alarms. RST caused 24 additional forest misses.
+  Delay, drop, and duplicate did not change decisions on compared source packets.
+- **Combinations:** padding-plus-RST matched padding alone for kNN and RST alone
+  for forest on every labeled test packet. All five together left 909 source
+  packets in 999 stored frames. kNN caught 450/450 and falsely flagged 450/459;
+  forest caught 429/450 and falsely flagged 212/459. Changes were 288 and 20.
+- **Methods:** the final models used the same 750 training rows from a seeded
+  split of the 1,001-row training pool. The held-out captures were excluded from
+  that pool. Combined edit order: delay, padding, RST, dropping, duplication.
+  Each surviving source packet is scored once and compared with its own original.
+- **Converter and authors' code:** the notebook matched 809 extraction rows;
+  `DestinationPort` held the source port in 557 complete rows. The authors'
+  unchanged validation script matched our forest on all 1,009 clean and 1,009
+  RST packets. Original fitted artifacts and trusted author-trace labels remain
+  unavailable; full published results are unreproduced.
+- **Verification:** archived six-condition evidence and presentation reports
+  match byte for byte. Twelve earlier AI-assisted single-condition reruns match
+  those results. Rojan's logs show six individual forest commands and a later
+  six-condition batch for both models, plus 11 passing unit tests. This update
+  checks the saved evidence; it does not claim a new model experiment or unit run.
+- **Human review:** prior Rojan report/results review and notebook/Wireshark checks
+  remain recorded, as do other members' actual literature checks. Review of the
+  latest consolidated wording and another teammate's independent rerun remain
+  pending. No additional approval or personal command execution is inferred.
+- **Git:** HEAD remains `9bbf7d8`; the consolidated docs, webpage revision, command
+  page, and added human-run evidence are not committed. Push/submission is not
+  established by this documentation update.
 
-- **Five separate conditions:** kNN changes 320 decisions under padding. Forest
-  changes 24 under RST. Other individual conditions leave paired decisions unchanged.
-- **All five together:** 909 unique source packets remain in 999 stored frames.
-  kNN catches 450/450 malicious packets, misses zero, and raises 450/459 false
-  alarms. Forest catches 429/450, misses 21, and raises 212/459 false alarms.
-  Prediction changes are 288 and 20, measured against the same surviving set.
-- **Saved evidence:** `verification/all-five-author-knn.json` and
-  `verification/all-five-author-random-forest.json`. Both local presentation
-  reports match these files. Earlier first-fit, author-recording, and two-edit
-  evidence remains available.
-- **Verification:** all 11 automated tests passed, including source-packet ID
-  tracking after dropping and duplication. Chrome showed six conditions, both
-  models' combined counts, and working reload. Individual delay checks at
-  100 ms and 1,000 ms on `21-1` left all 509 predictions unchanged.
-- **Proposal adaptation:** the original fitted validation model, prepared CSV,
-  and trusted labels for the author recording were unavailable. Accuracy uses
-  labeled IoT-23 excerpts and new fits. Author-recording comparisons measure
-  prediction changes. The original published results remain unreproduced.
-- **Human checks:** Rojan's runs, output review, extraction notebook review,
-  and earlier Wireshark checks are recorded in the AI audit. Raj's literature
-  verification is recorded in entries 10 and 14. Remaining source-only AI
-  claims retain their existing status.
-- **Latest independent reruns:** Codex invoked each condition separately for
-  each model, for 12 successful commands. All results matched the archived
-  six-condition evidence, and all 11 unit tests passed. The commands and full
-  reports are in `verification/independent-tests-author-knn.json` and
-  `verification/independent-tests-author-random-forest.json`. Existing Aiden,
-  Raj, and Devin verification is preserved in the audit; unconfirmed checks
-  remain pending under their actual scope.
-- **Git state:** these final additions are local and not committed. Base HEAD
-  is `3c9b8ec`. No final push or course submission is established here.
-
-The local presentation environment is `.venv-presentation` with Python 3.10.6,
-Scapy 2.6.1, scikit-learn 1.2.2, and Homebrew TShark 4.6.10. The separate older
-`.venv` uses Python 3.9.12. Use the documented presentation commands. Original
-source files and the archived evidence have been preserved.
+Use `.venv-presentation` (Python 3.10.6, Scapy 2.6.1, scikit-learn 1.2.2) and
+Homebrew TShark 4.6.10 for the local commands. The separate `.venv` is older.
+Original source and historical evidence are preserved. Read the
+[test commands](TEST_COMMANDS.md) and [completion checklist](FINAL_REPORT.md#completion-and-verification)
+for presentation and handoff actions.
 
 ## Evidence and what it establishes
 
@@ -90,13 +84,14 @@ and dependency-file cleanup.
 | Train and evaluate one real-data baseline | Ran a fresh 5-NN fit on two IoT-23 captures and held out two others | Exact author fit is unavailable; adaptation scope is documented |
 | Implement and verify controlled PCAP disturbances | Modifier tests passed; separate prototype flags all five Govee changes | Controlled exact-reference demo only; not the authors' detector or an attack-accuracy result |
 | Separate detector demo | One-command prototype flags five known changes; the current suite has 11 passing tests | Exact-reference demonstration only; no normal variability/false-alarm study or IoT-AD reproduction |
-| Compare clean and disturbed held-out captures | Five individual edits and all-five combination completed for both models | Saved evidence, Rojan's individual runs and confirmed review; new combined runs executed by Codex |
+| Compare clean and disturbed held-out captures | Five individual edits and all-five combination completed for both models | Saved evidence, Rojan's individual forest and both-model batch runs; AI-assisted comparisons recorded separately |
 | Evaluate an improvement, if adopted | Deferred; outside the main proposal experiment | Consider only after the fixed-detector traffic study and a team scope decision |
 | Final research report and demonstration | Research code, data, six-condition results, report and webpage complete for adapted scope | Rojan's output review recorded; presentation refresh, commit/push and submission remain |
 
 ## Exact next step
 
-Have another teammate review/reproduce the final condition reruns and record
+Have Rojan review the latest consolidated findings wording. Then have another
+teammate review/reproduce the final condition reruns and record
 their actual verification in the audit. Use the final six-condition results
 to refresh and rehearse the presentation. Review the Git diff, then let the user choose the final commit and push. Confirm
 proposal and Quanta submission, final repository submission, and peer feedback.
@@ -690,3 +685,92 @@ never mark a teammate's verification complete without that person's actual check
   README, handoff, work guide, and plan with the current reading/review status.
 - Commit: not committed. Exact next step: additional teammate verification,
   final presentation preparation, and user-controlled commit/push/submission.
+
+### November 22 2026 student voice and command reference
+
+- Rojan requested student-centered audit wording, his verification credit in
+  entries 28–30, and one page of test commands. Rewrote those entries to credit
+  his direction, confirmed reading, and results review with AI assistance.
+  Recorded the automated execution accurately. No manual execution of the
+  automated reruns was attributed to a student.
+- Reduced repeated tool-brand names in the current audit and report, retaining
+  the tool in the audit's tools list. Original evidence JSON and logs were left
+  unchanged, as were other members' recorded verification and pending checks.
+- Added `our_work/TEST_COMMANDS.md` with a reusable shell function, five separate
+  test commands, all-five combination, 100 ms/one-second delay settings, raw
+  modification, saved-result comparison, unit tests, and local page startup.
+- Checked the shell blocks and executed the guide's delay example. No model
+  algorithm or established research measurement changed.
+- The earlier study update is in commit `9bbf7d8`. This documentation update is
+  not committed. Next step: read the command page, use it for a personal demo
+  run if needed, and let another teammate record independent verification.
+
+### November 22 2026 Rojan personally runs six forest tests
+
+- Rojan supplied terminal output showing setup of the command-page helper and
+  personal execution of the five separate forest tests and the all-five test.
+- Compared all six generated manual reports with the archived forest report.
+  Every condition, clean baseline, input manifest, and design field matched.
+- Delay, padding, and duplication caught 499/500 malicious packets, missed one,
+  and raised 238 false alarms. Drop caught 449/450, missed one, and raised 212
+  false alarms. RST caught 475/500, missed 25, and raised 238 false alarms.
+  Combined-all caught 429/450, missed 21, and raised 212 false alarms. Counts
+  for dropping/combined use the surviving source set.
+- Saved the actual terminal text and a compact comparison record in verification.
+  Updated audit entries 28, 30, and 31 with the supported personal-run scope.
+  The separate kNN helper-loop execution and other members' new verification
+  remain unconfirmed. No model logic or scientific result changed.
+- Commit: not committed. Next step: run the separate kNN helper loop if personal
+  verification of both models is desired, then complete teammate review and
+  user-controlled commit/push.
+
+
+### November 22 2026 detection counts on the main results table
+
+- Rojan requested counts of packets caught, missed, and false alarms beside
+  each test type instead of the technical change-count table. Updated
+  `presentation/local_results.html` to display the after-edit confusion counts
+  and accuracy for all six conditions with either model. The original baseline
+  now includes missed packets; selected tests retain paired before/after counts.
+- Retained input and prediction changes under a collapsed technical section.
+  Clarified that detection refers to dataset-labeled malicious traffic, not
+  identification of the edit type. Duplicate copies are still scored once and
+  dropping uses surviving source packets. Scientific results were unchanged.
+- AI-assisted Chrome checks showed all six rows for both models, counts matching
+  each saved report, working model switching, combined-test selection, and reload.
+  Updated the root README and AI audit. Human review of this page revision is
+  pending. No new experiment or human verification was claimed.
+- Commit: not committed. Exact next step: Rojan reviews the revised local page;
+  continue teammate verification and final presentation/submission preparation.
+
+
+### November 22 2026 consolidated research findings and completion record
+
+- Rojan requested a complete update of the research findings and summary. Added
+  a ten-point findings summary and plain-language presentation statement to
+  `FINAL_REPORT.md`. Expanded the original and six-condition tables to include
+  missed malicious and correctly accepted normal packets. Explained baseline
+  errors, the 233 corrected misses/87 extra false alarms under padding, the
+  forest's 24 extra RST misses, and matched surviving-set comparisons.
+- Consolidated the converter/source-port finding, original validation matching,
+  unlabeled author-trace sensitivity, two-edit equivalence, all-five results,
+  first-fit differences, label provenance, and study limitations. Unchanged
+  predictions are not edit recognition; missing original data is not the reason
+  we can measure false alarms on labeled replacement data. No new algorithm,
+  original-paper reproduction, universal vulnerability, or tuning benefit claimed.
+- Preserved the user's later both-model terminal text in
+  `verification/rojan-both-models-rerun-2026-11-22.log`. Both current presentation
+  reports match the archived six-condition JSON byte for byte. The new
+  verification JSON records that comparison, human batch execution, and 11 tests
+  passing in the supplied log. The final server-port error is separate from the
+  successful experiments. No tests or model fits were rerun for this prose edit.
+- Updated root/work READMEs, stable handoff, plan completion note, current snapshot,
+  and AI audit. Added audit entries 33 (supported personal batch evidence) and
+  34 (new consolidation with human wording review pending). Older historical
+  evidence and existing member sign-offs were retained.
+- Checks: generated numeric tables from archived JSON; checked confusion counts,
+  source hashes, result equality, report links, audit structure, and Git whitespace.
+  Detailed results: `verification/final-findings-documentation-check-2026-11-22.json`.
+- Commit: not committed. Exact next step: review this consolidated wording,
+  finish additional teammate verification, refresh/rehearse the final presentation,
+  and use a user-controlled commit/push and submission.

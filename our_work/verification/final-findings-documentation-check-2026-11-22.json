@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-22",
+  "check_type": "Documentation and existing-evidence consistency; no model or unit-test rerun",
+  "final_detection_rows_checked": 12,
+  "paired_confusion_score_checks": 24,
+  "presentation_reports_match_archives": true,
+  "unchanged_original_manifest_files": 46,
+  "audit_entries": 34,
+  "earlier_audit_rows_1_through_29_preserved": true,
+  "local_links_checked": 176,
+  "link_errors": [],
+  "human_batch_evidence_sha256_matches_attachment": true,
+  "git_whitespace_check": "PASS: git diff --check after applying the documentation update"
+}

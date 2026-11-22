@@ -2,47 +2,56 @@
 
 CS 4371 Computer System Security, Fall 2026.
 
-We asked a simple question: **If we change recorded network traffic, does the
-same detector make a different decision?** We tested delay, padding, drops,
-duplicates, and a TCP flag rewrite without retraining between tests.
+We completed an offline traffic-sensitivity study: five separate edits and one
+all-five combination, using freshly trained kNN and Random Forest methods from
+the authors' released code. Each fitted model stayed fixed between original and
+edited test traffic. Accuracy uses labeled IoT-23 excerpts from captures excluded
+from training. This is an adaptation, not a full reproduction of IoT-AD.
 
-The authors' fitted model was unavailable. We kept the three inputs and the
-five-nearest-neighbor algorithm from their training script, then trained our
-own model on labeled IoT-23 data. This let us test the idea in our proposal;
-it did not reproduce the full IoT-AD system.
+The unedited test set had 500 malicious and 509 normal packets. kNN caught
+267 malicious packets, missed 233, and raised 413 false alarms (36.0% accuracy).
+The forest caught 499, missed one, and raised 238 false alarms (76.3% accuracy).
 
-Our first kNN fit gave the same decisions after all five edits. In the
-follow-up on the same 1,009 labeled packets, padding changed **320 decisions**
-for kNN trained by the authors’ script, and TCP reset made the rebuilt Random
-Forest **miss 24 more malicious packets**. Applying both edits together
-matched the relevant single edit for every packet in both follow-up models.
+One extra byte made kNN catch all 500 malicious packets, but it also wrongly
+flagged 500/509 normal packets. RST flags caused 24 extra malicious misses in
+the forest. Delay, dropping, and duplication left the compared source packets'
+decisions unchanged. Those unchanged decisions do not mean the models detected
+the edits. They classify packets using port, length, and TCP flags.
 
-The final six-condition study also applies all five edits to one recording.
-After dropping, 909 unique packets remain. On those same survivors, kNN catches
-450/450 malicious packets but raises 450/459 false alarms. The forest catches
-429/450 and raises 212/459 false alarms. The combination changed 288 kNN and
-20 forest predictions. [Six-condition counts](our_work/FINAL_REPORT.md#detection-counts-for-the-final-six-tests)
+All five together left 909 source packets. Against the same survivors, kNN
+went from catching 239/450 to 450/450 malicious packets, with false alarms rising
+from 373/459 to 450/459. Forest went from 449/450 to 429/450 caught, while false
+alarms stayed at 212/459. The earlier padding-plus-RST pair matched padding
+alone for kNN and RST alone for forest on every labeled test packet.
 
-The experiment and report are complete for this adapted packet-classifier
-study. Rojan confirmed review of the reported results and reading of the
-updated report on November 22. Each condition was subsequently rerun as its
-own command for both models; all 12 runs matched archived results. Another
-teammate's final rerun verification is still to be recorded. Final presentation
-and submission actions are listed in the report checklist.
+The supplied notebook resolved extraction and matched all 809 archived rows.
+It did not replace the unavailable original training CSV or fitted validation
+model. The authors' unchanged validation script did match our rebuilt forest
+on all 1,009 clean and 1,009 RST packets. The separate original-recording check
+has no trusted labels, so it reports sensitivity rather than accuracy.
 
-[All findings and packet examples](our_work/FINAL_REPORT.md#what-we-found) ·
-[Run the demo](#run-the-final-paired-study)
+Rojan's terminal evidence records all six individual forest commands and a
+later six-condition batch for both models, plus 11 passing unit tests. Both
+presentation reports match archived evidence byte for byte. The research and
+report are complete for this scope; review of the latest wording, another
+teammate's verification, presentation preparation, and course submission remain
+listed in the checklist. Changes remain under the user's commit/push control.
+
+[Findings summary](our_work/FINAL_REPORT.md#findings-summary) ·
+[All six detection tables](our_work/FINAL_REPORT.md#detection-counts-for-the-final-six-tests) ·
+[Commands](our_work/TEST_COMMANDS.md) · [Completion checklist](our_work/FINAL_REPORT.md#completion-and-verification)
 
 ## Start here
 
 | Reader or task | Read this |
 | --- | --- |
 | Coding assistant starting or resuming work | [AGENTS.md](AGENTS.md), then [AI_README.md](AI_README.md) |
+| Run individual tests, change the delay, or check all six conditions | [Test command reference](our_work/TEST_COMMANDS.md) |
 | Run the final demo and review Tasks 4–6 | [Final report and team checklist](our_work/FINAL_REPORT.md) |
 | Current research status and exact next step | [Research progress](our_work/RESEARCH_PROGRESS.md) |
 | Install or rerun checks | Setup sections below; use only [requirements.txt](requirements.txt) |
 | Dependency failures or older environment versions | [Dependency report](our_work/DEPENDENCY_COMPATIBILITY.md) |
-| Why the authors' trained detector is not yet runnable | [Original pipeline audit](our_work/ORIGINAL_PIPELINE_AUDIT.md) |
+| Why the original saved pipeline needed adaptation | [Original pipeline audit](our_work/ORIGINAL_PIPELINE_AUDIT.md) |
 | Course record of AI contributions and human checks | [AI_AUDIT.md](AI_AUDIT.md) |
 
 Open this team repository as the workspace for a new coding chat, or explicitly
@@ -295,8 +304,10 @@ serve the result page from the repository root:
 ```
 
 Open <http://127.0.0.1:8765/presentation/local_results.html>. Switch detectors
-and select a traffic edit to compare malicious packets caught, misses, false
-alarms, and paired accuracy. After rerunning an experiment in Terminal, click
+to see each test type with malicious packets detected, missed packets, false
+alarms, normal packets accepted, and accuracy after the edit. Select a test for
+the paired before-and-after comparison. Technical input/prediction changes are
+under a collapsed details section. After rerunning an experiment in Terminal, click
 **Reload results**. The page reads the two generated JSON reports. Missing or
 invalid files show an error. It displays aggregate packet results from recorded
 traffic. Use Ctrl+C in the server terminal to stop serving the page.

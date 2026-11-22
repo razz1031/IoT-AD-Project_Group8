@@ -1,0 +1,223 @@
+{
+  "date": "2026-11-22",
+  "verifier": "Rojan Regmi",
+  "model": "author-random-forest",
+  "human_check": "Personally entered the six run_test commands and supplied their terminal output.",
+  "automated_check": "Compared saved JSON reports with the archived six-condition forest results.",
+  "terminal_log": "rojan-random-forest-rerun-2026-11-22.log",
+  "terminal_log_sha256": "128cd56bab02499c62384cf4799e5662240896f5dba55b5a5bdc837f4a7b9287",
+  "reference": "all-five-author-random-forest.json",
+  "reference_sha256": "6142d4e3e5db071626e0802565f32baafacc3990c4a4fe2705a9d29176e7870d",
+  "checks": [
+    {
+      "condition": "delay",
+      "manual_report": "our_work/outputs/paired_study/manual-author-random-forest-delay-100/results.json",
+      "manual_report_sha256": "e3d3ae7cfdd28ea69c4fc7cf1050d2c1120c3d5b2357fe8be245d7d91faf3cdb",
+      "matches_reference_condition": true,
+      "design_inputs_and_baseline_match": true,
+      "result": {
+        "raw_packets": 1009,
+        "unique_packets_scored": 1009,
+        "feature_changes": 0,
+        "prediction_changes": 0,
+        "paired_clean": {
+          "packets": 1009,
+          "tn": 271,
+          "fp": 238,
+          "fn": 1,
+          "tp": 499,
+          "accuracy": 0.7631318136769079,
+          "false_positive_rate": 0.4675834970530452,
+          "malicious_recall": 0.998,
+          "malicious_f1": 0.8067906224737267
+        },
+        "disturbed": {
+          "packets": 1009,
+          "tn": 271,
+          "fp": 238,
+          "fn": 1,
+          "tp": 499,
+          "accuracy": 0.7631318136769079,
+          "false_positive_rate": 0.4675834970530452,
+          "malicious_recall": 0.998,
+          "malicious_f1": 0.8067906224737267
+        }
+      }
+    },
+    {
+      "condition": "length",
+      "manual_report": "our_work/outputs/paired_study/manual-author-random-forest-length-100/results.json",
+      "manual_report_sha256": "270c9b394cc2170bfe660f35ff74bc6d7de8621fdd825e78af49b7a885da6df3",
+      "matches_reference_condition": true,
+      "design_inputs_and_baseline_match": true,
+      "result": {
+        "raw_packets": 1009,
+        "unique_packets_scored": 1009,
+        "feature_changes": 1009,
+        "prediction_changes": 0,
+        "paired_clean": {
+          "packets": 1009,
+          "tn": 271,
+          "fp": 238,
+          "fn": 1,
+          "tp": 499,
+          "accuracy": 0.7631318136769079,
+          "false_positive_rate": 0.4675834970530452,
+          "malicious_recall": 0.998,
+          "malicious_f1": 0.8067906224737267
+        },
+        "disturbed": {
+          "packets": 1009,
+          "tn": 271,
+          "fp": 238,
+          "fn": 1,
+          "tp": 499,
+          "accuracy": 0.7631318136769079,
+          "false_positive_rate": 0.4675834970530452,
+          "malicious_recall": 0.998,
+          "malicious_f1": 0.8067906224737267
+        }
+      }
+    },
+    {
+      "condition": "drop",
+      "manual_report": "our_work/outputs/paired_study/manual-author-random-forest-drop-100/results.json",
+      "manual_report_sha256": "442d3eb843d8d45495b607b19bdd3269046a8856b631188c49a184ec8c954a7a",
+      "matches_reference_condition": true,
+      "design_inputs_and_baseline_match": true,
+      "result": {
+        "raw_packets": 909,
+        "unique_packets_scored": 909,
+        "feature_changes": 0,
+        "prediction_changes": 0,
+        "paired_clean": {
+          "packets": 909,
+          "tn": 247,
+          "fp": 212,
+          "fn": 1,
+          "tp": 449,
+          "accuracy": 0.7656765676567657,
+          "false_positive_rate": 0.46187363834422657,
+          "malicious_recall": 0.9977777777777778,
+          "malicious_f1": 0.8082808280828082
+        },
+        "disturbed": {
+          "packets": 909,
+          "tn": 247,
+          "fp": 212,
+          "fn": 1,
+          "tp": 449,
+          "accuracy": 0.7656765676567657,
+          "false_positive_rate": 0.46187363834422657,
+          "malicious_recall": 0.9977777777777778,
+          "malicious_f1": 0.8082808280828082
+        }
+      }
+    },
+    {
+      "condition": "duplicate",
+      "manual_report": "our_work/outputs/paired_study/manual-author-random-forest-duplicate-100/results.json",
+      "manual_report_sha256": "50b1c59c25c9a22137608c4b5d7d28f0803fd82e1b8f6ce42912b6245f772873",
+      "matches_reference_condition": true,
+      "design_inputs_and_baseline_match": true,
+      "result": {
+        "raw_packets": 1109,
+        "unique_packets_scored": 1009,
+        "feature_changes": 0,
+        "prediction_changes": 0,
+        "paired_clean": {
+          "packets": 1009,
+          "tn": 271,
+          "fp": 238,
+          "fn": 1,
+          "tp": 499,
+          "accuracy": 0.7631318136769079,
+          "false_positive_rate": 0.4675834970530452,
+          "malicious_recall": 0.998,
+          "malicious_f1": 0.8067906224737267
+        },
+        "disturbed": {
+          "packets": 1009,
+          "tn": 271,
+          "fp": 238,
+          "fn": 1,
+          "tp": 499,
+          "accuracy": 0.7631318136769079,
+          "false_positive_rate": 0.4675834970530452,
+          "malicious_recall": 0.998,
+          "malicious_f1": 0.8067906224737267
+        }
+      }
+    },
+    {
+      "condition": "tcp-flags",
+      "manual_report": "our_work/outputs/paired_study/manual-author-random-forest-tcp-flags-100/results.json",
+      "manual_report_sha256": "dbfa6a419d326cf01f717145b4bff0c3f5905eb84d03e5d09305e65763cb3bf2",
+      "matches_reference_condition": true,
+      "design_inputs_and_baseline_match": true,
+      "result": {
+        "raw_packets": 1009,
+        "unique_packets_scored": 1009,
+        "feature_changes": 1009,
+        "prediction_changes": 24,
+        "paired_clean": {
+          "packets": 1009,
+          "tn": 271,
+          "fp": 238,
+          "fn": 1,
+          "tp": 499,
+          "accuracy": 0.7631318136769079,
+          "false_positive_rate": 0.4675834970530452,
+          "malicious_recall": 0.998,
+          "malicious_f1": 0.8067906224737267
+        },
+        "disturbed": {
+          "packets": 1009,
+          "tn": 271,
+          "fp": 238,
+          "fn": 25,
+          "tp": 475,
+          "accuracy": 0.7393458870168483,
+          "false_positive_rate": 0.4675834970530452,
+          "malicious_recall": 0.95,
+          "malicious_f1": 0.7831821929101401
+        }
+      }
+    },
+    {
+      "condition": "combined-all",
+      "manual_report": "our_work/outputs/paired_study/manual-author-random-forest-combined-all-100/results.json",
+      "manual_report_sha256": "60e8647a424e8fbd0e44fe6de525e914a727b78eeedd612e9fd04e5c2acbac95",
+      "matches_reference_condition": true,
+      "design_inputs_and_baseline_match": true,
+      "result": {
+        "raw_packets": 999,
+        "unique_packets_scored": 909,
+        "feature_changes": 909,
+        "prediction_changes": 20,
+        "paired_clean": {
+          "packets": 909,
+          "tn": 247,
+          "fp": 212,
+          "fn": 1,
+          "tp": 449,
+          "accuracy": 0.7656765676567657,
+          "false_positive_rate": 0.46187363834422657,
+          "malicious_recall": 0.9977777777777778,
+          "malicious_f1": 0.8082808280828082
+        },
+        "disturbed": {
+          "packets": 909,
+          "tn": 247,
+          "fp": 212,
+          "fn": 21,
+          "tp": 429,
+          "accuracy": 0.7436743674367436,
+          "false_positive_rate": 0.46187363834422657,
+          "malicious_recall": 0.9533333333333334,
+          "malicious_f1": 0.7864344637946838
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+source /Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/.venv/bin/activate
+(base) rojanregmi@MacBookAir IoT-AD-Project_Group8 % source /Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/.v
+env/bin/activate
+(.venv) (base) rojanregmi@MacBookAir IoT-AD-Project_Group8 % cd "/Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8"
+source .venv-presentation/bin/activate
+export PATH="/opt/homebrew/bin:$PATH"
+MODEL=author-random-forest
+run_test() {
+  python -m our_work.scripts.trainandtest \
+    --model "$MODEL" --test "$1" --delay-ms "${2:-100}" \
+    --tshark /opt/homebrew/bin/tshark \
+    --output-dir "our_work/outputs/paired_study/manual-$MODEL-$1-${2:-100}" --overwrite
+}
+(.venv-presentation) (base) rojanregmi@MacBookAir IoT-AD-Project_Group8 % run_test delay 100 
+delay: 509 -> 509 packets; changed 508; skipped 0; saved our_work/outputs/paired_study/manual-author-random-forest-delay-100/21-1.delay.pcap
+delay: 500 -> 500 packets; changed 499; skipped 0; saved our_work/outputs/paired_study/manual-author-random-forest-delay-100/7-3.delay.pcap
+Model: Random Forest from released DeviceProfileTrain.py, new fit
+delay: 0 prediction changes over 1009 paired packets
+  Original: caught 499 of 500 malicious packets; missed 1; false alarms 238
+  Edited: caught 499 of 500 malicious packets; missed 1; false alarms 238
+Report: our_work/outputs/paired_study/manual-author-random-forest-delay-100/results.json
+(.venv-presentation) (base) rojanregmi@MacBookAir IoT-AD-Project_Group8 % run_test length
+length: 509 -> 509 packets; changed 509; skipped 0; saved our_work/outputs/paired_study/manual-author-random-forest-length-100/21-1.length.pcap
+length: 500 -> 500 packets; changed 500; skipped 0; saved our_work/outputs/paired_study/manual-author-random-forest-length-100/7-3.length.pcap
+Model: Random Forest from released DeviceProfileTrain.py, new fit
+length: 0 prediction changes over 1009 paired packets
+  Original: caught 499 of 500 malicious packets; missed 1; false alarms 238
+  Edited: caught 499 of 500 malicious packets; missed 1; false alarms 238
+Report: our_work/outputs/paired_study/manual-author-random-forest-length-100/results.json
+(.venv-presentation) (base) rojanregmi@MacBookAir IoT-AD-Project_Group8 % run_test drop
+drop: 509 -> 459 packets; changed 50; skipped 0; saved our_work/outputs/paired_study/manual-author-random-forest-drop-100/21-1.drop.pcap
+drop: 500 -> 450 packets; changed 50; skipped 0; saved our_work/outputs/paired_study/manual-author-random-forest-drop-100/7-3.drop.pcap
+Model: Random Forest from released DeviceProfileTrain.py, new fit
+drop: 0 prediction changes over 909 paired packets
+  Original: caught 449 of 450 malicious packets; missed 1; false alarms 212
+  Edited: caught 449 of 450 malicious packets; missed 1; false alarms 212
+Report: our_work/outputs/paired_study/manual-author-random-forest-drop-100/results.json
+(.venv-presentation) (base) rojanregmi@MacBookAir IoT-AD-Project_Group8 % run_test duplicate
+duplicate: 509 -> 559 packets; changed 50; skipped 0; saved our_work/outputs/paired_study/manual-author-random-forest-duplicate-100/21-1.duplicate.pcap
+duplicate: 500 -> 550 packets; changed 50; skipped 0; saved our_work/outputs/paired_study/manual-author-random-forest-duplicate-100/7-3.duplicate.pcap
+Model: Random Forest from released DeviceProfileTrain.py, new fit
+duplicate: 0 prediction changes over 1009 paired packets
+  Original: caught 499 of 500 malicious packets; missed 1; false alarms 238
+  Edited: caught 499 of 500 malicious packets; missed 1; false alarms 238
+Report: our_work/outputs/paired_study/manual-author-random-forest-duplicate-100/results.json
+(.venv-presentation) (base) rojanregmi@MacBookAir IoT-AD-Project_Group8 % run_test tcp-flags 
+tcp-flags: 509 -> 509 packets; changed 509; skipped 0; saved our_work/outputs/paired_study/manual-author-random-forest-tcp-flags-100/21-1.tcp-flags.pcap
+tcp-flags: 500 -> 500 packets; changed 500; skipped 0; saved our_work/outputs/paired_study/manual-author-random-forest-tcp-flags-100/7-3.tcp-flags.pcap
+Model: Random Forest from released DeviceProfileTrain.py, new fit
+tcp-flags: 24 prediction changes over 1009 paired packets
+  Original: caught 499 of 500 malicious packets; missed 1; false alarms 238
+  Edited: caught 475 of 500 malicious packets; missed 25; false alarms 238
+Report: our_work/outputs/paired_study/manual-author-random-forest-tcp-flags-100/results.json
+(.venv-presentation) (base) rojanregmi@MacBookAir IoT-AD-Project_Group8 % run_test combined-all
+combined-all: 509 -> 504 packets; changed 509; skipped 0; saved our_work/outputs/paired_study/manual-author-random-forest-combined-all-100/21-1.combined-all.pcap
+combined-all: 500 -> 495 packets; changed 500; skipped 0; saved our_work/outputs/paired_study/manual-author-random-forest-combined-all-100/7-3.combined-all.pcap
+Model: Random Forest from released DeviceProfileTrain.py, new fit
+combined-all: 20 prediction changes over 909 paired packets
+  Original: caught 449 of 450 malicious packets; missed 1; false alarms 212
+  Edited: caught 429 of 450 malicious packets; missed 21; false alarms 212
+Report: our_work/outputs/paired_study/manual-author-random-forest-combined-all-100/results.json
+(.venv-presentation) (base) rojanregmi@MacBookAir IoT-AD-Project_Group8 % 

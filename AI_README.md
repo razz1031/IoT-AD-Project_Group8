@@ -49,7 +49,7 @@ training artifacts required new fits on labeled IoT-23 captures. The original
 author recording supplies a separate prediction-sensitivity check. The full
 published system remains unreproduced. Rojan confirmed review of the reported
 findings on November 22. His own individual runs and previous notebook/Wireshark
-checks are recorded separately from Codex's six-condition execution. Resume
+checks are recorded separately from AI-assisted six-condition execution. Resume
 from the final presentation/submission checklist rather than reopening the
 completed experiment without a new research question.
 The AI suggestion to make a new timing detector the main goal was rejected
@@ -162,9 +162,28 @@ Do not claim that the final published text was checked for exact equivalence.
 ## Final reading and team verification update
 
 On November 22, Rojan explicitly confirmed reading all updated report and
-documentation wording. His final reading/review is complete. Codex then ran
+documentation wording. His final reading/review is complete. AI-assisted terminal automation then ran
 all five tests separately and the all-five combination for each model; all
 12 commands matched saved evidence and all 11 unit tests passed. Existing
 verification by other members is preserved. Another teammate's independent
 review of the new execution record remains pending. [Team verification status](AI_AUDIT.md#team-verification-status)
 records the current scope and named checks.
+
+Use [the one-page command reference](our_work/TEST_COMMANDS.md) for student-run
+modification and detection commands. The audit credits Rojan's confirmed review
+and records additional automation accurately; retain the saved run metadata.
+
+Rojan subsequently supplied terminal evidence of all six individual Random
+Forest commands, followed by a batch running all six conditions for both models
+and passing 11 unit tests. Both presentation reports match the archived evidence.
+See audit entries 30 and 33 and the both-model verification JSON. The latter is
+a batch, not a claim of separate kNN helper invocations.
+
+The [findings summary](our_work/FINAL_REPORT.md#findings-summary) consolidates the
+completed adapted experiment. Read it before answering general findings questions.
+The local page's main table shows after-edit detection counts; the upper card
+is the unedited IoT-23 test baseline, not the authors' original evaluation data.
+Both current classifiers are new fits of authors' methods; neither is the older
+Govee reference prototype. Prediction changes are not counts of attacks detected.
+Rojan's earlier confirmed reading is preserved; review of the newly consolidated
+wording and another teammate's independent verification remain pending.
