@@ -1,0 +1,208 @@
+Jamie Jones independent rerun - Sun Nov 22 16:08:20 CST 2026
+commit 3120b81
+Python 3.10.22
+TShark (Wireshark) 4.6.10 (Git commit eac916f07299).
+===== author-random-forest =====
+delay: 509 -> 509 packets; changed 508; skipped 0; saved our_work/outputs/jamie-author-random-forest/21-1.delay.pcap
+length: 509 -> 509 packets; changed 509; skipped 0; saved our_work/outputs/jamie-author-random-forest/21-1.length.pcap
+drop: 509 -> 459 packets; changed 50; skipped 0; saved our_work/outputs/jamie-author-random-forest/21-1.drop.pcap
+duplicate: 509 -> 559 packets; changed 50; skipped 0; saved our_work/outputs/jamie-author-random-forest/21-1.duplicate.pcap
+tcp-flags: 509 -> 509 packets; changed 509; skipped 0; saved our_work/outputs/jamie-author-random-forest/21-1.tcp-flags.pcap
+combined-all: 509 -> 504 packets; changed 509; skipped 0; saved our_work/outputs/jamie-author-random-forest/21-1.combined-all.pcap
+delay: 500 -> 500 packets; changed 499; skipped 0; saved our_work/outputs/jamie-author-random-forest/7-3.delay.pcap
+length: 500 -> 500 packets; changed 500; skipped 0; saved our_work/outputs/jamie-author-random-forest/7-3.length.pcap
+drop: 500 -> 450 packets; changed 50; skipped 0; saved our_work/outputs/jamie-author-random-forest/7-3.drop.pcap
+duplicate: 500 -> 550 packets; changed 50; skipped 0; saved our_work/outputs/jamie-author-random-forest/7-3.duplicate.pcap
+tcp-flags: 500 -> 500 packets; changed 500; skipped 0; saved our_work/outputs/jamie-author-random-forest/7-3.tcp-flags.pcap
+combined-all: 500 -> 495 packets; changed 500; skipped 0; saved our_work/outputs/jamie-author-random-forest/7-3.combined-all.pcap
+Clean held-out results: {'packets': 1009, 'tn': 271, 'fp': 238, 'fn': 1, 'tp': 499, 'accuracy': 0.7631318136769079, 'false_positive_rate': 0.4675834970530452, 'malicious_recall': 0.998, 'malicious_f1': 0.8067906224737267}
+delay: 0 prediction changes over 1009 paired packets
+  Original: caught 499 of 500 malicious packets; missed 1; false alarms 238
+  Edited: caught 499 of 500 malicious packets; missed 1; false alarms 238
+length: 0 prediction changes over 1009 paired packets
+  Original: caught 499 of 500 malicious packets; missed 1; false alarms 238
+  Edited: caught 499 of 500 malicious packets; missed 1; false alarms 238
+drop: 0 prediction changes over 909 paired packets
+  Original: caught 449 of 450 malicious packets; missed 1; false alarms 212
+  Edited: caught 449 of 450 malicious packets; missed 1; false alarms 212
+duplicate: 0 prediction changes over 1009 paired packets
+  Original: caught 499 of 500 malicious packets; missed 1; false alarms 238
+  Edited: caught 499 of 500 malicious packets; missed 1; false alarms 238
+tcp-flags: 24 prediction changes over 1009 paired packets
+  Original: caught 499 of 500 malicious packets; missed 1; false alarms 238
+  Edited: caught 475 of 500 malicious packets; missed 25; false alarms 238
+combined-all: 20 prediction changes over 909 paired packets
+  Original: caught 449 of 450 malicious packets; missed 1; false alarms 212
+  Edited: caught 429 of 450 malicious packets; missed 21; false alarms 212
+Report: our_work/outputs/jamie-author-random-forest/results.json
+CMP author-random-forest: MATCHES archived results
+===== author-knn =====
+delay: 509 -> 509 packets; changed 508; skipped 0; saved our_work/outputs/jamie-author-knn/21-1.delay.pcap
+length: 509 -> 509 packets; changed 509; skipped 0; saved our_work/outputs/jamie-author-knn/21-1.length.pcap
+drop: 509 -> 459 packets; changed 50; skipped 0; saved our_work/outputs/jamie-author-knn/21-1.drop.pcap
+duplicate: 509 -> 559 packets; changed 50; skipped 0; saved our_work/outputs/jamie-author-knn/21-1.duplicate.pcap
+tcp-flags: 509 -> 509 packets; changed 509; skipped 0; saved our_work/outputs/jamie-author-knn/21-1.tcp-flags.pcap
+combined-all: 509 -> 504 packets; changed 509; skipped 0; saved our_work/outputs/jamie-author-knn/21-1.combined-all.pcap
+delay: 500 -> 500 packets; changed 499; skipped 0; saved our_work/outputs/jamie-author-knn/7-3.delay.pcap
+length: 500 -> 500 packets; changed 500; skipped 0; saved our_work/outputs/jamie-author-knn/7-3.length.pcap
+drop: 500 -> 450 packets; changed 50; skipped 0; saved our_work/outputs/jamie-author-knn/7-3.drop.pcap
+duplicate: 500 -> 550 packets; changed 50; skipped 0; saved our_work/outputs/jamie-author-knn/7-3.duplicate.pcap
+tcp-flags: 500 -> 500 packets; changed 500; skipped 0; saved our_work/outputs/jamie-author-knn/7-3.tcp-flags.pcap
+combined-all: 500 -> 495 packets; changed 500; skipped 0; saved our_work/outputs/jamie-author-knn/7-3.combined-all.pcap
+Clean held-out results: {'packets': 1009, 'tn': 96, 'fp': 413, 'fn': 233, 'tp': 267, 'accuracy': 0.3597621407333994, 'false_positive_rate': 0.8113948919449901, 'malicious_recall': 0.534, 'malicious_f1': 0.45254237288135596}
+delay: 0 prediction changes over 1009 paired packets
+  Original: caught 267 of 500 malicious packets; missed 233; false alarms 413
+  Edited: caught 267 of 500 malicious packets; missed 233; false alarms 413
+length: 320 prediction changes over 1009 paired packets
+  Original: caught 267 of 500 malicious packets; missed 233; false alarms 413
+  Edited: caught 500 of 500 malicious packets; missed 0; false alarms 500
+drop: 0 prediction changes over 909 paired packets
+  Original: caught 239 of 450 malicious packets; missed 211; false alarms 373
+  Edited: caught 239 of 450 malicious packets; missed 211; false alarms 373
+duplicate: 0 prediction changes over 1009 paired packets
+  Original: caught 267 of 500 malicious packets; missed 233; false alarms 413
+  Edited: caught 267 of 500 malicious packets; missed 233; false alarms 413
+tcp-flags: 0 prediction changes over 1009 paired packets
+  Original: caught 267 of 500 malicious packets; missed 233; false alarms 413
+  Edited: caught 267 of 500 malicious packets; missed 233; false alarms 413
+combined-all: 288 prediction changes over 909 paired packets
+  Original: caught 239 of 450 malicious packets; missed 211; false alarms 373
+  Edited: caught 450 of 450 malicious packets; missed 0; false alarms 450
+Report: our_work/outputs/jamie-author-knn/results.json
+CMP author-knn: MATCHES archived results
+===== combined-edit author-random-forest =====
+delay: 509 -> 509 packets; changed 508; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/21-1.delay.pcap
+length: 509 -> 509 packets; changed 509; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/21-1.length.pcap
+drop: 509 -> 459 packets; changed 50; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/21-1.drop.pcap
+duplicate: 509 -> 559 packets; changed 50; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/21-1.duplicate.pcap
+tcp-flags: 509 -> 509 packets; changed 509; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/21-1.tcp-flags.pcap
+length-and-tcp-flags: 509 -> 509 packets; changed 509; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/21-1.length-and-tcp-flags.pcap
+delay: 500 -> 500 packets; changed 499; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/7-3.delay.pcap
+length: 500 -> 500 packets; changed 500; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/7-3.length.pcap
+drop: 500 -> 450 packets; changed 50; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/7-3.drop.pcap
+duplicate: 500 -> 550 packets; changed 50; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/7-3.duplicate.pcap
+tcp-flags: 500 -> 500 packets; changed 500; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/7-3.tcp-flags.pcap
+length-and-tcp-flags: 500 -> 500 packets; changed 500; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/7-3.length-and-tcp-flags.pcap
+delay: 809 -> 809 packets; changed 808; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/10action1.delay.pcap
+length: 809 -> 809 packets; changed 773; skipped 36; saved our_work/outputs/jamie-combined-edit-author-random-forest/10action1.length.pcap
+drop: 809 -> 729 packets; changed 80; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/10action1.drop.pcap
+duplicate: 809 -> 889 packets; changed 80; skipped 0; saved our_work/outputs/jamie-combined-edit-author-random-forest/10action1.duplicate.pcap
+tcp-flags: 809 -> 809 packets; changed 557; skipped 252; saved our_work/outputs/jamie-combined-edit-author-random-forest/10action1.tcp-flags.pcap
+length-and-tcp-flags: 809 -> 809 packets; changed 773; skipped 36; saved our_work/outputs/jamie-combined-edit-author-random-forest/10action1.length-and-tcp-flags.pcap
+Clean held-out results: {'packets': 1009, 'tn': 271, 'fp': 238, 'fn': 1, 'tp': 499, 'accuracy': 0.7631318136769079, 'false_positive_rate': 0.4675834970530452, 'malicious_recall': 0.998, 'malicious_f1': 0.8067906224737267}
+delay: 0 prediction changes over 1009 paired packets
+  Original: caught 499 of 500 malicious packets; missed 1; false alarms 238
+  Edited: caught 499 of 500 malicious packets; missed 1; false alarms 238
+length: 0 prediction changes over 1009 paired packets
+  Original: caught 499 of 500 malicious packets; missed 1; false alarms 238
+  Edited: caught 499 of 500 malicious packets; missed 1; false alarms 238
+drop: 0 prediction changes over 909 paired packets
+  Original: caught 449 of 450 malicious packets; missed 1; false alarms 212
+  Edited: caught 449 of 450 malicious packets; missed 1; false alarms 212
+duplicate: 0 prediction changes over 1009 paired packets
+  Original: caught 499 of 500 malicious packets; missed 1; false alarms 238
+  Edited: caught 499 of 500 malicious packets; missed 1; false alarms 238
+tcp-flags: 24 prediction changes over 1009 paired packets
+  Original: caught 499 of 500 malicious packets; missed 1; false alarms 238
+  Edited: caught 475 of 500 malicious packets; missed 25; false alarms 238
+length-and-tcp-flags: 24 prediction changes over 1009 paired packets
+  Original: caught 499 of 500 malicious packets; missed 1; false alarms 238
+  Edited: caught 475 of 500 malicious packets; missed 25; false alarms 238
+Unlabeled reference: 10action1.pcap (557 complete rows; no accuracy scores)
+delay: 0 prediction changes over 557 paired packets
+length: 0 prediction changes over 557 paired packets
+drop: 0 prediction changes over 504 paired packets
+duplicate: 0 prediction changes over 557 paired packets
+tcp-flags: 51 prediction changes over 557 paired packets
+length-and-tcp-flags: 51 prediction changes over 557 paired packets
+Report: our_work/outputs/jamie-combined-edit-author-random-forest/results.json
+CMP combined-edit author-random-forest: MATCHES archived results
+===== combined-edit author-knn =====
+delay: 509 -> 509 packets; changed 508; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/21-1.delay.pcap
+length: 509 -> 509 packets; changed 509; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/21-1.length.pcap
+drop: 509 -> 459 packets; changed 50; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/21-1.drop.pcap
+duplicate: 509 -> 559 packets; changed 50; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/21-1.duplicate.pcap
+tcp-flags: 509 -> 509 packets; changed 509; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/21-1.tcp-flags.pcap
+length-and-tcp-flags: 509 -> 509 packets; changed 509; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/21-1.length-and-tcp-flags.pcap
+delay: 500 -> 500 packets; changed 499; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/7-3.delay.pcap
+length: 500 -> 500 packets; changed 500; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/7-3.length.pcap
+drop: 500 -> 450 packets; changed 50; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/7-3.drop.pcap
+duplicate: 500 -> 550 packets; changed 50; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/7-3.duplicate.pcap
+tcp-flags: 500 -> 500 packets; changed 500; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/7-3.tcp-flags.pcap
+length-and-tcp-flags: 500 -> 500 packets; changed 500; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/7-3.length-and-tcp-flags.pcap
+delay: 809 -> 809 packets; changed 808; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/10action1.delay.pcap
+length: 809 -> 809 packets; changed 773; skipped 36; saved our_work/outputs/jamie-combined-edit-author-knn/10action1.length.pcap
+drop: 809 -> 729 packets; changed 80; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/10action1.drop.pcap
+duplicate: 809 -> 889 packets; changed 80; skipped 0; saved our_work/outputs/jamie-combined-edit-author-knn/10action1.duplicate.pcap
+tcp-flags: 809 -> 809 packets; changed 557; skipped 252; saved our_work/outputs/jamie-combined-edit-author-knn/10action1.tcp-flags.pcap
+length-and-tcp-flags: 809 -> 809 packets; changed 773; skipped 36; saved our_work/outputs/jamie-combined-edit-author-knn/10action1.length-and-tcp-flags.pcap
+Clean held-out results: {'packets': 1009, 'tn': 96, 'fp': 413, 'fn': 233, 'tp': 267, 'accuracy': 0.3597621407333994, 'false_positive_rate': 0.8113948919449901, 'malicious_recall': 0.534, 'malicious_f1': 0.45254237288135596}
+delay: 0 prediction changes over 1009 paired packets
+  Original: caught 267 of 500 malicious packets; missed 233; false alarms 413
+  Edited: caught 267 of 500 malicious packets; missed 233; false alarms 413
+length: 320 prediction changes over 1009 paired packets
+  Original: caught 267 of 500 malicious packets; missed 233; false alarms 413
+  Edited: caught 500 of 500 malicious packets; missed 0; false alarms 500
+drop: 0 prediction changes over 909 paired packets
+  Original: caught 239 of 450 malicious packets; missed 211; false alarms 373
+  Edited: caught 239 of 450 malicious packets; missed 211; false alarms 373
+duplicate: 0 prediction changes over 1009 paired packets
+  Original: caught 267 of 500 malicious packets; missed 233; false alarms 413
+  Edited: caught 267 of 500 malicious packets; missed 233; false alarms 413
+tcp-flags: 0 prediction changes over 1009 paired packets
+  Original: caught 267 of 500 malicious packets; missed 233; false alarms 413
+  Edited: caught 267 of 500 malicious packets; missed 233; false alarms 413
+length-and-tcp-flags: 320 prediction changes over 1009 paired packets
+  Original: caught 267 of 500 malicious packets; missed 233; false alarms 413
+  Edited: caught 500 of 500 malicious packets; missed 0; false alarms 500
+Unlabeled reference: 10action1.pcap (557 complete rows; no accuracy scores)
+delay: 0 prediction changes over 557 paired packets
+length: 0 prediction changes over 557 paired packets
+drop: 0 prediction changes over 504 paired packets
+duplicate: 0 prediction changes over 557 paired packets
+tcp-flags: 37 prediction changes over 557 paired packets
+length-and-tcp-flags: 37 prediction changes over 557 paired packets
+Report: our_work/outputs/jamie-combined-edit-author-knn/results.json
+CMP combined-edit author-knn: MATCHES archived results
+===== unit tests =====
+test_clean_reference_has_no_alert (test_baseline_signature_detector.BaselineSignatureDetectorTests) ... WARNING: getmacbyip failed on Permission denied: could not open /dev/bpf0. Make sure to be running Scapy as root ! (sudo)
+WARNING: MAC address to reach destination not found. Using broadcast.
+WARNING: getmacbyip failed on Permission denied: could not open /dev/bpf0. Make sure to be running Scapy as root ! (sudo)
+WARNING: MAC address to reach destination not found. Using broadcast.
+WARNING: more getmacbyip failed on Permission denied: could not open /dev/bpf0. Make sure to be running Scapy as root ! (sudo)
+WARNING: more MAC address to reach destination not found. Using broadcast.
+ok
+test_detects_all_five_controlled_changes (test_baseline_signature_detector.BaselineSignatureDetectorTests) ... ok
+test_all_writes_five_independent_outputs_and_manifests (test_pcap_modifier.PcapModifierTests) ... ok
+test_combined_all_tracks_original_packets_after_drop_and_duplicate (test_pcap_modifier.PcapModifierTests) ... ok
+test_delay_adds_to_each_interpacket_gap_and_preserves_source (test_pcap_modifier.PcapModifierTests) ... ok
+test_duplicate_every_nth_packet (test_pcap_modifier.PcapModifierTests) ... ok
+test_length_appends_bytes_and_leaves_source_unchanged (test_pcap_modifier.PcapModifierTests) ... ok
+test_payload_append_updates_pcap_wire_length (test_pcap_modifier.PcapModifierTests) ... ok
+test_remove_every_nth_packet (test_pcap_modifier.PcapModifierTests) ... ok
+test_tcp_flags_change_only_tcp_packets (test_pcap_modifier.PcapModifierTests) ... ok
+test_one_command_generates_and_flags_all_five_variants (test_run_demo.RunDemoTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.062s
+
+OK
+delay: 3 -> 3 packets; changed 2; skipped 0; saved /var/folders/rs/yfmx20_x71j2br6ngqwd02000000gn/T/tmpwu_kek55/out/tiny.delay.pcap
+length: 3 -> 3 packets; changed 3; skipped 0; saved /var/folders/rs/yfmx20_x71j2br6ngqwd02000000gn/T/tmpwu_kek55/out/tiny.length.pcap
+drop: 3 -> 2 packets; changed 1; skipped 0; saved /var/folders/rs/yfmx20_x71j2br6ngqwd02000000gn/T/tmpwu_kek55/out/tiny.drop.pcap
+duplicate: 3 -> 4 packets; changed 1; skipped 0; saved /var/folders/rs/yfmx20_x71j2br6ngqwd02000000gn/T/tmpwu_kek55/out/tiny.duplicate.pcap
+tcp-flags: 3 -> 3 packets; changed 2; skipped 1; saved /var/folders/rs/yfmx20_x71j2br6ngqwd02000000gn/T/tmpwu_kek55/out/tiny.tcp-flags.pcap
+combined-all: 3 -> 3 packets; changed 3; skipped 0; saved /var/folders/rs/yfmx20_x71j2br6ngqwd02000000gn/T/tmpgnuo864r/out/tiny.combined-all.pcap
+delay: 3 -> 3 packets; changed 2; skipped 0; saved /var/folders/rs/yfmx20_x71j2br6ngqwd02000000gn/T/tmp45vzx6r7/variants/clean.delay.pcap
+length: 3 -> 3 packets; changed 3; skipped 0; saved /var/folders/rs/yfmx20_x71j2br6ngqwd02000000gn/T/tmp45vzx6r7/variants/clean.length.pcap
+drop: 3 -> 2 packets; changed 1; skipped 0; saved /var/folders/rs/yfmx20_x71j2br6ngqwd02000000gn/T/tmp45vzx6r7/variants/clean.drop.pcap
+duplicate: 3 -> 4 packets; changed 1; skipped 0; saved /var/folders/rs/yfmx20_x71j2br6ngqwd02000000gn/T/tmp45vzx6r7/variants/clean.duplicate.pcap
+tcp-flags: 3 -> 3 packets; changed 2; skipped 1; saved /var/folders/rs/yfmx20_x71j2br6ngqwd02000000gn/T/tmp45vzx6r7/variants/clean.tcp-flags.pcap
+PASS clean reference: no alert
+PASS delay: inter_packet_timing_changed
+PASS length: packet_length_pattern_changed
+PASS drop: packets_removed_or_missing
+PASS duplicate: packets_duplicated_or_replayed
+PASS tcp-flags: tcp_flag_pattern_changed
+report: /var/folders/rs/yfmx20_x71j2br6ngqwd02000000gn/T/tmp45vzx6r7/results.json
+scope: controlled changes against one clean reference; not attack accuracy

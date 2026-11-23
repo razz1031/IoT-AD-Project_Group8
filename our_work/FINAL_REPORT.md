@@ -436,7 +436,10 @@ presentation page.
 - [x] Rerun each of the six conditions independently for both models and retain
   the commands, JSON comparisons, and test logs. AI-assisted execution with
   results reviewed by Rojan.
-- [ ] Record another teammate's independent verification of the final rerun evidence.
+- [x] Record another teammate's independent verification of the final rerun evidence.
+  Jamie Jones reran both six-condition suites, the padding + RST edit and the
+  11 unit tests on a separate Mac; all four reports matched byte for byte
+  ([audit entry 35](../AI_AUDIT.md#log)).
 - [x] Record Rojan's both-model six-condition batch, 11-test result, individual
   forest commands, earlier notebook/Wireshark checks, and confirmed
   review of the reported results. [AI audit](../AI_AUDIT.md)
@@ -445,7 +448,8 @@ presentation page.
 - [ ] Update/rehearse the presentation using the final six-condition results.
   The linked baseline slides predate the all-five experiment.
 - [ ] Commit and push the reviewed code, report, saved evidence, and audit.
-- [ ] Confirm submission of the proposal PDF and human-written Quanta article,
+- [ ] Confirm submission of the proposal PDF (the Quanta role was the midway
+  presentation, with no article submission; [audit entry 36](../AI_AUDIT.md#log)),
   deliver the presentation, submit the final repository, and complete peer feedback.
 
 The research experiment, saved evidence, report, command guide, and local results
