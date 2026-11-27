@@ -1,12 +1,20 @@
 # IoT AD research progress
 
-Last updated: November 22, 2026.
+Last updated: November 27, 2026.
 
 Maintain the current snapshot below and append substantive work to the history.
 This is the canonical record of research progress, separate from the course
 [AI audit](../AI_AUDIT.md). Guidance: [AI handoff](../AI_README.md).
 
 ## Where we are now
+
+**November 27 verification update:** Devin personally reproduced the historical
+first-fit 5-NN experiment (audit entry 13), supplied `cmp` exit code 0 and an
+11-test passing output. An agent read-only comparison also confirmed the generated
+report matches the archive. This does not establish an independent provenance audit
+or Devin’s reproduction of the final two-model study. See the
+[verification record](verification/devin-entry13-verification-2026-11-27.json).
+The audit wording is AI-drafted; Devin’s review of that wording remains pending.
 
 The research experiment and consolidated report are complete for the adapted
 packet-classifier scope. The [findings summary](FINAL_REPORT.md#findings-summary)
@@ -44,12 +52,15 @@ the unedited IoT-23 baseline.
   remain recorded, as do other members' actual literature checks. Review of the
   latest consolidated wording and another teammate's independent rerun remain
   pending. No additional approval or personal command execution is inferred.
-- **Git:** HEAD remains `9bbf7d8`; the consolidated docs, webpage revision, command
-  page, and added human-run evidence are not committed. Push/submission is not
-  established by this documentation update.
+- **Git:** observed HEAD is `2997eba`, including Jamie’s independent rerun records.
+  The November 27 Devin audit/progress update and verification record are not
+  committed; generated outputs and existing `.DS_Store` changes are also present.
+  No commit or push was performed in this session.
 
-Use `.venv-presentation` (Python 3.10.6, Scapy 2.6.1, scikit-learn 1.2.2) and
-Homebrew TShark 4.6.10 for the local commands. The separate `.venv` is older.
+The earlier presentation setup used `.venv-presentation` and Homebrew TShark.
+On Devin’s current machine, `.venv-presentation` is absent. His `.venv` reports
+Python 3.10.22, Scapy 2.6.1, and scikit-learn 1.2.2; TShark 4.6.9 is at
+`/Applications/Wireshark.app/Contents/MacOS/tshark`.
 Original source and historical evidence are preserved. Read the
 [test commands](TEST_COMMANDS.md) and [completion checklist](FINAL_REPORT.md#completion-and-verification)
 for presentation and handoff actions.
@@ -89,6 +100,12 @@ and dependency-file cleanup.
 | Final research report and demonstration | Research code, data, six-condition results, report and webpage complete for adapted scope | Rojan's output review recorded; presentation refresh, commit/push and submission remain |
 
 ## Exact next step
+
+For Devin’s current audit task: review the updated entry 13, member row, and
+verification record. To extend the sign-off beyond result reproduction, next
+inspect the documented label provenance, source-capture split, and packet pairing;
+do not mark that review complete based on passing tests alone.
+
 
 Have Rojan review the latest consolidated findings wording. Then have another
 teammate review/reproduce the final condition reruns and record
@@ -774,3 +791,26 @@ never mark a teammate's verification complete without that person's actual check
 - Commit: not committed. Exact next step: review this consolidated wording,
   finish additional teammate verification, refresh/rehearse the final presentation,
   and use a user-controlled commit/push and submission.
+
+### November 27 2026 Devin’s earlier-baseline reproducibility check
+
+- Devin updated `AI_AUDIT.md` entry 13 and his team-status row;
+  added `verification/devin-entry13-verification-2026-11-27.json`. Retained the
+  historical 10-test statement and separately recorded today’s 11-test run.
+- Supplied terminal output: Python 3.10.22, scikit-learn 1.2.2, Scapy 2.6.1,
+  TShark 4.6.9; experiment with `--model knn --unlabeled-capture
+  original/Dataset/10action1.pcap`, output `outputs/devin-entry13-check`.
+  `cmp` against `verification/paired-study-with-reference.json` returned 0.
+  `python -m unittest discover -s our_work/tests -v` reported 11 tests, OK.
+  Scapy MAC-lookup warnings did not fail that supplied run. The record preserves
+  full command arguments and identifies chat output as the human-run evidence.
+- Results: 349/509 benign false alarms, zero labeled prediction changes for
+  each edit, and 31/557 changes under RST on the unlabeled authors’ trace.
+  The agent independently compared existing report bytes and counts; it did
+  not rerun training or tests. No original-paper reproduction is claimed.
+- Entries 19–21 retain their feasibility limits. No human provenance/pairing
+  audit, final two-model rerun sign-off for Devin, or review of this new wording
+  is inferred. Next: Devin reviews the audit wording; provenance/source and
+  packet-pairing inspection is needed for a broader entry 13 sign-off.
+- Commit: not committed (observed HEAD `2997eba`). No code, setup, or supported
+  behavior changed; README and stable AI handoff edits were unnecessary.

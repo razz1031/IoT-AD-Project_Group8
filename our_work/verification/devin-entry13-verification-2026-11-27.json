@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-27",
+  "member": "Devin Suskic",
+  "scope": "Earlier first-fit 5-NN experiment, audit entry 13; not the final author-knn/Random Forest six-condition study",
+  "provenance": "Codex-guided commands personally run by Devin; environment, experiment output, cmp exit code and test output supplied by Devin in chat. This record summarizes those outputs and is not a raw terminal transcript.",
+  "environment_reported_by_devin": {
+    "python": "3.10.22",
+    "scikit_learn": "1.2.2",
+    "scapy": "2.6.1",
+    "tshark": "4.6.9",
+    "os": "macOS 15.4.1",
+    "cpu": "Apple M2"
+  },
+  "commands_provided": [
+    "python -m our_work.scripts.trainandtest --model knn --tshark /Applications/Wireshark.app/Contents/MacOS/tshark --unlabeled-capture original/Dataset/10action1.pcap --output-dir our_work/outputs/devin-entry13-check",
+    "cmp our_work/outputs/devin-entry13-check/results.json our_work/verification/paired-study-with-reference.json",
+    "echo \"Comparison exit code: $?\"",
+    "python -m unittest discover -s our_work/tests -v"
+  ],
+  "human_execution_evidence": {
+    "report": "our_work/outputs/devin-entry13-check/results.json",
+    "archive": "our_work/verification/paired-study-with-reference.json",
+    "cmp_exit_code_reported": 0,
+    "benign_false_alarms": 349,
+    "benign_packets": 509,
+    "labeled_prediction_changes_each_edit": 0,
+    "unlabeled_rst_prediction_changes": 31,
+    "unlabeled_rst_paired_packets": 557,
+    "tests_run": 11,
+    "test_result": "OK",
+    "warnings": "Scapy could not access /dev/bpf0 for MAC lookup and used broadcast; the supplied test run completed successfully without sudo."
+  },
+  "agent_read_only_check": {
+    "reports_identical": true,
+    "sha256": "1e38bd6fad13aa4886e767bdca670dc8c4af55230e58fdaadd43b1185e5b2a80",
+    "new_experiment_or_test_execution": false
+  },
+  "remaining_limits": [
+    "No independent human audit of label provenance, flow matching, train/test separation or packet alignment is claimed.",
+    "Unlabeled prediction changes do not establish detection correctness.",
+    "Entries 19\u201321 retain their existing feasibility limits.",
+    "Human review of this AI-drafted audit wording remains pending."
+  ]
+}
