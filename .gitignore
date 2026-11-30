@@ -1,4 +1,5 @@
 .venv/
+.DS_Store
 .venv-neural/
 .venv-hardware/
 __pycache__/
