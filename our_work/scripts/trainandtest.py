@@ -11,10 +11,10 @@ from pathlib import Path
 
 from scapy.all import rdpcap
 from sklearn import __version__ as sklearn_version
-from sklearn.metrics import confusion_matrix, f1_score
 from sklearn.neighbors import KNeighborsClassifier
 
 from .author_models import SEED, fit_rebuilt_forest, fit_released_knn
+from .evaluation import CLASSES, scores
 from .pcap_modifier import ALL_EDITS, COMBINED_EDIT, DISTURBANCES, sha256, write_test_capture
 from .prepare_iot23 import FEATURES, feature_vector, read_packets
 
@@ -22,7 +22,6 @@ from .prepare_iot23 import FEATURES, feature_vector, read_packets
 DATA = Path(__file__).resolve().parents[1] / "data" / "iot23"
 TRAIN = ("20-1", "4-1")
 TEST = ("21-1", "7-3")
-CLASSES = ("benign", "malicious")
 
 
 def load_labeled_capture(path, tshark):
@@ -48,21 +47,6 @@ def source_indices(name, size, selected):
     if name == "duplicate":
         return [index for index in indices for _ in range(1 + (index in selected))]
     return list(indices)
-
-
-def scores(labels, predictions):
-    tn, fp, fn, tp = map(int, confusion_matrix(labels, predictions, labels=CLASSES).ravel())
-    return {
-        "packets": len(labels),
-        "tn": tn,
-        "fp": fp,
-        "fn": fn,
-        "tp": tp,
-        "accuracy": (tn + tp) / len(labels),
-        "false_positive_rate": fp / (fp + tn) if fp + tn else None,
-        "malicious_recall": tp / (tp + fn) if tp + fn else None,
-        "malicious_f1": float(f1_score(labels, predictions, pos_label="malicious", zero_division=0)),
-    }
 
 
 def compare_capture(path, source, model, args):

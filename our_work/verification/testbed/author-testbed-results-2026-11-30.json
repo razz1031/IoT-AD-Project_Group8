@@ -1,0 +1,147 @@
+{
+  "task": "Device-profile classification with the supplied testbed data; not verified anomaly accuracy",
+  "label_provenance": "Device-IP filters from original/DeviceProfileTrain.py; manual IDs 1/2/3 by source profile",
+  "sources": [
+    {
+      "capture": "original/Dataset/Profile trace/PlugTkn.pcap",
+      "sha256": "2d4fac52d18104a3b3b31b48adafff6b38f14b3373b0f84aaeea4c3866f013f1",
+      "device_ip": "192.168.1.4",
+      "device_label": 1,
+      "filtered_rows": 171,
+      "complete_tcp_rows": 169
+    },
+    {
+      "capture": "original/Dataset/Profile trace/PlugWM.pcap",
+      "sha256": "84946aacb1cd4c2c21d675923bffc505a4083d4d12a8bb272db0e29a3952e153",
+      "device_ip": "192.168.1.5",
+      "device_label": 2,
+      "filtered_rows": 2019,
+      "complete_tcp_rows": 1959
+    },
+    {
+      "capture": "original/Dataset/Profile trace/bulb1.pcap",
+      "sha256": "cc8d7af4fc2826315d7163cf02263c958418448969005aac0de498aa0813f9dd",
+      "device_ip": "192.168.1.26",
+      "device_label": 3,
+      "filtered_rows": 589,
+      "complete_tcp_rows": 589
+    }
+  ],
+  "input_rows": 2779,
+  "complete_rows": 2717,
+  "training_rows": 2037,
+  "test_rows": 680,
+  "seed": 8,
+  "python_hash_seed": 0,
+  "trainer_sha256": "da4e565c69462b0a2466bfe40884d3c6b2f589a34ee2fea36d7dce4daf38b779",
+  "input_csv_sha256": "33306ebd5ce3522ed3405d599d1c97267f49b64329e5f254d58ee1cba92080e5",
+  "sklearn_version": "1.2.2",
+  "numpy_version": "1.23.5",
+  "python_version": "3.10.6",
+  "tshark_version": "TShark (Wireshark) 4.6.10 (Git commit eac916f07299).",
+  "estimator": "KNeighborsClassifier",
+  "features": [
+    "DestinationPort",
+    "Length",
+    "FlagValue"
+  ],
+  "accuracy": 0.9852941176470589,
+  "correct": 670,
+  "incorrect": 10,
+  "class_order": [
+    1,
+    2,
+    3
+  ],
+  "confusion_matrix": [
+    [
+      42,
+      0,
+      0
+    ],
+    [
+      0,
+      496,
+      3
+    ],
+    [
+      1,
+      6,
+      132
+    ]
+  ],
+  "classification_report": {
+    "1": {
+      "precision": 0.9767441860465116,
+      "recall": 1.0,
+      "f1-score": 0.988235294117647,
+      "support": 42
+    },
+    "2": {
+      "precision": 0.9880478087649402,
+      "recall": 0.9939879759519038,
+      "f1-score": 0.991008991008991,
+      "support": 499
+    },
+    "3": {
+      "precision": 0.9777777777777777,
+      "recall": 0.9496402877697842,
+      "f1-score": 0.9635036496350364,
+      "support": 139
+    },
+    "accuracy": 0.9852941176470589,
+    "macro avg": {
+      "precision": 0.9808565908630765,
+      "recall": 0.9812094212405627,
+      "f1-score": 0.9809159782538913,
+      "support": 680
+    },
+    "weighted avg": {
+      "precision": 0.9852503286746612,
+      "recall": 0.9852941176470589,
+      "f1-score": 0.9852152590672024,
+      "support": 680
+    }
+  },
+  "majority_class_accuracy": 0.7338235294117647,
+  "k_sweep_same_split": {
+    "1": 0.9838235294117647,
+    "3": 0.9852941176470589,
+    "5": 0.9852941176470589,
+    "7": 0.9882352941176471,
+    "9": 0.9897058823529412
+  },
+  "source_frame_overlap": 0,
+  "flows_shared_across_random_split": 165,
+  "test_rows_with_signature_seen_in_train": 508,
+  "validation_rows_matching_saved_model": 2717,
+  "validation_fix": "Generated copy changes only hardcoded model filename from RF to actual saved kNN",
+  "train_indices_sha256": "6c6dd98b3c8973f19987db44eb267e4ab97ba96892c1fe54ca04ad784cdef3c4",
+  "test_indices_sha256": "a323aa24e42579af66f8c4988b818919e1eb2b186fc5c3b5136b0d01450990df",
+  "flag_encoding": {
+    "0x0002": [
+      2
+    ],
+    "0x0004": [
+      0
+    ],
+    "0x0010": [
+      10
+    ],
+    "0x0011": [
+      11
+    ],
+    "0x0012": [
+      12
+    ],
+    "0x0014": [
+      14
+    ],
+    "0x0018": [
+      18
+    ],
+    "0x0019": [
+      1
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "task": "MUD scoped TCP SYN anomaly replication; not the complete published benchmark",
+  "model": "Unchanged original/trainandtest.py kNN k=5, newly fitted",
+  "seed": 8,
+  "learned_classes": [
+    0,
+    1
+  ],
+  "estimator_parameters": {
+    "algorithm": "auto",
+    "leaf_size": 30,
+    "metric": "minkowski",
+    "metric_params": null,
+    "n_jobs": null,
+    "n_neighbors": 5,
+    "p": 2,
+    "weights": "uniform"
+  },
+  "python_version": "3.10.6",
+  "sklearn_version": "1.2.2",
+  "trainer_sha256": "da4e565c69462b0a2466bfe40884d3c6b2f589a34ee2fea36d7dce4daf38b779",
+  "manifest_sha256": "7c80d0c99295bdaa29b4c26432c49352ee7a97afe7ca3ee89457841e216cc980",
+  "prepared_training_rows": 800,
+  "fitted_rows": 600,
+  "internal_holdout_rows": 200,
+  "external_test_rows": 800,
+  "external_test": {
+    "packets": 800,
+    "tn": 400,
+    "fp": 0,
+    "fn": 0,
+    "tp": 400,
+    "accuracy": 1.0,
+    "false_positive_rate": 0.0,
+    "malicious_recall": 1.0,
+    "malicious_f1": 1.0,
+    "malicious_precision": 1.0
+  },
+  "internal_holdout_accuracy": 1.0,
+  "source_packet_overlap": 0,
+  "k_sweep_same_fit_split": {
+    "1": {
+      "packets": 800,
+      "tn": 400,
+      "fp": 0,
+      "fn": 0,
+      "tp": 400,
+      "accuracy": 1.0,
+      "false_positive_rate": 0.0,
+      "malicious_recall": 1.0,
+      "malicious_f1": 1.0
+    },
+    "3": {
+      "packets": 800,
+      "tn": 400,
+      "fp": 0,
+      "fn": 0,
+      "tp": 400,
+      "accuracy": 1.0,
+      "false_positive_rate": 0.0,
+      "malicious_recall": 1.0,
+      "malicious_f1": 1.0
+    },
+    "5": {
+      "packets": 800,
+      "tn": 400,
+      "fp": 0,
+      "fn": 0,
+      "tp": 400,
+      "accuracy": 1.0,
+      "false_positive_rate": 0.0,
+      "malicious_recall": 1.0,
+      "malicious_f1": 1.0
+    },
+    "7": {
+      "packets": 800,
+      "tn": 400,
+      "fp": 0,
+      "fn": 0,
+      "tp": 400,
+      "accuracy": 1.0,
+      "false_positive_rate": 0.0,
+      "malicious_recall": 1.0,
+      "malicious_f1": 1.0
+    },
+    "9": {
+      "packets": 800,
+      "tn": 400,
+      "fp": 0,
+      "fn": 0,
+      "tp": 400,
+      "accuracy": 1.0,
+      "false_positive_rate": 0.0,
+      "malicious_recall": 1.0,
+      "malicious_f1": 1.0
+    }
+  },
+  "test_rows_with_signature_seen_in_fit": 567,
+  "unique_attack_test_signatures": 2,
+  "by_device": {
+    "Samsung Camera": {
+      "packets": 400,
+      "tn": 200,
+      "fp": 0,
+      "fn": 0,
+      "tp": 200,
+      "accuracy": 1.0,
+      "false_positive_rate": 0.0,
+      "malicious_recall": 1.0,
+      "malicious_f1": 1.0
+    },
+    "WEMO Power Switch": {
+      "packets": 400,
+      "tn": 200,
+      "fp": 0,
+      "fn": 0,
+      "tp": 200,
+      "accuracy": 1.0,
+      "false_positive_rate": 0.0,
+      "malicious_recall": 1.0,
+      "malicious_f1": 1.0
+    }
+  },
+  "limitations": [
+    "Two devices; incoming local SYN requests only",
+    "New capped episode/day split, not recovered original table/split",
+    "Test request signatures also occur in fitting; not unseen-attack generalization",
+    "Three released packet features; no event/controller/rollback reproduction"
+  ],
+  "class_ids": {
+    "anomaly": 0,
+    "benign": 1
+  },
+  "paper_comparison": "Figure 7 MUD kNN about 91%; not directly equivalent in scope/split"
+}

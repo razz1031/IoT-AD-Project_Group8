@@ -1,0 +1,4 @@
+MUD external test: {'packets': 800, 'tn': 400, 'fp': 0, 'fn': 0, 'tp': 400, 'accuracy': 1.0, 'false_positive_rate': 0.0, 'malicious_recall': 1.0, 'malicious_f1': 1.0, 'malicious_precision': 1.0}
+Fitted rows: 600 separate external test: 800
+k sensitivity: {'1': 1.0, '3': 1.0, '5': 1.0, '7': 1.0, '9': 1.0}
+Report: /Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/our_work/outputs/pcap_extraction/mud/run/results.json

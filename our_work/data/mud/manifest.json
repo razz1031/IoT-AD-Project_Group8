@@ -1,0 +1,134 @@
+{
+  "publisher": "https://iotanalytics.unsw.edu.au/attack-data.html",
+  "sources": {
+    "18-05-28.prefix.pcap": {
+      "bytes": 67108864,
+      "sha256": "26b805b408a2c706a1e9598dd3c0973fda26b5abf9067562f635cd2c83053652",
+      "incomplete_tail_bytes_discarded": 784,
+      "url": "https://iotanalytics.unsw.edu.au/anomaly-data/pcap/benign/18-05-28.pcap",
+      "http_range": "bytes=0-67108863"
+    },
+    "18-05-29.prefix.pcap": {
+      "bytes": 67108864,
+      "sha256": "8aebb8a3c0c4ad033da4543cc6ee5b9626dad64dcce702e24ca6b1a73c27bdfa",
+      "incomplete_tail_bytes_discarded": 220,
+      "url": "https://iotanalytics.unsw.edu.au/anomaly-data/pcap/benign/18-05-29.pcap",
+      "http_range": "bytes=0-67108863"
+    },
+    "18-06-01.pcap": {
+      "bytes": 2874852804,
+      "sha256": "befc3f6882a2b3137652a81af1deba4f71d3cbd4b80db6344c2d64a9fc112bed",
+      "url": "https://iotanalytics.unsw.edu.au/anomaly-data/pcap/AttackAndBenign/18-06-01.pcap"
+    }
+  },
+  "files_sha256": {
+    "train.csv": "dccd3685b799dac7296d882c24b37aa55df2367e14dcbab6dfac9698f03e3c21",
+    "test.csv": "b3f64329778727d3c0bcf2ec302576a2fdae522624d748c37550b85f0f1a3b99",
+    "annotations.zip": "1990c33d5430c4939336d79b08e9ba6a90a8c97621069cb748c3c0282d1eaafd",
+    "attackinfo.xlsx": "dccfd77698f9be527515192147f8d72ac168200229f0591eaf46086858b1fc41",
+    "18-05-28.prefix.pcap.selected.pcapng": "e77ccaf26008e3afd9642c8c92d71500cc2121fd0dbf3124fcd040453bb2d048",
+    "18-05-29.prefix.pcap.selected.pcapng": "716f1458fbab8d415cd82b396f24c90afba0778ee5c0bafa4c46d2ed63e5e070",
+    "18-06-01.pcap.selected.pcapng": "c6a6f7e3e765dfa6a7908bcfb832e0cf2dd37b08447ca25e0f9a823694dc10e9"
+  },
+  "label_ids": {
+    "anomaly": 0,
+    "benign": 1
+  },
+  "episodes": [
+    {
+      "mac": "ec:1a:59:79:f4:89",
+      "device": "WEMO Power Switch",
+      "ip": "192.168.1.223",
+      "port": 49153,
+      "start": "1527856158",
+      "end": "1527856758",
+      "rate": 1,
+      "member": "annotations/ec1a5979f489.csv",
+      "line": 4
+    },
+    {
+      "mac": "ec:1a:59:79:f4:89",
+      "device": "WEMO Power Switch",
+      "ip": "192.168.1.223",
+      "port": 49153,
+      "start": "1527857765",
+      "end": "1527858365",
+      "rate": 10,
+      "member": "annotations/ec1a5979f489.csv",
+      "line": 5
+    },
+    {
+      "mac": "ec:1a:59:79:f4:89",
+      "device": "WEMO Power Switch",
+      "ip": "192.168.1.223",
+      "port": 49153,
+      "start": "1527859377",
+      "end": "1527859977",
+      "rate": 100,
+      "member": "annotations/ec1a5979f489.csv",
+      "line": 6
+    },
+    {
+      "mac": "00:16:6c:ab:6b:88",
+      "device": "Samsung Camera",
+      "ip": "192.168.1.248",
+      "port": 49152,
+      "start": "1527860996",
+      "end": "1527861596",
+      "rate": 1,
+      "member": "annotations/00166cab6b88.csv",
+      "line": 4
+    },
+    {
+      "mac": "00:16:6c:ab:6b:88",
+      "device": "Samsung Camera",
+      "ip": "192.168.1.248",
+      "port": 49152,
+      "start": "1527862604",
+      "end": "1527863204",
+      "rate": 10,
+      "member": "annotations/00166cab6b88.csv",
+      "line": 5
+    },
+    {
+      "mac": "00:16:6c:ab:6b:88",
+      "device": "Samsung Camera",
+      "ip": "192.168.1.248",
+      "port": 49152,
+      "start": "1527864215",
+      "end": "1527864815",
+      "rate": 100,
+      "member": "annotations/00166cab6b88.csv",
+      "line": 6
+    }
+  ],
+  "eligible_by_group": {
+    "18-05-28.prefix.pcap:00:16:6c:ab:6b:88": 439,
+    "18-05-28.prefix.pcap:ec:1a:59:79:f4:89": 499,
+    "18-05-29.prefix.pcap:ec:1a:59:79:f4:89": 584,
+    "18-05-29.prefix.pcap:00:16:6c:ab:6b:88": 373,
+    "ec:1a:59:79:f4:89:1": 570,
+    "ec:1a:59:79:f4:89:10": 3936,
+    "ec:1a:59:79:f4:89:100": 10007,
+    "00:16:6c:ab:6b:88:1": 570,
+    "00:16:6c:ab:6b:88:10": 3966,
+    "00:16:6c:ab:6b:88:100": 9970
+  },
+  "selected_by_group": {
+    "18-05-28.prefix.pcap:00:16:6c:ab:6b:88": 200,
+    "18-05-28.prefix.pcap:ec:1a:59:79:f4:89": 200,
+    "18-05-29.prefix.pcap:ec:1a:59:79:f4:89": 200,
+    "18-05-29.prefix.pcap:00:16:6c:ab:6b:88": 200,
+    "ec:1a:59:79:f4:89:1": 100,
+    "ec:1a:59:79:f4:89:10": 100,
+    "ec:1a:59:79:f4:89:100": 200,
+    "00:16:6c:ab:6b:88:1": 100,
+    "00:16:6c:ab:6b:88:10": 100,
+    "00:16:6c:ab:6b:88:100": 200
+  },
+  "workbook_devices": "Attacks!A3:E4",
+  "workbook_attacker": "Experiments!A29:K31",
+  "rule": "Normal: publisher benign recording and device MAC/IP. Attack: annotated window, target MAC/IP/port, attacker IP, SYN-only.",
+  "selection": "First eligible frames per group; caps fixed before fitting",
+  "sample_rows_per_split": 800
+}

@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-30",
+  "verification": "AI-assisted execution; human review pending",
+  "baseline_unchanged": {
+    "correct": 670,
+    "test_rows": 680,
+    "accuracy": 0.9852941176470589
+  },
+  "probe": {
+    "capture": "original/Dataset/Profile trace/anomaly.pcap",
+    "sha256": "faee4cab74730b76ccdbbf39226a299016244457be9792598fb4e640de8e597c",
+    "frames": 46637,
+    "complete_tcp_rows": 23092,
+    "scored_rows": 23092,
+    "unseen_flag_rows_not_scored": 0,
+    "fitted_classes": [
+      1,
+      2,
+      3
+    ],
+    "prediction_counts": {
+      "3": 4363,
+      "2": 14624,
+      "1": 4105
+    },
+    "anomaly_class_0_predictions": 0,
+    "frames_with_selected_device_ip": 38,
+    "ground_truth_available": false,
+    "accuracy_computed": false,
+    "interpretation": "Predictions only. No learned class 0/rejection rule in this fit; filename is not truth."
+  },
+  "original_metric_status": "Not verified: missing trusted class-0/event labels and published evaluation assignments",
+  "release_check": "author-label-release-check-2026-11-30.json"
+}

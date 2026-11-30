@@ -1,0 +1,5 @@
+Original kNN: 670/680 correct (98.53%); device classification
+Confusion matrix: [[42, 0, 0], [0, 496, 3], [1, 6, 132]]
+k sweep: {'1': 0.9838235294117647, '3': 0.9852941176470589, '5': 0.9852941176470589, '7': 0.9882352941176471, '9': 0.9897058823529412}
+Validation predictions checked: 2717
+Report: /Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8/our_work/outputs/pcap_extraction/author-testbed/results.json
