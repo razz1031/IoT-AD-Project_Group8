@@ -1,12 +1,20 @@
 # IoT AD research progress
 
-Last updated: November 27, 2026.
+Last updated: November 30, 2026.
 
 Maintain the current snapshot below and append substantive work to the history.
 This is the canonical record of research progress, separate from the course
 [AI audit](../AI_AUDIT.md). Guidance: [AI handoff](../AI_README.md).
 
 ## Where we are now
+
+**November 30 source documentation:** The [dataset README](data/iot23/README.md)
+now explains the CTU/Stratosphere IoT-23 source, download mirror, training pool,
+1,009-packet held-out test set, label origins, and distinction from the original
+paper's datasets and authors' unlabeled recordings. Counts were checked against
+the four manifests and all four PCAP hashes match. Documentation only; no new
+experiment or human verification was recorded. This update is not committed.
+
 
 **November 27 verification update:** Devin personally reproduced the historical
 first-fit 5-NN experiment (audit entry 13), supplied `cmp` exit code 0 and an
@@ -814,3 +822,23 @@ never mark a teammate's verification complete without that person's actual check
   packet-pairing inspection is needed for a broader entry 13 sign-off.
 - Commit: not committed (observed HEAD `2997eba`). No code, setup, or supported
   behavior changed; README and stable AI handoff edits were unnecessary.
+
+
+### November 30 2026 dataset source explanation
+
+- Rojan requested an explicit explanation of where the data came from inside
+  the data folder. Expanded `data/iot23/README.md` with the CTU v2 download
+  mirror, dataset creators and collection institution, exact excerpt counts,
+  label provenance, and separate train/test roles. The final model fits use
+  750 rows from the 1,001-packet training pool; the held-out set contains
+  500 malicious and 509 benign packets.
+- Distinguished the paper's MUD, Mon(IoT)r, PingPong, and 12-device testbed data
+  from our replacement IoT-23 experiment. Explained the limited roles of the
+  authors' unlabeled `10action1.pcap` and `Govee.pcap` recordings.
+- Reused the paper Section V-A, public CTU mirror, and Zenodo source checks from
+  the preceding source review. Checked stated counts against each JSON label
+  manifest and verified all four excerpt hashes. Existing script and command
+  guide edits were preserved. No model, capture, label, or research result changed.
+- Added audit entry 38 for this AI-assisted documentation update, with human
+  wording review pending. Commit: not committed. Exact next step: review this
+  source explanation for the presentation and use the existing test commands.

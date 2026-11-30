@@ -33,10 +33,18 @@ run_test delay 1000      # Change the extra delay to one second and test again
 To repeat all six with kNN, change the model and run the six commands again:
 
 ```bash
+
+cd "/Users/rojanregmi/Desktop/Security/4371/IoT-AD-Project_Group8"
+source .venv-presentation/bin/activate
+export PATH="/opt/homebrew/bin:$PATH"
 MODEL=author-knn
-for test in delay length drop duplicate tcp-flags combined-all; do
-  run_test "$test"
-done
+run_test() {
+  python -m our_work.scripts.trainandtest \
+    --model "$MODEL" --test "$1" --delay-ms "${2:-100}" \
+    --tshark /opt/homebrew/bin/tshark \
+    --output-dir "our_work/outputs/paired_study/manual-$MODEL-$1-${2:-100}" --overwrite
+}
+
 ```
 
 ## Modify a recording without running detection
@@ -54,7 +62,6 @@ changes. It evaluates both held-out recordings. Add `--test-capture 21-1` inside
 the function for only the 509-packet recording.
 
 ## Refresh the presentation and verify the saved results
-
 Skip the last server command if the local page is already running.
 
 ```bash

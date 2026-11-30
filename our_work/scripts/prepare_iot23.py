@@ -1,4 +1,4 @@
-"""Extract released packet features and join IoT-23's published flow labels."""
+"""Extract released packet features and join IoT-23's published flow labels. Reads packets from a recording using TShark"""
 
 from __future__ import annotations
 
