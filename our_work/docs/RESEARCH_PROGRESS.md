@@ -4,11 +4,148 @@ Last updated: November 30, 2026.
 
 Maintain the current snapshot below and append substantive work to the history.
 This is the canonical record of research progress, separate from the course
-[AI audit](../AI_AUDIT.md). Guidance: [AI handoff](../AI_README.md).
+[AI audit](../../AI_AUDIT.md). Guidance: [AI handoff](AI_README.md).
 
 ## Where we are now
 
-**November 30 source documentation:** The [dataset README](data/iot23/README.md)
+The repository is now grouped by purpose: current reports in `our_work/reports/`,
+working notes and secondary commands in `our_work/docs/`, the extraction notebook
+in `our_work/notebooks/`, and evidence grouped by experiment under
+`our_work/verification/`. The canonical reproduction guide is root
+[TEST_COMMANDS.md](../../TEST_COMMANDS.md). Active script/data paths are unchanged.
+
+The MUD entry script now shows the run as named steps: read, check, train,
+evaluate and save. Its console output uses packet counts rather than a raw
+metrics dictionary. The full report and packet predictions are unchanged.
+
+The active code has two entry points:
+
+- `python -m our_work.scripts.reproduce_mud`: the labeled, two-device MUD
+  replication. Saved result: TP 400, FN 0, FP 0, TN 400 on 800 external test
+  packets. Its two attack signatures occur in fitting; this is not the full
+  published benchmark. Human review is still pending in the existing audit.
+- `python -m our_work.scripts.trainandtest`: the IoT-23 traffic-edit study with
+  a fixed kNN or Random Forest. Five individual edits and all five combined
+  remain available; no labels, inputs or scientific results changed in cleanup.
+
+The unused Govee detector/runner and their three tests have been removed.
+Initial setup probes, the device-only testbed runner and superseded slides are
+in `archive/`. The current eight tests cover the packet modifier. Both studies
+use `scripts/evaluation.py` for metrics. The optional IoT-23 HTML results page
+is retained. `original/`, input data and dated verification evidence are intact.
+
+Cleanup verification: MUD and both full IoT-23 reports match their saved JSON
+byte for byte; all eight remaining tests pass; original source hashes match.
+Existing audit wording was preserved; evidence links follow the moved files.
+Changes are staged for three user-controlled commits: cleanup and organization,
+MUD reproduction, and updated guides/audit. Local path lists for the three
+groups are in `.git/commit-groups/`. No commit or push has been performed.
+HEAD is `2051567`; the local branch is one commit behind `origin/main`, verified
+against the remote on November 30. That incoming team-audit change has not been
+merged into the staged work.
+
+Next: run the three prepared commit commands, then sync the incoming team-audit
+change before pushing. Complete actual human review of the new MUD result
+before submission. Use the main README and TEST_COMMANDS.md for experiment
+commands.
+
+## Earlier snapshots
+
+The following snapshots retain the state and instructions recorded at the time.
+Use the current summary above when resuming work.
+
+**November 30 labeled MUD replication completed at its declared scope:** After
+the testbed-label limitation was confirmed, Rojan authorized whichever original
+paper dataset supports a defensible run. Used MUD, explicitly named in paper
+Table III, with official UNSW benign recordings, attack intervals, and
+device/attacker metadata. The unchanged authors' kNN trainer now learns class
+0 (annotated SYN attack requests) and class 1 (normal publisher recordings).
+It fitted 600 rows from an 800-row training pool and scored the separate 800-row
+test: TP 400, FN 0, FP 0, TN 400; accuracy, precision, recall and F1 100%.
+Normal days and attack episodes are disjoint; source-frame overlap is zero.
+
+This is a **limited original-benchmark replication**, not the exact published
+MUD result: two devices, incoming local SYN requests only, capped samples and
+a reconstructed split. There are only two attack feature signatures, both seen
+in fitting; 567/800 total test signatures occur in fitting. Paper Figure 7's
+MUD kNN bar is approximately 91%; our narrower 100% is not a matched benchmark
+or an improvement claim. k=1/3/5/7/9 all score 100% on the same sample.
+
+The compact 556 KB data package includes CSVs, selected PCAPs, original publisher
+metadata and hashes. All 1,600 rows/labels were checked against selected packet
+bytes; repeat runs match result JSON and all test predictions. All 11 existing
+tests passed and all 46 original-file hashes remain unchanged. See
+[protocol and comparison](../reports/MUD_REPRODUCTION.md) and
+[verification](../verification/mud/mud-replication-verification-2026-11-30.json).
+
+Technical run, source/label checks and report are ready for the scoped
+reproducibility component. Before submission, a human must rerun/review the
+results and label rules and record their actual check in audit entry 41.
+Do not mark Rojan or any teammate as having verified this new work yet.
+Command: `python -m our_work.scripts.reproduce_mud` in the existing environment.
+No raw download or TShark execution is needed for this included-data rerun.
+HEAD remains `2051567`; these changes are not staged, committed or pushed.
+
+**November 30 anomaly-verification follow-up:** Checked the public release's
+two branches and all 19 commits/47 historical paths; no standalone prepared
+label table/classifier artifact was found and there are no releases. The
+three-device fit learns IDs 1/2/3 only, so its closed-set kNN has no class-0
+anomaly output. Its optional read-only `--probe-anomaly` scored all 23,092
+complete TCP rows in supplied `anomaly.pcap`: 4,105/14,624/4,363 predictions
+for IDs 1/2/3, and zero class-0 predictions. No anomaly ground truth or accuracy
+was invented. This does not measure failure of the unavailable published fit.
+The device baseline remains 670/680 (98.53%). See the
+[label/release check](../verification/source/author-label-release-check-2026-11-30.json)
+and [probe](../verification/testbed/author-anomaly-probe-2026-11-30.json).
+
+The specific blocker to numerical verification of the paper's anomaly score is
+the chosen experiment's trusted anomaly/event labels and evaluation definition.
+The current report documents that reproduction limit. Next: obtain the original
+labeled table (including class 0) or equivalent verified annotations; do not
+assign every frame in `anomaly.pcap` class 0 from its name or treat device
+accuracy as anomaly accuracy. No new external dataset or detector was added.
+
+**Historical dataset-route correction, now resolved:** Correct the earlier overly broad
+framing of MUD as an unrelated replacement: Table III explicitly lists MUD as
+one of the paper's original evaluation datasets, and its publisher provides
+attack intervals and device/attacker metadata. Using it would permit a labeled
+anomaly reconstruction with declared scope/split differences. Because the user
+asked to remove the earlier MUD work, asked whether to use that original public
+benchmark or remain restricted to the supplied testbed files. No MUD experiment
+has been restored or downloaded pending that choice.
+
+**November 30 supplied-author-data reproduction:** Rojan clarified that the
+professor did not select seven files; the goal is to reproduce and document a
+result using at least one dataset used by the research. We chose the authors'
+supplied testbed profiles explicitly referenced by `DeviceProfileTrain.py`:
+`PlugTkn.pcap`, `PlugWM.pcap`, and `bulb1.pcap`, with its own IP filters.
+No external dataset or downloads were used for the experiment.
+
+The unchanged `original/trainandtest.py` now runs on a compatible CSV prepared
+from these files. The manual labels identify the three device profiles (IDs
+1/2/3), not normal/anomalous traffic. After dropping incomplete rows, kNN fits
+2,037 rows and correctly classifies 670/680 test packets (98.53%, ten errors).
+Seeds: NumPy 8 and Python hash 0. A generated validation copy changes only its
+hardcoded model filename to the actual saved kNN; all 2,717 predictions match.
+All 46 original-file hashes remain unchanged and all 11 existing tests passed.
+Repeat runs match scientific results and the packet-prediction CSV exactly.
+
+This is a verified execution of the released device-profile classifier on the
+authors' own data, not verification of the paper's anomaly accuracy. Figure 7
+plots testbed kNN anomaly identification at approximately 92%; the label task,
+sample, and split are not equivalent to our three-profile 98.53% result.
+The random packet split shares 165 flows and 508 test feature vectors with
+training. Do not claim that a nearby percentage reproduces the paper's figure.
+See [methods and limits](../archive/reports/ORIGINAL_TESTBED_REPRODUCTION.md) and
+[verification](../verification/testbed/author-testbed-verification-2026-11-30.json).
+
+Current HEAD: `2051567`; this runner, evidence, and documentation are not
+committed. Nothing is staged or pushed. Exact next step: review this scoped
+result, and establish the paper's original anomaly/event labels and evaluation
+definition before claiming its published anomaly score is verified. Human
+review of this new run remains pending. Earlier IoT-23 results remain unchanged.
+
+**November 30 source documentation:** The [dataset README](../data/iot23/README.md)
 now explains the CTU/Stratosphere IoT-23 source, download mirror, training pool,
 1,009-packet held-out test set, label origins, and distinction from the original
 paper's datasets and authors' unlabeled recordings. Counts were checked against
@@ -21,11 +158,11 @@ first-fit 5-NN experiment (audit entry 13), supplied `cmp` exit code 0 and an
 11-test passing output. An agent read-only comparison also confirmed the generated
 report matches the archive. This does not establish an independent provenance audit
 or Devin’s reproduction of the final two-model study. See the
-[verification record](verification/devin-entry13-verification-2026-11-27.json).
+[verification record](../verification/iot23/devin-entry13-verification-2026-11-27.json).
 The audit wording is AI-drafted; Devin’s review of that wording remains pending.
 
 The research experiment and consolidated report are complete for the adapted
-packet-classifier scope. The [findings summary](FINAL_REPORT.md#findings-summary)
+packet-classifier scope. The [findings summary](../reports/FINAL_REPORT.md#findings-summary)
 now covers original detection counts, all five individual edits, two-edit and
 all-five combinations, extraction and source-code findings, integration checks,
 and interpretation limits. The main local webpage table shows caught, missed,
@@ -70,23 +207,23 @@ On Devin’s current machine, `.venv-presentation` is absent. His `.venv` report
 Python 3.10.22, Scapy 2.6.1, and scikit-learn 1.2.2; TShark 4.6.9 is at
 `/Applications/Wireshark.app/Contents/MacOS/tshark`.
 Original source and historical evidence are preserved. Read the
-[test commands](TEST_COMMANDS.md) and [completion checklist](FINAL_REPORT.md#completion-and-verification)
+[test commands](../../TEST_COMMANDS.md) and [completion checklist](../reports/FINAL_REPORT.md#completion-and-verification)
 for presentation and handoff actions.
 
 ## Evidence and what it establishes
 
 | Evidence | Recorded result | Limit |
 | --- | --- | --- |
-| [Core results](verification/core/core-results.json) | 32 PASS, 5 CONFIRMED_BLOCKER, 3 NOT_RUN | Includes import/syntax/fixture checks, not paper reproduction |
-| [Real capture extraction](verification/core/tshark-real-capture.log) | 809 extracted records | Establishes parsing, not normal/anomaly labels |
-| [Neural results](verification/neural-results.json) | Legacy imports and tiny fit partly work; one import fails | Complete neural experiments not run |
-| [Device import results](verification/hardware-results.json) | Three package imports/API names pass; lightgovee unresolved | No physical devices tested |
-| [Copy manifest](verification/upstream-copy-manifest.json) | 46 original files with SHA-256 hashes and current paths | Baseline provenance, not evidence of full system operation |
+| [Core results](../verification/setup/core/core-results.json) | 32 PASS, 5 CONFIRMED_BLOCKER, 3 NOT_RUN | Includes import/syntax/fixture checks, not paper reproduction |
+| [Real capture extraction](../verification/setup/core/tshark-real-capture.log) | 809 extracted records | Establishes parsing, not normal/anomaly labels |
+| [Neural results](../verification/setup/neural-results.json) | Legacy imports and tiny fit partly work; one import fails | Complete neural experiments not run |
+| [Device import results](../verification/setup/hardware-results.json) | Three package imports/API names pass; lightgovee unresolved | No physical devices tested |
+| [Copy manifest](../verification/source/upstream-copy-manifest.json) | 46 original files with SHA-256 hashes and current paths | Baseline provenance, not evidence of full system operation |
 | [Dependency report](DEPENDENCY_COMPATIBILITY.md) | Tested versions, known blockers, six archived dependency lists | Only observed platform/version compatibility |
-| [Prototype results](verification/baseline-signature-detector-results.json) | Clean Govee matched; all five controlled variants flagged by the separate prototype | One exact reference; not IoT-AD model performance or attack accuracy |
-| [Paired study](verification/paired-study-results.json) | 65.4% clean accuracy; 349/509 benign false alarms; zero paired prediction changes | Adapted 5-NN, one malware family and two test captures |
-| [Combined study](verification/paired-study-with-reference.json) | Same labeled results plus 31/557 RST prediction changes on an author trace | No ground truth on the author trace |
-| [Original pipeline audit](ORIGINAL_PIPELINE_AUDIT.md) | No prepared CSV/model in local or public upstream tree; train/validation expect different models | Does not prove the paper's algorithm is missing; exact released pipeline is not runnable from available artifacts |
+| [Prototype results](../verification/archive/baseline-signature-detector-results.json) | Clean Govee matched; all five controlled variants flagged by the separate prototype | One exact reference; not IoT-AD model performance or attack accuracy |
+| [Paired study](../verification/iot23/paired-study-results.json) | 65.4% clean accuracy; 349/509 benign false alarms; zero paired prediction changes | Adapted 5-NN, one malware family and two test captures |
+| [Combined study](../verification/iot23/paired-study-with-reference.json) | Same labeled results plus 31/557 RST prediction changes on an author trace | No ground truth on the author trace |
+| [Original pipeline audit](../archive/reports/ORIGINAL_PIPELINE_AUDIT.md) | No prepared CSV/model in local or public upstream tree; train/validation expect different models | Does not prove the paper's algorithm is missing; exact released pipeline is not runnable from available artifacts |
 
 The consolidated requirements matched the tested environment in a pip dry run;
 `pip check` reported no broken requirements. File reorganization checks verified
@@ -99,7 +236,7 @@ and dependency-file cleanup.
 | Milestone | Status | Evidence needed to complete it |
 | --- | --- | --- |
 | Preserve source, organize project, document dependencies | Setup committed as `8c90a4f` | Manifest and checks; `original/DeviceStateData.py` remains local/untracked because it contains device keys |
-| Establish data/label provenance and feature extraction | 809 rows matched the archive; IoT-23 label sources documented | Original trace has no verified labels; the [dataset notes](data/iot23/README.md) explain the IoT-23 labels |
+| Establish data/label provenance and feature extraction | 809 rows matched the archive; IoT-23 label sources documented | Original trace has no verified labels; the [dataset notes](../data/iot23/README.md) explain the IoT-23 labels |
 | Train and evaluate one real-data baseline | Ran a fresh 5-NN fit on two IoT-23 captures and held out two others | Exact author fit is unavailable; adaptation scope is documented |
 | Implement and verify controlled PCAP disturbances | Modifier tests passed; separate prototype flags all five Govee changes | Controlled exact-reference demo only; not the authors' detector or an attack-accuracy result |
 | Separate detector demo | One-command prototype flags five known changes; the current suite has 11 passing tests | Exact-reference demonstration only; no normal variability/false-alarm study or IoT-AD reproduction |
@@ -121,8 +258,8 @@ their actual verification in the audit. Use the final six-condition results
 to refresh and rehearse the presentation. Review the Git diff, then let the user choose the final commit and push. Confirm
 proposal and Quanta submission, final repository submission, and peer feedback.
 The experimental comparison is complete for the documented adapted scope.
-[Final report and checklist](FINAL_REPORT.md#completion-and-verification) ·
-[AI audit](../AI_AUDIT.md#log)
+[Final report and checklist](../reports/FINAL_REPORT.md#completion-and-verification) ·
+[AI audit](../../AI_AUDIT.md#log)
 
 ## Decisions and corrections
 
@@ -197,7 +334,7 @@ and latest scope correction supersede earlier next-step recommendations.
   0.00000019 s maximum error; 205 packets lengthened by one byte; 20 selected
   packets removed; 20 selected packets duplicated; all 162 TCP flags set to R
   while 45 non-TCP packets stayed unchanged. Saved the report in
-  `our_work/verification/pcap-disturbance-verification.json`.
+  `our_work/verification/archive/pcap-disturbance-verification.json`.
 - Reran `python -m unittest discover -s our_work/tests -v`; all 6 tests passed.
   Scapy printed macOS BPF/MAC-resolution warnings in the synthetic integration
   test; output completed and the test suite returned `OK`.
@@ -235,7 +372,7 @@ and latest scope correction supersede earlier next-step recommendations.
 - Ran it on the clean Govee capture and all five derivatives. The clean capture
   matched; delay, length, removal, duplication, and TCP-flag variants each
   triggered the corresponding feature alert. Results are saved in
-  `our_work/verification/baseline-signature-detector-results.json`.
+  `our_work/verification/archive/baseline-signature-detector-results.json`.
 - Added tests for clean-reference behavior and all five known edits.
   `python -m unittest discover -s our_work/tests -v` passed all 8 tests. Existing
   Scapy BPF/MAC-resolution warnings appeared in the synthetic integration test;
@@ -256,7 +393,7 @@ and latest scope correction supersede earlier next-step recommendations.
 - Ran `.venv/bin/python -m our_work.scripts.run_demo --overwrite` on the bundled
   Govee PCAP. Clean reference matched; delay, length, removal, duplication, and
   TCP-flag variants all raised their expected alerts. Saved
-  `our_work/verification/demo-results.json`.
+  `our_work/verification/archive/demo-results.json`.
 - Reran `python -m unittest discover -s our_work/tests -v`; all 9 tests passed.
   `git diff --check` passed. The demo's exact-reference and synthetic-label limits
   are stated in its output and README.
@@ -301,7 +438,7 @@ and latest scope correction supersede earlier next-step recommendations.
 
 - Reviewed the accepted IoT-AD preprint, current preprocessing/training/validation
   source, Scapy documentation, and 2025/2026 robustness/timing preprints.
-- Added [Scapy research options](SCAPY_RESEARCH_OPTIONS.md), with source evidence,
+- Added [Scapy research options](../archive/notes/SCAPY_RESEARCH_OPTIONS.md), with source evidence,
   a candidate timing detector, controls, synthetic-label limits, and a fair test plan.
 - Confirmed selectors in `trainandtest.py:67` and `validation.py:54` omit time;
   `preprocess.py:10` exports timestamps. No experiment was run this session.
@@ -382,8 +519,8 @@ and latest scope correction supersede earlier next-step recommendations.
 - Attempted to install the pinned `requirements.txt` into `.venv` to probe an ML
   training path; pip stalled while importing and was interrupted. Scapy 2.6.1
   remains available; scikit-learn and NumPy are still absent from that venv.
-- Evidence: [original pipeline audit](ORIGINAL_PIPELINE_AUDIT.md),
-  `our_work/verification/demo-results.json`, and the upstream repository linked
+- Evidence: [original pipeline audit](../archive/reports/ORIGINAL_PIPELINE_AUDIT.md),
+  `our_work/verification/archive/demo-results.json`, and the upstream repository linked
   from the audit. Commit: not committed.
 - Exact next step: recover documented labeled inputs and the matching trained
   model, or obtain team/instructor agreement to present the current prototype as
@@ -400,7 +537,7 @@ and latest scope correction supersede earlier next-step recommendations.
 - Re-ran `.venv/bin/python -m our_work.scripts.run_demo --overwrite` on the
   bundled 207-packet Govee reference. The clean reference produced no alert and
   the five intentional changes produced the expected prototype alerts. The
-  report is `our_work/verification/demo-results.json`. This does not test the
+  report is `our_work/verification/archive/demo-results.json`. This does not test the
   authors' model or establish attack-detection accuracy.
 - Re-ran `.venv/bin/python -m unittest discover -s our_work/tests -v`: all 9
   tests passed. Scapy printed macOS BPF/MAC-resolution warnings in test fixtures;
@@ -418,13 +555,13 @@ and latest scope correction supersede earlier next-step recommendations.
 
 ### November 7 2026 adapted PCAP extraction notebook
 
-- Adapted the supplied TShark notebook as [pcap_extraction.ipynb](pcap_extraction.ipynb).
+- Adapted the supplied TShark notebook as [pcap_extraction.ipynb](../notebooks/pcap_extraction.ipynb).
   It reads one PCAP and exports the six fields in the released preprocessor's
   order. It skips the supplied notebook's device-IP grouping and label assignment.
   The attached notebook and the authors' files were left untouched.
 - Executed the adapted notebook in Jupyter with TShark 4.6.9 from a read-only
   Wireshark image. The 809 packet rows from `10action1.pcap` matched the
-  [archived TShark output](verification/core/tshark-real-capture.log) row for
+  [archived TShark output](../verification/setup/core/tshark-real-capture.log) row for
   row after excluding the log footer. The source PCAP matched its Git blob.
 - 557 rows had all three selected features. In all 557, the released
   `DestinationPort` column matched the actual TCP source port and differed
@@ -471,7 +608,7 @@ never mark a teammate's verification complete without that person's actual check
   to 104.981 ms in the separate delay condition.
 - `python -m our_work.scripts.trainandtest --output-dir <fresh-dir>` produced
   160 TN, 349 FP, 0 FN and 500 TP on clean test packets; none of the five edits
-  changed a paired prediction. See [saved JSON](verification/paired-study-results.json).
+  changed a paired prediction. See [saved JSON](../verification/iot23/paired-study-results.json).
 - Repeated from a fresh export of team HEAD with the intended additions.
   `pip check` and all 10 unit tests passed; `cmp` matched the saved JSON
   byte for byte. Generated all demo outputs without downloading the full data.
@@ -482,7 +619,7 @@ never mark a teammate's verification complete without that person's actual check
   traces as inputs to a new evaluation. Linked evidence in the project README.
 - Ran the same fitted classifier on the authors' unlabeled `10action1.pcap`.
   Of 557 complete rows, 31 predictions flipped under the TCP RST rewrite
-  and none changed under the other edits. [Saved combined report](verification/paired-study-with-reference.json).
+  and none changed under the other edits. [Saved combined report](../verification/iot23/paired-study-with-reference.json).
   The original trace has no verified ground truth, so no accuracy was scored.
 - No author files changed. Exact upstream fit/recovery remain unavailable;
   human rubric actions and submission remain open.
@@ -490,9 +627,9 @@ never mark a teammate's verification complete without that person's actual check
 ### 2026-11-07 · Explained the final research in plain language (not committed)
 
 - Put the question, method, results, and two important mistakes together in the
-  [final report](FINAL_REPORT.md). Updated the project guides and marked the
+  [final report](../reports/FINAL_REPORT.md). Updated the project guides and marked the
   older experiment plan as historical so it no longer reads like unfinished work.
-- Rewrote all [AI audit](../AI_AUDIT.md) entries without removing their history,
+- Rewrote all [AI audit](../../AI_AUDIT.md) entries without removing their history,
   fixed the table, and added an entry for the documentation pass. The user's
   scope correction and Codex's wire-length check are credited separately.
   Human sign-off is still pending.
@@ -519,7 +656,7 @@ never mark a teammate's verification complete without that person's actual check
 - The kNN fit changed 320 predictions under padding. The rebuilt forest
   changed 24 under RST. The authors’ original validator reproduced all 1,009
   clean predictions and all 1,009 RST predictions of the rebuilt forest.
-  [Saved results and source links](FINAL_REPORT.md#follow-up-with-the-authors-scripts).
+  [Saved results and source links](../reports/FINAL_REPORT.md#follow-up-with-the-authors-scripts).
 - The original fitted forest and prepared CSV are still unavailable. The
   experiment uses new fits and the authors’ released packet fields.
 - Work is local and uncommitted. The next step is teammate verification of
@@ -534,7 +671,7 @@ never mark a teammate's verification complete without that person's actual check
   (320 changed predictions) and reset alone for Random Forest (24 changed
   predictions). On the unlabeled author capture, both matched reset alone
   (37 kNN and 51 forest changes). The five original conditions matched the
-  previous reports. [Combined evidence](FINAL_REPORT.md#what-happened-when-we-combined-two-edits).
+  previous reports. [Combined evidence](../reports/FINAL_REPORT.md#what-happened-when-we-combined-two-edits).
 - This run tested one specific pair at the original settings. The changes
   are local and uncommitted. Teammate verification is pending.
 
@@ -545,7 +682,7 @@ never mark a teammate's verification complete without that person's actual check
 - Rescored 1,009 labeled and 557 unlabeled TCP frames per model directly from
   the saved captures. Checked both lengths, flags, and packet identity fields.
   The relevant single edit matched the combined decisions on every frame.
-  [Packet audit evidence](verification/combined-edit-packet-audit.json).
+  [Packet audit evidence](../verification/iot23/combined-edit-packet-audit.json).
 - Added AI audit row 26. The next step is for a teammate to reproduce the
   combined run and inspect Torii frames 12 and 50. The update is uncommitted.
 
@@ -721,7 +858,7 @@ never mark a teammate's verification complete without that person's actual check
 - Reduced repeated tool-brand names in the current audit and report, retaining
   the tool in the audit's tools list. Original evidence JSON and logs were left
   unchanged, as were other members' recorded verification and pending checks.
-- Added `our_work/TEST_COMMANDS.md` with a reusable shell function, five separate
+- Added `TEST_COMMANDS.md` with a reusable shell function, five separate
   test commands, all-five combination, 100 ms/one-second delay settings, raw
   modification, saved-result comparison, unit tests, and local page startup.
 - Checked the shell blocks and executed the guide's delay example. No model
@@ -842,3 +979,208 @@ never mark a teammate's verification complete without that person's actual check
 - Added audit entry 38 for this AI-assisted documentation update, with human
   wording review pending. Commit: not committed. Exact next step: review this
   source explanation for the presentation and use the existing test commands.
+
+### November 30 2026 reproduction using supplied author testbed profiles
+
+- Rojan authorized reproduction with an original author dataset and clarified
+  that the professor did not preselect seven recordings. Stopped asking for
+  such a list. Selected the three profile PCAPs explicitly wired into the
+  authors' `DeviceProfileTrain.py`, using its exact device-IP predicates.
+- Added the small `scripts/reproduce_author_testbed.py` runner. TShark reads
+  only supplied data and prepares `pptp.csv` with the authors' six fields.
+  Manual IDs 1/2/3 represent the three source devices, following the authors'
+  manual device labeling mechanism. No anomaly labels inferred or fabricated.
+- Ran the unmodified `original/trainandtest.py`. Extracted 2,779 rows; its
+  dropna retained 2,717. Its 75/25 split fitted 2,037 and tested 680, with seed
+  8 and hash seed 0. kNN k=5 correctly predicted 670, missed ten (98.53%).
+  Confusion matrix: [[42,0,0],[0,496,3],[1,6,132]]. The original console calls
+  this a Decision Tree, but the actual saved estimator is KNeighborsClassifier.
+- Checked k=1/3/5/7/9 on the same split: 98.38/98.53/98.53/98.82/98.97%.
+  The default k=5 remains the baseline; no best-parameter test claim made.
+  There is no source-frame overlap, but 165 flows span the random split and
+  508/680 test vectors are present in training. Majority-class accuracy: 73.38%.
+- Generated a copy of `validation.py` changing only the expected model filename
+  from its mismatched RF artifact to the kNN artifact actually saved by the
+  released trainer. All 2,717 predictions match the saved model. Preserved all
+  files in `original/`; checked all 46 against their upstream-copy hashes.
+- A repeat run matched the scientific report and all 680 test prediction rows
+  exactly. Independently recounted the confusion matrix. Ran the existing
+  unittest suite: 11 tests, OK. No packages installed, external experiment data
+  downloaded, live device controlled, or IoT-23 experiment changed.
+- Read paper Sections IV-B/C and V-A/B and inspected Figure 7. Its testbed kNN
+  bar is approximately 92% anomaly identification. Our device-ID task and
+  subset/split differ, so our 98.53% does not verify or contradict that score.
+  Original anomaly/event labels and matching evaluation assignments remain
+  unresolved. This is a released-script reproduction on supplied data, not a
+  completed reproduction of the paper's anomaly metric.
+- Saved `verification/author-testbed-results-2026-11-30.json`,
+  `author-testbed-trainer-2026-11-30.log`, `author-testbed-run-2026-11-30.log`,
+  and `author-testbed-verification-2026-11-30.json`. Full generated outputs stay
+  in the already ignored `outputs/pcap_extraction/author-testbed/` directory.
+  Added `ORIGINAL_TESTBED_REPRODUCTION.md`, README pointer, pipeline audit
+  follow-up, AI handoff priority, and AI audit row 39. Human review pending.
+- Actual command: `.venv-presentation/bin/python -m
+  our_work.scripts.reproduce_author_testbed --tshark /opt/homebrew/bin/tshark`.
+  Commit: not committed (HEAD `2051567`); no staging, commit, or push. Next:
+  review the scoped output and resolve the paper's anomaly labels/evaluation
+  definition before presenting an anomaly accuracy reproduction claim.
+
+### November 30 2026 attempted completion of original anomaly-score verification
+
+- Rojan requested completion of the remaining original-paper reproduction gap.
+  Checked the public GitHub release with the connected GitHub read tools:
+  `main` and `dataset`, all 19 reachable commit trees, 47 unique historical file
+  paths, and releases. No prepared CSV/standalone label table or saved classifier
+  appeared in those paths; release list is empty. Saved the exact commit/path
+  inventory in `verification/author-label-release-check-2026-11-30.json`.
+- Verified the learned classes of the current supplied-data kNN are [1,2,3].
+  The original code's class-name dictionary mentions anomaly ID 0, but that
+  dictionary does not train a class or implement an unknown-pattern rejection
+  rule. This fit cannot predict class 0 without a different training table/rule.
+- Added only an optional `--probe-anomaly` diagnostic to the existing runner.
+  It freezes the recorded training flag encoding and reports predictions only
+  on supplied `anomaly.pcap`; unseen encodings would be excluded explicitly.
+  Actual source: 46,637 frames, 23,092 complete TCP rows, zero unseen flag rows.
+  Predictions: ID1 4,105; ID2 14,624; ID3 4,363; ID0 zero. There is no verified
+  anomaly truth, so no accuracy, recall, or false-alarm score was computed.
+  There are 38 frames involving selected device IPs, which does not establish
+  their normality or anomaly status. No filename-derived ground truth imposed.
+- Actual command: `.venv-presentation/bin/python -m
+  our_work.scripts.reproduce_author_testbed --probe-anomaly --output-dir
+  our_work/outputs/pcap_extraction/author-testbed-probe`. The baseline remains
+  670/680, confusion [[42,0,0],[0,496,3],[1,6,132]], and all 2,717 original
+  validation predictions still match the saved model. Probe counts and their
+  total were checked against the generated JSON. No model modification or
+  external experiment dataset was introduced.
+- Saved `verification/author-anomaly-probe-2026-11-30.json` and its run log.
+  Updated the scoped reproduction report, current snapshot and audit entry 40.
+  The numerical published anomaly result remains unverified: original class-0
+  labels/event annotations and the matching evaluation definition are needed.
+  This finding does not prove that the authors' published model is inaccurate.
+- Commit: not committed (HEAD `2051567`); no staging, commit, or push.
+  Human review pending. Exact next step: obtain the experiment's labeled table
+  or equivalent verified annotation mapping before claiming the paper's anomaly
+  accuracy reproduced. Keep the documented device-only result separate.
+
+### November 30 2026 labeled replication on the original MUD benchmark
+
+- Rojan authorized whichever original paper dataset supports a defensible result.
+  Corrected the earlier misunderstanding: MUD is an original benchmark in
+  Table III, while IoT-23 was the replacement source. Selected a small two-device
+  TCP SYN sample with independent publisher attack metadata, rather than
+  inventing anomaly labels for the authors' own unlabeled testbed captures.
+- Downloaded official MUD June 1 mixed PCAP (2,874,852,804 bytes), 64 MiB HTTP
+  206 ranges from benign May 28 and May 29, annotations.zip and attackinfo.xlsx.
+  Spreadsheets workflow read the original workbook cells for devices and
+  attacker. Used annotation epoch timestamps, not its misdecoded date cells.
+  Raw files remain under the already ignored outputs/pcap_extraction/mud/raw/.
+- Added scripts/prepare_mud.py and scripts/reproduce_mud.py. Normal labels use
+  publisher benign files with device MAC/IP checks; attack labels require an
+  annotated local SYN window plus attacker IP and target MAC/IP/port/flags.
+  No whole-window labeling, filename-only malicious labels, or prediction-based
+  labels. Explicit first-frame caps were fixed before fitting. The included
+  compact data retain original capture/frame provenance and packet bytes.
+- Training pool: 400 normal May 28 packets and 400 requests from 1/10 pps
+  episodes; test: 400 normal May 29 packets and 400 requests from disjoint
+  100 pps episodes. The unchanged original/trainandtest.py fits 600 of the
+  training pool's 800 rows (seed 8); its 200-row internal holdout is separate
+  from the 800-row external test. Learned classes are 0 (attack) and 1 (normal).
+- Actual external result: TP 400, FN 0, FP 0, TN 400; accuracy, attack precision,
+  recall and F1 100%, false-positive rate 0%. The same fit split with
+  k=1/3/5/7/9 also scores 100%. Both internal and external scores are recorded
+  distinctly. The six released flag category codes are kept through the existing
+  consistent numeric adapter; other flag masks use its distinct stable codes.
+  This preprocessing choice is declared, not claimed as the unpublished table.
+- All 1,600 sample rows/label joins were checked against independently decoded
+  selected original packet bytes and official metadata. An initial unbatched
+  editcap call exceeded its selection limit; the row-count assertion caught
+  the truncated output. Corrected to <=400 selections per copy, concatenated
+  in source order, and rechecked every packet field/label. No affected packet
+  sample was accepted as verified before the correction.
+- The test attack class has only two signatures; both occur in fitting. Overall
+  567/800 test vectors occur in fitting. This is a restricted, balanced packet
+  sample, not all MUD devices, attacks/events, or the full published split.
+  Figure 7's MUD kNN bar is approximately 91%; our 100% is not an exact
+  reproduction of that broader score or a demonstrated improvement.
+- Repeated the included-data runner: results JSON and all 800 test predictions
+  match exactly. Independently recounted the confusion matrix; checked prepared
+  hashes and all 46 original-file hashes. Existing unit suite: 11 tests, OK.
+  Source/code/data and metrics are ready for the scoped reproducibility check.
+  No source classifier, dependency file, earlier IoT-23 output or live device
+  was changed. No grade, full-framework completion or human verification claimed.
+- Data/metadata/packet sample package: about 556 KB in data/mud/. Protocol and
+  comparison: MUD_REPRODUCTION.md. Evidence: verification/mud-replication-
+  results-2026-11-30.json, mud-replication-run-2026-11-30.log,
+  mud-replication-trainer-2026-11-30.log, and
+  mud-replication-verification-2026-11-30.json. Updated README, final-report
+  follow-up, AI handoff, current snapshot and AI audit entry 41.
+- Actual rerun command: `.venv-presentation/bin/python -m
+  our_work.scripts.reproduce_mud`. It uses the included compact files, with
+  no raw download or TShark required for model fitting/evaluation.
+- Commit: not committed (HEAD 2051567); no staging, commit or push. Exact next
+  step: Rojan/teammate personally run and inspect the result and annotation rules,
+  record their actual verification in audit entry 41, and present the scope and
+  paper comparison without claiming an exact full-benchmark reproduction.
+
+
+### November 30 2026 codebase cleanup
+
+- Removed the unused Govee reference detector, demo runner and their three
+  tests. Preserved their dated result records. Moved the initial environment,
+  neural and hardware import checks, the device-only reproduction runner and
+  earlier slides into `archive/`; fixed the archived runner's repository path.
+- Kept MUD replication, five traffic edits, kNN/forest support, preparation,
+  packet-edit verification and the optional IoT-23 results page active.
+  Moved shared metrics into `scripts/evaluation.py` so MUD does not import the
+  IoT-23 experiment runner for those counts. No metric logic changed.
+- Shortened the main README, file guide and assistant handoff; consolidated
+  the command guide and corrected archive/report links. Removed tracked Finder
+  metadata and ignored future .DS_Store files. Input data and original authors'
+  files were preserved. Existing audit content was left unchanged.
+- Ran MUD and both full six-condition IoT-23 suites: all three JSON reports
+  match the saved reports byte for byte. All eight retained unit tests passed.
+  Checked original-file hashes, documentation links and Git whitespace.
+- Not committed; no staging or push. HEAD `2051567`; origin/main has one newer
+  team-audit commit. Next: review the cleanup and MUD evidence, record actual
+  human verification, then sync the remote audit before the user commits.
+
+
+### November 30 2026 repository layout and reproduction guide
+
+- Moved current reports to `reports/`, notes/handoff to `docs/`, the notebook
+  to `notebooks/`, and earlier investigation reports to `archive/reports/`.
+  Moved the main test guide to root `TEST_COMMANDS.md`; separated the IoT-23
+  commands into `docs/TRAFFIC_TEST_COMMANDS.md`.
+- Grouped the 62 existing evidence files by experiment/purpose. Their bytes are
+  preserved. Updated documentation links, including audit link destinations
+  only; no audit wording, entries, attribution or verification status changed.
+- The main guide now gives the current-Mac activation and MUD command, points
+  to the actual train/test tables, shows the expected 400/0/0/400 result, and
+  provides a comparison against the grouped saved report. Fixed notebook root
+  discovery so it works from its new folder without altering saved outputs.
+- Original author files, active script names, data locations and experiment
+  definitions are unchanged. Not committed; no staging or push. Verification
+  checks below cover links, original hashes, the notebook and documented rerun.
+- Verification completed: the exact documented MUD activation/run/comparison
+  command passed and matched its relocated saved report. All eight tests pass.
+  The moved notebook runs from `notebooks/` and exports the expected 809 rows
+  to a temporary test output; its existing saved cell outputs were preserved.
+  All 62 evidence file hashes and all 46 original source hashes match. Both
+  cached IoT-23 reports match relocated evidence; local documentation links
+  and Python syntax were checked. Audit content changes are link destinations
+  only, with unchanged wording and entry count.
+
+
+### November 30 2026 entry-script readability
+
+- Separated the MUD entry script into named data checks, trainer input,
+  original training, evaluation, saving and output steps. Kept the same data,
+  model settings, label rules and report fields. Console output now names the
+  counts directly; detailed checks remain in the saved report.
+- Shortened the main README, command guide and script guide. Kept dataset
+  sources, scope limits, references and verification links available.
+- The run's result JSON and all packet predictions match the saved version
+  byte for byte. All 46 original hashes match and all eight tests pass.
+  Documentation links, Python syntax and Git whitespace checks passed.
+- Not committed; no staging or push. Next: review the entry guide and perform
+  the existing human verification step before submission.

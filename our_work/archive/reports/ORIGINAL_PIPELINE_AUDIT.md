@@ -32,23 +32,32 @@ Mon(IoT)r, PingPong, and an authors' testbed. It does not document the local
 ## How we worked around it
 
 We kept the three fields and nearest-neighbor algorithm from the released
-training script and trained a new model on [documented IoT-23 labels](data/iot23/README.md).
+training script and trained a new model on [documented IoT-23 labels](../../data/iot23/README.md).
 We used the same fit for every clean and edited test capture. We did not use a
 capture name or a Scapy edit as a label.
 
-The [final report](FINAL_REPORT.md) shows labeled IoT-23 results and a separate
+The [final report](../../reports/FINAL_REPORT.md) shows labeled IoT-23 results and a separate
 prediction-only check on the authors' `10action1.pcap`. The older Govee tool
 simply checks that known edits differ from one reference. Neither path runs
 the authors' original fitted model or tests live device recovery.
 
 ## Follow-up with compatible inputs
 
+**November 30 supplied-data follow-up:** We also ran the unchanged kNN trainer
+on the three supplied profiles and IP filters named by `DeviceProfileTrain.py`.
+Following its manual labeling step, IDs 1/2/3 identify the source devices.
+The run scored 670/680 (98.53%) device predictions. A generated validation copy
+changes only the hardcoded model filename and matches the saved kNN on all
+2,717 rows. This establishes a working supplied-data classification path; it
+does not recover anomaly/event ground truth or verify Figure 7's anomaly score.
+See [the reproducible run and comparison](ORIGINAL_TESTBED_REPRODUCTION.md).
+
 We supplied a temporary `pptp.csv` built from our labeled training captures
 and ran the authors’ unmodified kNN trainer. We also trained a Random Forest
 using the model family from `DeviceProfileTrain.py`. When given that newly
 fitted forest under the expected filename and a compatible CSV, the original
 validator matched our paired runner on both the clean and RST test inputs.
-[Follow-up results](FINAL_REPORT.md#follow-up-with-the-authors-scripts)
+[Follow-up results](../../reports/FINAL_REPORT.md#follow-up-with-the-authors-scripts)
 
 ## Recheck commands
 

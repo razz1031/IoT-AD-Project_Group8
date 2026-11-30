@@ -45,7 +45,7 @@ We also used recordings released in the
 had no trusted benign/malicious labels in this project, so they do not supply
 our accuracy or false-alarm counts. The unavailable original prepared training
 CSV and fitted validation model required new fits on the labeled IoT-23 excerpts.
-[Adaptation and results](../../FINAL_REPORT.md#how-the-final-study-relates-to-the-proposal)
+[Adaptation and results](../../reports/FINAL_REPORT.md#how-the-final-study-relates-to-the-proposal)
 
 ## Excerpts and label sources
 

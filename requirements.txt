@@ -2,7 +2,7 @@
 # Tested: Python 3.10.6 with Tk 8.6, macOS 15.4.1, Apple Silicon.
 # Includes exact direct and supporting versions from the tested core environment.
 # Install TShark separately; see README.md.
-# Optional neural/device environments are archived in our_work/DEPENDENCY_COMPATIBILITY.md.
+# Optional neural/device environments are archived in our_work/docs/DEPENDENCY_COMPATIBILITY.md.
 cloudpickle==3.1.2
 contourpy==1.3.2
 cycler==0.12.1

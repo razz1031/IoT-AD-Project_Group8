@@ -1,8 +1,8 @@
 # Instructions for coding assistants
 
 This repository is Group 8's CS 4371 IoT-AD research project. Read
-[AI_README.md](AI_README.md) and the current snapshot in
-[our_work/RESEARCH_PROGRESS.md](our_work/RESEARCH_PROGRESS.md) before substantive
+[AI_README.md](our_work/docs/AI_README.md) and the current snapshot in
+[our_work/docs/RESEARCH_PROGRESS.md](our_work/docs/RESEARCH_PROGRESS.md) before substantive
 research or implementation. Check the current code and Git state; live evidence
 takes priority over dated notes. Use [README.md](README.md) for setup commands.
 
@@ -19,7 +19,7 @@ takes priority over dated notes. Use [README.md](README.md) for setup commands.
 - Preserve `original/` as the authors' baseline. Put our adaptations and experiments
   in `our_work/`, retaining recognizable source filenames when adapting a script.
 - Keep one active dependency file: root `requirements.txt`. Record optional or
-  superseded dependency sets in `our_work/DEPENDENCY_COMPATIBILITY.md`.
+  superseded dependency sets in `our_work/docs/DEPENDENCY_COMPATIBILITY.md`.
 - Explain one manageable coding step at a time. Answer short questions directly.
   Do not expand a setup or explanation request into a complete framework rebuild.
 - Keep commits and pushes under the user's control; do not rewrite shared history.
@@ -37,7 +37,7 @@ takes priority over dated notes. Use [README.md](README.md) for setup commands.
 
 After meaningful code, experiment, verification, or research decisions:
 
-1. Update the current snapshot and exact next step in `our_work/RESEARCH_PROGRESS.md`.
+1. Update the current snapshot and exact next step in `our_work/docs/RESEARCH_PROGRESS.md`.
 2. Append a dated entry with changed files, decisions, actual commands/results,
    evidence locations, unresolved questions, and commit hash or "not committed".
 3. Update the main README if setup, layout, or supported behavior changed; update

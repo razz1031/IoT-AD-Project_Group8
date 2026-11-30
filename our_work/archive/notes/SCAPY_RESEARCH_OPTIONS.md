@@ -1,8 +1,12 @@
 # Scapy experiment plan: original versus disturbed traffic
 
+These are historical planning notes. Use [the command guide](../../../TEST_COMMANDS.md)
+for current runs. The separate Govee reference prototype described below has
+been removed; its dated evidence remains available.
+
 This is the October 18 plan and the notes we used while developing the
 experiment. For what we actually ran and found, read the
-[final report](FINAL_REPORT.md). The final study used a newly fitted classifier
+[final report](../../reports/FINAL_REPORT.md). The final study used a newly fitted classifier
 because the original saved detector was unavailable.
 
 ## November 22 completion update
@@ -17,7 +21,7 @@ Rojan confirmed review of the reported results on November 22. His individual
 forest commands and later both-model six-condition batch have terminal evidence;
 AI-assisted reruns remain attributed separately. His batch log also records all
 11 unit tests passing. The latest findings consolidate the already measured
-results, without adding a model or changing the experiment. [Final report](FINAL_REPORT.md) and [AI audit](../AI_AUDIT.md) hold the
+results, without adding a model or changing the experiment. [Final report](../../reports/FINAL_REPORT.md) and [AI audit](../../../AI_AUDIT.md) hold the
 current findings and verification status. Earlier planning notes below retain
 their historical dates.
 
@@ -63,7 +67,7 @@ catching and false alarms. RST caused 24 more forest misses. Delay, dropping,
 and duplication did not change the compared source decisions. The all-five
 condition changed 288 kNN and 20 forest decisions on 909 surviving packets.
 The notebook fixed extraction compatibility; the original saved fit remains
-unavailable. [Findings summary](FINAL_REPORT.md#findings-summary) explains all
+unavailable. [Findings summary](../../reports/FINAL_REPORT.md#findings-summary) explains all
 counts and limits, including why these tests do not recognize five attack types.
 
 ## What we found in the released code
@@ -93,7 +97,7 @@ baseline a full reproduction.
   invariance result; do not quietly add timing features to force an effect.
 - Training uses kNN while validation expects a differently named random-forest
   model. We did not change those scripts.
-- The original prepared inputs were unavailable. The [IoT-23 notes](data/iot23/README.md)
+- The original prepared inputs were unavailable. The [IoT-23 notes](../../data/iot23/README.md)
   record how labels were assigned for the adaptation. A capture name alone
   does not establish an attack label.
 
@@ -166,7 +170,7 @@ from it.
 
 `our_work/scripts/verify_disturbances.py` compares each generated Govee output
 with its source and checks the expected change. All five checks passed; the saved
-report is `our_work/verification/pcap-disturbance-verification.json`:
+report is `our_work/verification/archive/pcap-disturbance-verification.json`:
 
 | Change checked | Observed result |
 | --- | --- |
@@ -194,7 +198,7 @@ event-boundary labels.
 On the 207-packet Govee reference, it reported MATCH for the original and raised
 the expected alert for each derivative: timing, packet length, missing packets,
 duplicate/replayed packets, and TCP flags. Results are saved in
-`our_work/verification/demo-results.json`. The one-command runner regenerated
+`our_work/verification/archive/demo-results.json`. The one-command runner regenerated
 the variants and report. All nine unit tests passed, including the demo flow,
 clean-reference behavior, and five-disturbance detector tests.
 This proves the prototype recognizes deliberate edits in these paired files.
@@ -265,7 +269,7 @@ We fitted one model on labeled IoT-23 data and held out separate captures. We
 verified the five edits with TShark, then used the same fitted model for the
 clean files, their edited copies, and the original unlabeled author trace.
 None of the IoT-23 predictions changed, but the RST edit changed 31 of 557
-predictions on the author trace. See the [results](FINAL_REPORT.md#what-we-found)
+predictions on the author trace. See the [results](../../reports/FINAL_REPORT.md#what-we-found)
 for the false-alarm rate and why we could not score the author trace.
 
 The separate Scapy round-trip in the planning table was a proposed control.
@@ -281,5 +285,5 @@ documentation wording. His final reading/review is complete. Codex then ran
 all five tests separately and the all-five combination for each model; all
 12 commands matched saved evidence and all 11 unit tests passed. Existing
 verification by other members is preserved. Another teammate's independent
-review of the new execution record remains pending. [Team verification status](../AI_AUDIT.md#team-verification-status)
+review of the new execution record remains pending. [Team verification status](../../../AI_AUDIT.md#team-verification-status)
 records the current scope and named checks.

@@ -232,14 +232,14 @@ The single active `requirements.txt`, team README, and AI audit are at the
 repository root. Historical dependency lists are archived in this report.
 
 All 46 original files retain their initial-copy SHA-256 hashes. See
-`verification/upstream-copy-manifest.json` (relative to this report) for source
+[the copy manifest](../verification/source/upstream-copy-manifest.json) for source
 paths, current working-copy paths, and the upstream origin commit. The separate
 authors' checkout remains unchanged, and its `.git` directory was not copied.
 The prior dependency results are historical results from the original checkout,
 not a new scientific evaluation. Application logic has not changed.
 
 Run commands from the team root using
-`python our_work/scripts/verify_environment.py --source original` and an output
+`python our_work/archive/scripts/verify_environment.py --source original` and an output
 directory such as `our_work/verification/local-core`. The verifier's Git revision
 field describes the team workspace HEAD; the copy manifest records upstream
 provenance. Put future research code and results in `our_work/`, keeping the

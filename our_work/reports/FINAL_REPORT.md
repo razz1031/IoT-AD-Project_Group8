@@ -9,10 +9,21 @@ that combined padding and TCP reset. Each model classified packets as
 benign or malicious using the first TCP port, the full frame length, and the
 TCP flags.
 
-[Earlier baseline slides and speaker notes](presentation/Group_8_IoT_AD_Final_Demo.pptx) ·
-[Research history](RESEARCH_PROGRESS.md) · [AI verification log](../AI_AUDIT.md)
+[Earlier baseline slides and speaker notes](../archive/presentation/Group_8_IoT_AD_Final_Demo.pptx) ·
+[Research history](../docs/RESEARCH_PROGRESS.md) · [AI verification log](../../AI_AUDIT.md)
 
 ## Findings summary
+
+**November 30 original-benchmark follow-up:** The separate
+[MUD reproducibility check](MUD_REPRODUCTION.md) uses an original paper dataset
+and publisher-derived normal/anomaly labels. The unchanged released kNN caught
+400/400 annotated SYN requests with zero false alarms on 400 normal test packets.
+Separate benign days and attack episodes keep source packets out of both splits.
+Only two attack feature signatures occur, and they also occur in fitting; this
+small result does not reproduce the exact full Figure 7 benchmark. The report
+includes the class counts, parameter sensitivity, packet/label provenance and
+rerun command. Human review of this new check remains pending. The earlier
+IoT-23 five-edit study below remains a separate adapted experiment.
 
 We completed five separate traffic tests and one test combining all five,
 using two freshly trained methods from the authors' released code. Each model
@@ -77,8 +88,8 @@ for the released packet methods on these excerpts. We do not claim a new
 algorithm, a first-ever discovery, or a refutation of the paper's full system.
 
 [Final results](#detection-counts-for-the-final-six-tests) ·
-[Two-edit packet audit](verification/combined-edit-packet-audit.json) ·
-[Author validation check](verification/author-validation-check.json)
+[Two-edit packet audit](../verification/iot23/combined-edit-packet-audit.json) ·
+[Author validation check](../verification/iot23/author-validation-check.json)
 
 ## What we did
 
@@ -89,8 +100,8 @@ recreate the packet extraction and matched all 809 rows from the archived
 `10action1.pcap` extraction. In the 557 complete rows, the column called
 `DestinationPort` matched the TCP source port because the released converter
 takes the first TCP port TShark returns. We used that same field in our models.
-[Original pipeline audit](ORIGINAL_PIPELINE_AUDIT.md) ·
-[Extraction notebook](pcap_extraction.ipynb)
+[Original pipeline audit](../archive/reports/ORIGINAL_PIPELINE_AUDIT.md) ·
+[Extraction notebook](../notebooks/pcap_extraction.ipynb)
 
 We fitted our first kNN model on 1,001 labeled packets from Torii 20-1 and Philips
 Hue 4-1. We evaluated it on 1,009 packets from two different captures, Torii 21-1
@@ -98,7 +109,7 @@ and Somfy 7-3. We carried each packet's existing label into its edited copies.
 We compared only the surviving packets in the drop test and scored each source
 packet once in the duplication test. The authors' `10action1.pcap` supplied a
 separate check of which decisions changed. It had 557 usable packets and no
-verified class labels. [Data and labels](data/iot23/README.md)
+verified class labels. [Data and labels](../data/iot23/README.md)
 
 ### Follow-up with the authors’ scripts
 
@@ -112,8 +123,8 @@ using IoT-23 labels.
 
 When we supplied our rebuilt forest to the authors’ unmodified `validation.py`,
 its predictions matched our runner on all 1,009 clean packets and all 1,009 TCP
-reset packets. [Validation check](verification/author-validation-check.json) ·
-[Run the follow-up](../README.md#run-the-released-code-follow-up)
+reset packets. [Validation check](../verification/iot23/author-validation-check.json) ·
+[Run the follow-up](#reproduce-the-results)
 
 ### How the final study relates to the proposal
 
@@ -135,7 +146,7 @@ Rojan ran the individual model demonstrations and the 10-test suite, previously
 checked the extraction notebook and paired captures in Wireshark, and confirmed
 his review of the displayed findings on November 22. We used AI-assisted
 terminal automation for the new six-condition runs and 11-test suite. Rojan
-reviewed the reported outputs and the final explanation. [Verification record](../AI_AUDIT.md#log)
+reviewed the reported outputs and the final explanation. [Verification record](../../AI_AUDIT.md#log)
 
 ## Task 4 · Demo and evidence
 
@@ -153,7 +164,7 @@ false alarms alongside detection.
 
 All 349 false alarms in the first fit came from Somfy. That fit had a 68.6%
 false-alarm rate and a malicious-class F1 score of 0.741. The captures do not
-tell us why Somfy was harder to classify. [First run results](verification/paired-study-with-reference.json)
+tell us why Somfy was harder to classify. [First run results](../verification/iot23/paired-study-with-reference.json)
 
 ### What each edit showed
 
@@ -199,8 +210,8 @@ frames are scored once per source packet.
 For dropping and the all-five condition, prediction changes are measured
 against the clean versions of the same surviving packets. A smaller raw count
 of changes can reflect a smaller comparison set.
-[Saved kNN report](verification/all-five-author-knn.json) ·
-[Saved forest report](verification/all-five-author-random-forest.json)
+[Saved kNN report](../verification/iot23/all-five-author-knn.json) ·
+[Saved forest report](../verification/iot23/all-five-author-random-forest.json)
 
 Padding and reset each changed a model input on all 1,009 labeled frames.
 Padding raised accuracy for the kNN trained by the authors’ script from 36.0%
@@ -218,8 +229,8 @@ capture, giving 1,109 frames and 1,009 source packets to compare.
 On the authors’ unlabeled capture, only reset changed predictions. Of the 557
 usable packets, it changed 31 decisions in the first kNN fit, 37 in the kNN
 trained by the authors’ script, and 51 in the rebuilt forest.
-[Released kNN results](verification/author-knn-results.json) ·
-[Rebuilt forest results](verification/author-random-forest-results.json)
+[Released kNN results](../verification/iot23/author-knn-results.json) ·
+[Rebuilt forest results](../verification/iot23/author-random-forest-results.json)
 
 ### Why these results need careful interpretation
 
@@ -264,9 +275,9 @@ We checked the result by reading the saved captures directly with TShark and
 rescoring the packets separately from the paired runner. That confirmed the
 same per-packet decisions, including 233 changed kNN predictions in Torii and
 87 in Somfy. All 24 forest changes were in Torii.
-[Packet audit evidence](verification/combined-edit-packet-audit.json) ·
-[Combined kNN results](verification/combined-edit-author-knn.json) ·
-[Combined forest results](verification/combined-edit-author-random-forest.json)
+[Packet audit evidence](../verification/iot23/combined-edit-packet-audit.json) ·
+[Combined kNN results](../verification/iot23/combined-edit-author-knn.json) ·
+[Combined forest results](../verification/iot23/combined-edit-author-random-forest.json)
 
 ### What happened when we combined all five edits?
 
@@ -286,8 +297,8 @@ These counts use the surviving set for both sides of the comparison.
 
 This tests one combination and order at the configured settings. The lower
 absolute prediction-change counts than the padding-plus-RST run involve a
-smaller packet set after dropping. [Six-condition kNN results](verification/all-five-author-knn.json)
-and [forest results](verification/all-five-author-random-forest.json) record
+smaller packet set after dropping. [Six-condition kNN results](../verification/iot23/all-five-author-knn.json)
+and [forest results](../verification/iot23/all-five-author-random-forest.json) record
 the measurements. A regression check verifies the saved combined capture's
 packet lengths, flags, timestamps, duplicates, and original packet IDs.
 
@@ -305,12 +316,12 @@ root, these commands regenerate them and print detection counts for each edit:
   --model author-random-forest --include-combined-all \
   --tshark /opt/homebrew/bin/tshark \
   --output-dir our_work/outputs/presentation-forest --overwrite
-cmp our_work/outputs/presentation-knn/results.json our_work/verification/all-five-author-knn.json
-cmp our_work/outputs/presentation-forest/results.json our_work/verification/all-five-author-random-forest.json
+cmp our_work/outputs/presentation-knn/results.json our_work/verification/iot23/all-five-author-knn.json
+cmp our_work/outputs/presentation-forest/results.json our_work/verification/iot23/all-five-author-random-forest.json
 ```
 
 These paths use the local presentation environment and Homebrew TShark.
-[Portable setup and local webpage instructions](../README.md#run-one-test-or-all-five-combined)
+[Portable commands and results page](../docs/TRAFFIC_TEST_COMMANDS.md#repeat-both-complete-suites)
 explain installation and single-condition commands. Both generated result JSONs
 currently match the saved reports. The current suite contains 11 passing tests.
 
@@ -318,12 +329,12 @@ The earlier first-fit baseline remains reproducible with the following command.
 
 From the repository root, after installing the dependencies and TShark, run
 the baseline comparison and check the output against the saved report.
-[Setup](../README.md#install-tshark-separately)
+[Setup](../../README.md#run-the-traffic-edit-study)
 
 ```bash
 python -m our_work.scripts.trainandtest --output-dir our_work/outputs/paired_study \
   --unlabeled-capture original/Dataset/10action1.pcap
-cmp our_work/outputs/paired_study/results.json our_work/verification/paired-study-with-reference.json
+cmp our_work/outputs/paired_study/results.json our_work/verification/iot23/paired-study-with-reference.json
 python -m unittest discover -s our_work/tests -v
 ```
 
@@ -332,8 +343,8 @@ study, omit `--unlabeled-capture` and its filename and compare with
 `verification/paired-study-results.json`. The saved baseline matched the rerun
 exactly, and the 10 tests available at that stage passed. The separate Govee demo confirmed
 that the five edits were visible against one 207-packet reference.
-[Labeled-only results](verification/paired-study-results.json) ·
-[Run the combined edit](../README.md#test-padding-and-tcp-reset-together)
+[Labeled-only results](../verification/iot23/paired-study-results.json) ·
+[Run the combined edit](#reproduce-the-results)
 
 In Wireshark, compare frame 1 of `our_work/data/iot23/21-1.pcap` with the padded
 copy. Its frame length should go from 102 to 103 bytes. The first gap should go
@@ -341,7 +352,7 @@ from 4.981 to 104.981 ms in the delay copy. To see the gap, use **View → Time
 Display Format → Seconds Since Previous Captured Packet**. For the combined
 edit, inspect frames 12 and 50 in `21-1.length-and-tcp-flags.pcap`. TShark
 confirmed the field changes, and Rojan Regmi confirmed the combined-edit
-Wireshark check on November 7. [AI audit](../AI_AUDIT.md#log)
+Wireshark check on November 7. [AI audit](../../AI_AUDIT.md#log)
 
 ## Task 5 · What the results mean
 
@@ -392,13 +403,13 @@ actually uses.**
 The AI first suggested building a separate timing detector. The user checked
 the proposal and pointed out that the question was how a fixed detector
 responds when the traffic changes. That kept the experiment focused on the
-clean-versus-edited comparison. [Audit entry #2](../AI_AUDIT.md#log)
+clean-versus-edited comparison. [Audit entry #2](../../AI_AUDIT.md#log)
 
 The first padding code appended a byte but left the frame length stored in
 the saved capture unchanged. TShark revealed that the detector still read the
 old length. After the fix, it saw the extra byte on all 1,009 labeled frames.
 A test now checks the frame length after saving and reopening a capture.
-[Audit entry #12](../AI_AUDIT.md#log)
+[Audit entry #12](../../AI_AUDIT.md#log)
 
 ## Completion and verification
 
@@ -407,23 +418,23 @@ adapted scope described above. Rojan Regmi directed the work, ran the earlier
 local demonstrations, and confirmed his final reading and review on November 22.
 AI assistance supported implementation, troubleshooting, additional terminal
 runs, numerical comparisons, and drafting. The separate condition runs matched
-the archived results. [AI audit and member checks](../AI_AUDIT.md#team-verification-status)
+the archived results. [AI audit and member checks](../../AI_AUDIT.md#team-verification-status)
 record the review scope and the remaining teammate verification. Rojan then
 personally ran all five individual forest tests and the all-five combined test
 using the command page. The saved JSON reports matched the reference results.
-His [terminal evidence](verification/rojan-random-forest-rerun-2026-11-22.log) and
-[comparison record](verification/rojan-random-forest-verification-2026-11-22.json)
+His [terminal evidence](../verification/iot23/rojan-random-forest-rerun-2026-11-22.log) and
+[comparison record](../verification/iot23/rojan-random-forest-verification-2026-11-22.json)
 confirm those six personal runs. A later pasted terminal log also shows Rojan
 running the six-condition batch for both models, comparing both JSON reports,
 and passing all 11 unit tests. The current presentation reports match the
 archived results byte for byte. The log's final error came from starting a
 second HTTP server on an occupied port, after the model and unit-test runs
-finished successfully. [Both-model verification](verification/rojan-both-models-verification-2026-11-22.json)
-and [terminal evidence](verification/rojan-both-models-rerun-2026-11-22.log) record
+finished successfully. [Both-model verification](../verification/iot23/rojan-both-models-verification-2026-11-22.json)
+and [terminal evidence](../verification/iot23/rojan-both-models-rerun-2026-11-22.log) record
 that broader personal-run scope. This is not a claim that he entered each kNN
 helper command separately.
 
-[One-page test command reference](TEST_COMMANDS.md) covers individual tests,
+[Traffic-edit command reference](../docs/TRAFFIC_TEST_COMMANDS.md) covers individual tests,
 all five combined, changing the delay, modification-only commands, and the local
 presentation page.
 
@@ -439,17 +450,17 @@ presentation page.
 - [x] Record another teammate's independent verification of the final rerun evidence.
   Jamie Jones reran both six-condition suites, the padding + RST edit and the
   11 unit tests on a separate Mac; all four reports matched byte for byte
-  ([audit entry 35](../AI_AUDIT.md#log)).
+  ([audit entry 35](../../AI_AUDIT.md#log)).
 - [x] Record Rojan's both-model six-condition batch, 11-test result, individual
   forest commands, earlier notebook/Wireshark checks, and confirmed
-  review of the reported results. [AI audit](../AI_AUDIT.md)
+  review of the reported results. [AI audit](../../AI_AUDIT.md)
 - [x] Record Raj's literature review in audit entries 10 and 14. The later paper
-  reuses IoT-AD recordings for privacy research. [References](../README.md#research-references)
+  reuses IoT-AD recordings for privacy research. [References](../../README.md#research-references)
 - [ ] Update/rehearse the presentation using the final six-condition results.
   The linked baseline slides predate the all-five experiment.
 - [ ] Commit and push the reviewed code, report, saved evidence, and audit.
 - [ ] Confirm submission of the proposal PDF (the Quanta role was the midway
-  presentation, with no article submission; [audit entry 36](../AI_AUDIT.md#log)),
+  presentation, with no article submission; [audit entry 36](../../AI_AUDIT.md#log)),
   deliver the presentation, submit the final repository, and complete peer feedback.
 
 The research experiment, saved evidence, report, command guide, and local results
